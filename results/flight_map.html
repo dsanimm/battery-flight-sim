@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Airborne time by layout</title><style>
+body{margin:0;font-family:var(--font-sans);color:var(--foreground)}
+.t{font-size:15px;font-weight:600;margin:0 0 2px}.s{font-size:12.5px;color:var(--muted-foreground);margin:0 0 10px}
+.k{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;margin-bottom:6px}.k i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+#w{position:relative}svg{display:block;width:100%;height:320px}text{font-size:12px;fill:var(--muted-foreground)}text.l{fill:var(--foreground);font-weight:500}
+#tip{position:absolute;display:none;pointer-events:none;background:var(--popover);color:var(--popover-foreground);border:1px solid var(--border);border-radius:var(--radius);padding:8px 10px;font-size:12px;line-height:1.5;white-space:nowrap}
+details{margin-top:8px;font-size:12.5px}summary{cursor:pointer;color:var(--muted-foreground)}table{border-collapse:collapse;margin-top:6px}td,th{padding:3px 12px 3px 0;text-align:left;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+</style></head><body>
+<p class="t">Longest safe flight by aircraft layout and takeoff weight</p>
+<p class="s">Minutes in the air with today's P45B cell, nominal assumptions, including takeoff, landing and a 20% charge reserve</p>
+<div class="k" id="k"></div><div id="w"><svg id="c"></svg><div id="tip"></div></div>
+<details><summary>Table</summary><div style="overflow-x:auto"><table id="tb"></table></div></details>
+<script>
+const D={"multicopter": [{"g": 140, "y": 0, "lim": "cannot fly", "batt": 11}, {"g": 160, "y": 0, "lim": "cannot fly", "batt": 24}, {"g": 180, "y": 3.6, "lim": "heat", "batt": 31}, {"g": 200, "y": 9.9, "lim": "heat", "batt": 40}, {"g": 220, "y": 14.8, "lim": "heat", "batt": 49}, {"g": 240, "y": 17.1, "lim": "energy", "batt": 62}, {"g": 260, "y": 18.7, "lim": "energy", "batt": 75}, {"g": 280, "y": 19.9, "lim": "energy", "batt": 88}, {"g": 300, "y": 20.9, "lim": "energy", "batt": 101}, {"g": 320, "y": 21.6, "lim": "energy", "batt": 114}, {"g": 340, "y": 22.2, "lim": "energy", "batt": 127}], "helicopter": [{"g": 140, "y": 0, "lim": "cannot fly", "batt": 0}, {"g": 160, "y": 0, "lim": "cannot fly", "batt": 0}, {"g": 180, "y": 0, "lim": "cannot fly", "batt": 10}, {"g": 200, "y": 0, "lim": "cannot fly", "batt": 20}, {"g": 220, "y": 9.6, "lim": "heat", "batt": 30}, {"g": 240, "y": 14.9, "lim": "heat", "batt": 40}, {"g": 260, "y": 17.4, "lim": "energy", "batt": 50}, {"g": 280, "y": 19.3, "lim": "energy", "batt": 60}, {"g": 300, "y": 21.0, "lim": "energy", "batt": 66}, {"g": 320, "y": 22.4, "lim": "energy", "batt": 76}, {"g": 340, "y": 23.8, "lim": "energy", "batt": 82}], "winged": [{"g": 140, "y": 0, "lim": "cannot fly", "batt": 0}, {"g": 160, "y": 0, "lim": "cannot fly", "batt": 10}, {"g": 180, "y": 0, "lim": "cannot fly", "batt": 21}, {"g": 200, "y": 0, "lim": "cannot fly", "batt": 32}, {"g": 220, "y": 7.2, "lim": "heat", "batt": 39}, {"g": 240, "y": 14.2, "lim": "heat", "batt": 50}, {"g": 260, "y": 22.9, "lim": "heat", "batt": 51}, {"g": 280, "y": 35.2, "lim": "voltage", "batt": 62}, {"g": 300, "y": 39.8, "lim": "voltage", "batt": 73}, {"g": 320, "y": 43.0, "lim": "voltage", "batt": 84}, {"g": 340, "y": 45.7, "lim": "voltage", "batt": 96}]},C={multicopter:'var(--chart-1)',helicopter:'var(--chart-2)',winged:'var(--chart-3)'},N={multicopter:'Multicopter',helicopter:'Helicopter',winged:'Winged'};
+const names=Object.keys(D),G=D.winged.map(p=>p.g),svg=document.getElementById('c'),tip=document.getElementById('tip'),H=320,m={l:40,r:92,t:10,b:42};
+document.getElementById('k').innerHTML=names.map(n=>`<span><i style="background:${C[n]}"></i>${N[n]}</span>`).join('');
+document.getElementById('tb').innerHTML='<tr><th>Weight</th>'+names.map(n=>`<th>${N[n]}</th><th>Limited by</th>`).join('')+'</tr>'+G.map((g,i)=>`<tr><td>${g} kg</td>`+names.map(n=>`<td>${D[n][i].y} min</td><td>${D[n][i].lim}</td>`).join('')+'</tr>').join('');
+function draw(){const W=svg.clientWidth,x=g=>m.l+(g-G[0])/(G.at(-1)-G[0])*(W-m.l-m.r),y=v=>H-m.b-v/50*(H-m.t-m.b);let s='';
+for(let v=0;v<=50;v+=10)s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+G.forEach((g,i)=>{if(i%2==0)s+=`<text x="${x(g)}" y="${H-m.b+18}" text-anchor="middle">${g}</text>`});
+s+=`<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">Takeoff weight, kg</text><line id="h" y1="${m.t}" y2="${H-m.b}" stroke="var(--muted-foreground)" visibility="hidden"/>`;
+const ends=names.map(n=>({n,y:y(D[n].at(-1).y)})).sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)ends[i].y=Math.max(ends[i].y,ends[i-1].y+15);
+names.forEach(n=>{s+=`<polyline fill="none" stroke="${C[n]}" stroke-width="2" stroke-linejoin="round" points="${D[n].map(p=>x(p.g)+','+y(p.y)).join(' ')}"/>`;D[n].forEach(p=>s+=`<circle cx="${x(p.g)}" cy="${y(p.y)}" r="4" fill="${C[n]}" stroke="var(--background)" stroke-width="2"/>`)});
+ends.forEach(e=>s+=`<text class="l" x="${W-m.r+10}" y="${e.y+4}">${N[e.n]}</text>`);svg.innerHTML=s;
+svg.onpointermove=e=>{const px=e.clientX-svg.getBoundingClientRect().left;let i=G.reduce((b,g,k)=>Math.abs(x(g)-px)<Math.abs(x(G[b])-px)?k:b,0);const h=document.getElementById('h');h.setAttribute('x1',x(G[i]));h.setAttribute('x2',x(G[i]));h.setAttribute('visibility','visible');
+tip.innerHTML=`<b>${G[i]} kg</b><br>`+names.map(n=>{const p=D[n][i];return `${N[n]}: ${p.y?p.y+' min, '+p.batt+' kg battery, limit: '+p.lim:'cannot fly safely'}`}).join('<br>');tip.style.display='block';const L=x(G[i])+12;tip.style.left=Math.max(0,L+tip.offsetWidth>W?L-tip.offsetWidth-24:L)+'px';tip.style.top='12px'};
+svg.onpointerleave=()=>{tip.style.display='none';document.getElementById('h').setAttribute('visibility','hidden')}}
+draw();addEventListener('resize',draw);
+</script></body></html>

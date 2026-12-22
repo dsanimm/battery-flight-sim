@@ -1,0 +1,112 @@
+{
+ "brief": {
+  "limit 60C cooling none": [
+   4.9,
+   "heat"
+  ],
+  "limit 60C cooling module": [
+   5.7,
+   "heat"
+  ],
+  "limit 70C cooling none": [
+   6.3,
+   "heat"
+  ],
+  "limit 70C cooling module": [
+   7.3,
+   "heat"
+  ],
+  "limit 999C cooling none": [
+   8.8,
+   "voltage"
+  ],
+  "limit 999C cooling module": [
+   8.7,
+   "voltage"
+  ]
+ },
+ "settings ('multicopter', 220)": {
+  "base": [
+   14.8,
+   "heat"
+  ],
+  "dt=1s": [
+   14.8,
+   "heat"
+  ],
+  "surface limit 70C": [
+   14.9,
+   "energy"
+  ],
+  "start 35C": [
+   12.8,
+   "heat"
+  ],
+  "aged: +50% R, -20% Ah": [
+   8.4,
+   "heat"
+  ]
+ },
+ "settings ('winged', 260)": {
+  "base": [
+   22.9,
+   "heat"
+  ],
+  "dt=1s": [
+   22.9,
+   "heat"
+  ],
+  "surface limit 70C": [
+   28.9,
+   "voltage"
+  ],
+  "start 35C": [
+   0.0,
+   "heat"
+  ],
+  "aged: +50% R, -20% Ah": [
+   0.0,
+   "heat"
+  ]
+ },
+ "dfn ('multicopter', 220)": {
+  "w_hover": 69.21685111154764,
+  "w_loiter": 47.10865187879395,
+  "minutes": 14.76566567567185,
+  "dfn_completed": 1.0,
+  "ce_min": 488.2233053810886,
+  "rms_mV": 15.146908505417674,
+  "vmin_ecm": 3.0172683557544344,
+  "vmin_dfn": 2.9489755107457607
+ },
+ "dfn ('winged', 260)": {
+  "w_hover": 98.26029153008086,
+  "w_loiter": 15.777478129702802,
+  "minutes": 22.89887730989452,
+  "dfn_completed": 1.0,
+  "ce_min": 354.21151041227256,
+  "rms_mV": 12.661843600877877,
+  "vmin_ecm": 3.1828167266095573,
+  "vmin_dfn": 3.13901490365323
+ },
+ "dfn ('winged', 340)": {
+  "w_hover": 76.46465532866517,
+  "w_loiter": 12.68053319834683,
+  "minutes": 45.66189579536194,
+  "dfn_completed": 1.0,
+  "ce_min": 438.0263833768433,
+  "rms_mV": 13.187928679022795,
+  "vmin_ecm": 2.9953822513046173,
+  "vmin_dfn": 2.900145626691649
+ },
+ "dfn ('multicopter', 340)": {
+  "w_hover": 49.31017590499954,
+  "w_loiter": 33.15366641685326,
+  "minutes": 22.18984944796599,
+  "dfn_completed": 1.0,
+  "ce_min": 636.7666044334343,
+  "rms_mV": 7.967803338466462,
+  "vmin_ecm": 3.116681189673055,
+  "vmin_dfn": 3.076478335471892
+ }
+}

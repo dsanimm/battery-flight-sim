@@ -1,0 +1,38 @@
+[
+ {
+  "scenario": "optimistic",
+  "blackfly_kwh": 9.787802478905972,
+  "blackfly_spec_max_kwh": 9.600000000000001,
+  "helix_kwh": 6.366518774589689,
+  "helix_spec_kwh": 6.4,
+  "jetson_min_if_4m2": 14.384213956432824,
+  "jetson_spec_min": 20,
+  "volta_min": 25.31880279615146,
+  "volta_spec_min": 40,
+  "volta_hover_kw": 72.22118276841336
+ },
+ {
+  "scenario": "nominal",
+  "blackfly_kwh": 11.634585694358966,
+  "blackfly_spec_max_kwh": 9.600000000000001,
+  "helix_kwh": 7.043064549260682,
+  "helix_spec_kwh": 6.4,
+  "jetson_min_if_4m2": 13.021051948062928,
+  "jetson_spec_min": 20,
+  "volta_min": 23.654535356155893,
+  "volta_spec_min": 40,
+  "volta_hover_kw": 74.71156838111727
+ },
+ {
+  "scenario": "pessimistic",
+  "blackfly_kwh": 14.661234204329753,
+  "blackfly_spec_max_kwh": 9.600000000000001,
+  "helix_kwh": 8.409268137237962,
+  "helix_spec_kwh": 6.4,
+  "jetson_min_if_4m2": 11.124363788480206,
+  "jetson_spec_min": 20,
+  "volta_min": 20.790973998689005,
+  "volta_spec_min": 40,
+  "volta_hover_kw": 81.41647309145182
+ }
+]

@@ -1,0 +1,5 @@
+pybamm[bpx]==26.12.1.0
+numpy
+scipy
+matplotlib
+pytest
