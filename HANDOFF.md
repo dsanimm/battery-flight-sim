@@ -11,7 +11,7 @@ Aircraft layout is a design variable: find what works best. Battery mass may gro
 - DFN: passes eVTOL at 40 and 60 degC; fails at 25 degC (landing voltage 135-244 mV low, electrolyte depleted) and at 10C.
   Use only warm. SPMe is not used (negative electrolyte concentration in this regime).
 - Heat network: per-height RMSE <= 2.1 degC on all 8 held-out runs (gate 3). HOT-SPOT GATE FAILED on held-out runs 17, 18, 20
-  (3.3, 8.1, 4.8 degC under). The misses are all on cell 1's top; cells 2-4 are within 3 degC. Consistent with a variable
+  (3.3, 8.1, 4.8 degC under). The misses are all on cell 1's top; cells 2-4 are never more than 1.7 degC under. Consistent with a variable
   electrical joint, not proven. Response: surface limit 60 degC, i.e. 10 degC below the 70 degC test stop.
 - Measured module connections add about 1.7 mohm, or 6.8 mohm per cell, more than the cell's own R0.
 
