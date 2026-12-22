@@ -1,4 +1,4 @@
-"""python run.py fetch | validate | anchors | size | stress | finalists     (results go to results/)"""
+"""python run.py fetch | validate | anchors | size | stress [kg] | finalists     (results go to results/)"""
 from __future__ import annotations
 
 import json
@@ -86,7 +86,7 @@ ANCHOR_DESIGNS = {  # rotor sizes marked ~ are guesses; the makers do not publis
 def anchors():
     rows = []
     for name, (d, real) in ANCHOR_DESIGNS.items():
-        d = dict(span=0.0, wing_area=0.0) | d
+        d = dict(span=0.0, wing_area=0.0, trim="power") | d
         est = [sum(v for k, v in mission.masses(d, s).items() if k not in ("pilot", "battery")) for s in range(3)]
         rows.append(dict(aircraft=name, empty_model=est, empty_published=real,
                          hover_kw=[mission.powers(d, s)["hover"] / 1e3 for s in range(3)]))
@@ -102,9 +102,9 @@ def rows_for(designs, s, cases):
             c = pack.CASES[name] if isinstance(name, str) else name
             p = mission.powers(d, s, c["rho"])
             motor = 1.0 if d["layout"] == "helicopter" else mission.motor_out(
-                "tandem" if d["layout"] == "winged" else d["rotors"])[0]
+                "tandem" if d["layout"] == "winged" else d["rotors"], 8, d["trim"])[0]
             rows.append(dict(p_hover=p["hover"] / d["cells"], p_cruise=p[d.get("fly_at", "loiter")] / d["cells"],
-                             r_ext=mission.at(pack.R_WIRING, s, "wiring") if "r_ext" not in c else c["r_ext"], coolant_g=d["coolant_g"],
+                             r_ext=mission.at(pack.R_WIRING, s, "wiring") if "r_ext" not in c else c["r_ext"], coolant_g=d["coolant_g"], amb=mission.at(pack.AMBIENT, s, "ambient"),
                              t0=c["t0"], r=c["r"], q=c["q"], land=motor if c["land"] == "motor" else c["land"],
                              goaround=c["goaround"], t_max=c["t_max"], soc_min=c["soc_min"]))
     return {k: np.array([r[k] for r in rows]) for k in rows[0]}
@@ -126,10 +126,10 @@ def _size(job):
     if not D:
         return base | dict(minutes=0.0, limit="no room for a battery")
     names = list(pack.CASES)
-    new, _, _ = pack.longest(rows_for(D, s, ["new"]))
-    order = np.argsort(-new)
+    bound, _, _ = pack.longest(rows_for(D, s, ["worn"]))
+    order = np.argsort(-bound)
     best, done = None, 0
-    while done < len(D):  # 'new' is an upper bound on the all-case time, so stop once it cannot win
+    while done < len(D):  # one case is an upper bound on the all-case time, so stop once it cannot win
         batch = [D[i] for i in order[done:done + 24]]
         t, why = (x.reshape(len(batch), -1) for x in pack.longest(rows_for(batch, s, names))[:2])
         k = int(np.argmax(t.min(1)))
@@ -138,7 +138,7 @@ def _size(job):
             best = base | batch[k] | dict(minutes=t[k].min() / 60, limit=f"{why[k, j]} ({names[j]})",
                                           cases={n: [t[k, i] / 60, str(why[k, i])] for i, n in enumerate(names)})
         done += 24
-        if done < len(D) and new[order[done]] / 60 <= best["minutes"]:  # also stops when 'new' itself is 0
+        if done < len(D) and bound[order[done]] / 60 <= best["minutes"]:  # also stops when the bound is 0
             break
     p = mission.powers(best, s)
     return best | {k: float(p[k]) for k in ("hover", "loiter", "v_loiter")}
@@ -153,7 +153,7 @@ def size():
     print(f"{time.perf_counter()-t0:.0f} s")
     for r in res:
         extra = "" if "cells" not in r else (
-            f" | D{r['D']} {r['rotors']} span {r['span']} S {r['wing_area']} batt {r['battery_kg']:.0f} kg"
+            f" | D{r['D']:.2f} {r['rotors']} trim-{r['trim']} span {r['span']} S {r['wing_area']} batt {r['battery_kg']:.0f} kg"
             f" 4x{r['series']}s{r['parallel']}p coolant {r['coolant_g']} g | hover {r['hover']/1e3:.0f} kW"
             f" loiter {r['loiter']/1e3:.0f} kW | " + ", ".join(f"{k} {v[0]:.1f} {v[1]}" for k, v in r["cases"].items()))
         print(r["airframe"], r["gross"], r["layout"], f"{r['minutes']:.1f} min, {r['limit']}", extra)
@@ -165,7 +165,7 @@ def fits(d, s, coolant_g=0):
     return None if b is None else d | b | dict(coolant_g=coolant_g)
 
 
-AIR = ("layout", "gross", "D", "rotors", "n", "span", "wing_area")
+AIR = ("layout", "gross", "D", "rotors", "n", "span", "wing_area", "trim")
 
 
 def _robust(designs, s, cases=None):
@@ -189,7 +189,7 @@ def _fly_mixed(items, cases):
 def _uncertain(job):
     """Random airframe worlds: in each, every layout gets its best geometry, then must pass all five cases."""
     seeds, gross = job
-    keys = ["eta", "torque", "esc", "boom", "wing", "rotor", "drive", "overhead", "wiring"]
+    keys = ["eta", "torque", "esc", "boom", "wing", "rotor", "drive", "overhead", "wiring", "ambient"]
     keys += [f"{k}:{lay}" for k in ("body", "drag") for lay in mission.LAYOUTS]
     items, tag, worlds = [], [], []
     for n, seed in enumerate(seeds):
@@ -202,7 +202,7 @@ def _uncertain(job):
             p = [mission.powers(b, s) for b in built]
             e = [(q["hover"] * 180 + q["loiter"] * 1200) / b["cells"] for q, b in zip(p, built)]
             h = [q["hover"] / b["cells"] for q, b in zip(p, built)]
-            for k in {*np.argsort(e)[:8].tolist(), *np.argsort(h)[:8].tolist()}:
+            for k in {*np.argsort(e)[:12].tolist(), *np.argsort(h)[:12].tolist()}:
                 items.append((built[k], s))
                 tag.append((n, lay))
     worn = _fly_mixed(items, ["worn"])  # an upper bound on the all-case time; keep each layout's best four
@@ -226,6 +226,12 @@ def _sensitivity(job):
         s = {"pilot": 2.0}
     elif tag == "retire battery at 90% (+25% resistance)":
         cases["worn"] |= dict(r=1.25, q=0.9)
+    elif tag == "retire at 90% capacity, same +50% resistance":
+        cases["worn"] |= dict(q=0.9)
+    elif tag == "retire at 80% capacity, only +25% resistance":
+        cases["worn"] |= dict(r=1.25)
+    elif tag == "no heat loss to air":
+        s = {"ambient": 2.0}
     elif tag == "half the hover time":
         hover = (37.5, 52.5)
     elif tag == "hot-spot fault fixed (70 C limit)":
@@ -247,7 +253,9 @@ def _sensitivity(job):
     return lay, tag, v
 
 
-TAGS = ("base", "pilot 95 kg", "body 10 kg heavier", "retire battery at 90% (+25% resistance)", "half the hover time",
+TAGS = ("base", "pilot 95 kg", "body 10 kg heavier", "retire battery at 90% (+25% resistance)",
+        "retire at 90% capacity, same +50% resistance", "retire at 80% capacity, only +25% resistance", "half the hover time",
+        "no heat loss to air",
         "hot-spot fault fixed (70 C limit)", "module-grade wiring (6.8 mohm)", "best-case wiring (0.5 mohm)")
 
 
@@ -264,14 +272,14 @@ def _dfn(lay):
                      vmin_ecm=float(np.nanmin(a["V"])), vmin_dfn=float(b["V"].min()), ce_min=b["ce_min"])
 
 
-def stress(worlds=96):
+def stress(gross=280, worlds=96):
     t0 = time.perf_counter()
     with ProcessPoolExecutor(4) as ex:
-        w = [ex.submit(_uncertain, (range(i, i + 12), 280)) for i in range(0, worlds, 12)]
+        w = [ex.submit(_uncertain, (range(i, i + 12), gross)) for i in range(0, worlds, 12)]
         w = [x for j in w for x in j.result()]
     M = np.array([[x["minutes"][lay] for lay in mission.LAYOUTS] for x in w])
     names = list(mission.LAYOUTS)
-    summary = dict(worlds=worlds, gross=280,
+    summary = dict(worlds=worlds, gross=gross,
                    win_share={n: float((M.argmax(1) == i)[M.max(1) > 0].sum() / worlds) for i, n in enumerate(names)},
                    minutes={n: dict(zip(("p10", "p50", "p90"), np.percentile(M[:, i], (10, 50, 90)))) for i, n in enumerate(names)},
                    cannot_fly={n: float((M[:, i] == 0).mean()) for i, n in enumerate(names)})
@@ -279,7 +287,7 @@ def stress(worlds=96):
     rank = lambda x: np.argsort(np.argsort(x)).astype(float)
     drivers = {n: sorted(((k, float(np.corrcoef(rank([x["s"][k] for x in w]), rank(M[:, i]))[0, 1])) for k in w[0]["s"]),
                          key=lambda z: -abs(z[1]))[:4] for i, n in enumerate(names)}
-    save("stress.json", dict(summary=summary, drivers=drivers, worlds=w))
+    save(f"stress_{gross}.json", dict(summary=summary, drivers=drivers, worlds=w))
     print(f"{time.perf_counter()-t0:.0f} s", json.dumps(summary, default=float))
     for n in names:
         print(n, "drivers", [(k, round(c, 2)) for k, c in drivers[n]])
@@ -299,4 +307,4 @@ def finalists():
 
 
 if __name__ == "__main__":
-    {"fetch": cell.fetch, "validate": validate, "anchors": anchors, "size": size, "stress": stress, "finalists": finalists}[sys.argv[1]]()
+    {"fetch": cell.fetch, "validate": validate, "anchors": anchors, "size": size, "stress": stress, "finalists": finalists}[sys.argv[1]](*map(int, sys.argv[2:]))

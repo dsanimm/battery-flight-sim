@@ -4,7 +4,9 @@
 
 Which personal aircraft layout flies longest on a real battery cell, and what stops it: energy, power or heat?
 
-Links a measured cell (Molicel INR21700-P45B) to a pack, a mission and an aircraft mass model.
+Links a measured cell (Molicel INR21700-P45B) to a buildable pack, a mission and an aircraft weight model. A design counts
+only if it survives a normal day, a worn battery, a hot day, a motor failure and the loss of one of four packs, and can land
+safely at any moment of the cruise.
 
 ## Run
 
@@ -13,18 +15,18 @@ python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
 .venv/Scripts/python run.py fetch        # public data, checksums enforced
 .venv/Scripts/python run.py validate     # scorecard against measurements; also fits the heat model
-.venv/Scripts/python run.py anchors      # aircraft model against published specs
-.venv/Scripts/python run.py map          # every layout x weight x geometry x scenario
-.venv/Scripts/python run.py crosscheck   # sensitivity and DFN check of headline flights
-.venv/Scripts/python run.py chart        # results/flight_map.html
+.venv/Scripts/python run.py anchors      # weight model against published aircraft
+.venv/Scripts/python run.py size         # best design per layout, weight and airframe scenario
+.venv/Scripts/python run.py stress 280   # 96 random airframes: how often does each layout win?
+.venv/Scripts/python run.py finalists    # one-at-a-time sensitivities and DFN cross-check
 .venv/Scripts/python -m pytest -q
 ```
 
 ## Files
 
 - `cell.py`: published circuit model (ECM), PyBaMM DFN reference, axial heat network, data loaders.
-- `pack.py`: aircraft power to cell power, mission flight, limits, longest-flight search.
-- `mission.py`: hover and forward-flight power, mass closure, layouts, assumptions.
+- `pack.py`: cell layout, cooling mass, operating cases, longest-safe-flight search.
+- `mission.py`: component weights, hover and forward-flight power, motor-failure trim, design candidates.
 - `run.py`: commands above. Results land in `results/`.
 
 ## Data (CC BY 4.0, not committed)

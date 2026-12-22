@@ -10,7 +10,10 @@ TAKEOFF_S, LANDING_S, GOAROUND_S = 75.0, 105.0, 60.0  # hover power; first two m
 V_PACK_MIN, V_CELL_MIN, I_MAX = 2.8, 2.5, 45.0        # per series cell after wiring; weakest cell; weakest cell A
 OVERHEAD = (0.20, 0.25, 0.35)            # ASSUMED case, busbars, BMS, fire barriers per kg of cells
 R_WIRING = (0.5e-3, 2.0e-3, 6.8e-3)      # ohm per cell; ASSUMED except the last = measured module
-SPREAD = dict(current=1.05, r=1.10, q=0.98)  # ASSUMED weakest cell relative to the average cell
+# ASSUMED weakest series group: all its cells are 10% more resistive and 2% smaller, and it carries the full string
+# current. (A single odd cell inside a parallel group sheds current to its neighbours, so this is the harder case.)
+SPREAD = dict(r=1.10, q=0.98)
+AMBIENT = (1.0, 0.5, 0.0)                # share of the module's measured heat loss to air that survives in a pack; ASSUMED
 PACKS = 4                                # independent packs; every motor can draw from any three
 COOLANT_G = (0, 15, 40)                  # g of water-glycol per cell; 0 = no cooling system at all
 PUMP_KG = 1.5                            # ASSUMED pump, hoses, controller
@@ -71,15 +74,16 @@ class _Batch:
         Tm = T[:3].mean(0)
         o = a.step(self.xa, dt, Tm, P=P, r_ext=r["r_ext"])
         bad = ~np.isfinite(o["I"])
-        iw = np.where(bad, 0.0, o["I"]) * SPREAD["current"]
+        iw = np.where(bad, 0.0, o["I"])
         z = w.step(self.xw, dt, Tm, I=iw)
         for x in (self.xa, self.xw):
             for k in x:
                 x[k] = np.where(np.isfinite(x[k]), x[k], 0.0)
         on, q = r["coolant_g"] > 0, z["q"] / 3
+        qj, air = iw**2 * th["R_joint"], r["amb"] * th["G_amb"] * (r["t0"] - T[:3])  # joint heats the top node
         f1, f2 = th["G_ax"] * (T[1] - T[0]), th["G_ax"] * (T[2] - T[1])
         fb, fc = on * th["G_base"] * (T[3] - T[2]), on * g_cool * (T[4] - T[3])
-        self.T = T + dt * np.stack([(q + f1) / c, (q - f1 + f2) / c, (q - f2 + fb) / c, (fc - fb) / cp,
+        self.T = T + dt * np.stack([(q + qj + f1 + air[0]) / c, (q - f1 + f2 + air[1]) / c, (q - f2 + fb + air[2]) / c, (fc - fb) / cp,
                                     -fc / np.maximum(r["coolant_g"] * 3.5, 1.0)])
         hot = self.T[:3].max(0)
         why = np.where(bad | (o["V"] < V_PACK_MIN) | (z["V"] < V_CELL_MIN), "voltage",

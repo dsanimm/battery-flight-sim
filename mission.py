@@ -34,6 +34,7 @@ COAX = 1.25                          # ASSUMED extra induced power of stacked ro
 ROTOR_KG_M2 = (0.7, 0.9, 1.3)        # ASSUMED helicopter rotor, hub, mast per disc m2
 DRIVE_W_KG = (3500.0, 2500.0, 1800.0)  # ASSUMED helicopter dual motor + gearbox
 WING = dict(cd0=0.012, oswald=1.4, cl_max=1.2, eta_prop=0.75)  # tandem; drag tuned to BlackFly's published range
+TRIMS = ("power", "peak")
 WING_ASPECT = (6.0, 8.0, 10.0)        # span / chord of each of the two wings; 10 is a practical cap for this size
 MAX_WIDTH_M = {"multicopter": 5.0, "winged": 8.0, "helicopter": 8.0}
 
@@ -44,12 +45,13 @@ def at(triple, s, key):
 
 
 @lru_cache(maxsize=None)
-def motor_out(kind, n=8):
+def motor_out(kind, n=8, trim="power"):
     """(total power factor, highest single-rotor thrust factor) after losing the worst rotor.
 
-    Least-power trim holding lift, roll, pitch and yaw. Thrust factors are relative to normal hover.
+    Trim holds lift, roll, pitch and yaw. trim="power" spends least emergency power; trim="peak" first minimises the
+    largest rotor thrust (lighter motors), then power. Both are offered to the sizing search.
     """
-    from scipy.optimize import minimize
+    from scipy.optimize import linprog, minimize
     if kind == "flat":
         a = 2 * np.pi * np.arange(n) / n
         x, y, s = np.cos(a), np.sin(a), (-1.0) ** np.arange(n)
@@ -63,7 +65,15 @@ def motor_out(kind, n=8):
     A = np.stack([np.ones(n), x, y, 0.05 * s])
     worst = (0.0, 0.0)
     for k in range(n):
-        b = [(0, 0) if i == k else (0, 3) for i in range(n)]
+        cap = 3.0
+        if trim == "peak":
+            lp = linprog(np.r_[np.zeros(n), 1], A_ub=np.c_[np.eye(n), -np.ones(n)], b_ub=np.zeros(n),
+                         A_eq=np.c_[A, np.zeros(4)], b_eq=[n, 0, 0, 0],
+                         bounds=[(0, 0) if i == k else (0, None) for i in range(n)] + [(0, None)])
+            if not lp.success:
+                return np.inf, np.inf
+            cap = lp.fun * 1.0005
+        b = [(0, 0) if i == k else (0, cap) for i in range(n)]
         r = minimize(lambda t: np.sum(t**1.5), np.ones(n), bounds=b, method="SLSQP",
                      constraints={"type": "eq", "fun": lambda t: A @ t - np.array([n, 0, 0, 0])},
                      options={"maxiter": 300})
@@ -124,10 +134,10 @@ def masses(d, s):
     m = dict(pilot=at(PILOT_KG, s, "pilot"), body=at(L["body_kg"], s, "body:" + name) + GROSS_FRAC * gross, systems=SYSTEMS_KG)
     if name == "helicopter":
         m["rotor"] = at(ROTOR_KG_M2, s, "rotor") * np.pi * d["D"] ** 2 / 4
-        m["drive"] = THRUST_MARGIN**1.5 * shaft / at(DRIVE_W_KG, s, "drive")
+        m["drive"] = 2.0 * shaft / at(DRIVE_W_KG, s, "drive")  # two motors, each able to hover alone
     else:
         n, kind = d["n"], "tandem" if name == "winged" else d["rotors"]
-        peak = max(THRUST_MARGIN, 1.1 * motor_out(kind, n)[1]) if n == 8 else THRUST_MARGIN
+        peak = max(THRUST_MARGIN, 1.1 * motor_out(kind, n, d["trim"])[1]) if n == 8 else THRUST_MARGIN
         p1 = shaft / n * peak**1.5
         m["rotor"] = n * 0.25 * d["D"] ** 2.5                      # ASSUMED fixed-pitch carbon propeller
         omega = L["vtip"] * np.sqrt(peak) / (d["D"] / 2)
@@ -142,17 +152,22 @@ def masses(d, s):
 
 
 def candidates(gross_list):
-    base = dict(n=8, rotors="flat", span=0.0, wing_area=0.0)
+    base = dict(n=8, rotors="flat", span=0.0, wing_area=0.0, trim="power")
     out = []
     for g in gross_list:
-        for D in np.round(np.arange(0.8, 2.05, 0.1), 2):
-            for r in ("flat", "coax"):
-                out.append(base | dict(layout="multicopter", gross=g, D=float(D), rotors=r))
+        for r in ("flat", "coax"):
+            ring = 1.05 / np.sin(np.pi / (4 if r == "coax" else 8))
+            top = MAX_WIDTH_M["multicopter"] / (1 + ring)          # largest rotor inside the width limit
+            for D in top * np.array([1.0, 0.95, 0.9, 0.85, 0.8, 0.7, 0.6]):
+                for trim in TRIMS:
+                    out.append(base | dict(layout="multicopter", gross=g, D=float(D) - 1e-9, rotors=r, trim=trim))
         for D in (5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0):
             out.append(base | dict(layout="helicopter", gross=g, D=D, n=1))
-        for span in (4.5, 5.0, 5.5, 6.0, 7.0, 8.0):
-            for D in (0.9, 1.0, 1.1, 1.2, 1.3, 1.5, 1.7):
-                if 4 * D + 0.8 <= span + 0.4:                     # four per wing plus body, small tip overhang
-                    for ar in WING_ASPECT:
-                        out.append(base | dict(layout="winged", gross=g, D=D, span=span, wing_area=2 * span**2 / ar))
+        for span in (4.0, 4.25, 4.5, 4.75, 5.0, 5.25, 5.5, 5.75, 6.0, 6.5, 7.0, 8.0):
+            top = (span - 0.4) / 4                                 # four per wing plus body, small tip overhang
+            for D in (top, 0.9 * top, 0.8 * top):
+                for ar in WING_ASPECT:
+                    for trim in TRIMS:
+                        out.append(base | dict(layout="winged", gross=g, D=D, span=span, wing_area=2 * span**2 / ar,
+                                               trim=trim))
     return [d for d in out if _geometry(d)[2] <= MAX_WIDTH_M[d["layout"]]]
