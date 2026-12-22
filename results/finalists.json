@@ -8,7 +8,7 @@
   [
    "multicopter",
    "pilot 95 kg",
-   19.0
+   19.666666666666668
   ],
   [
    "multicopter",
@@ -17,18 +17,18 @@
   ],
   [
    "multicopter",
-   "retire battery at 90% (+25% resistance)",
+   "retire at 90%",
    30.333333333333332
   ],
   [
    "multicopter",
-   "retire at 90% capacity, same +50% resistance",
-   30.166666666666668
+   "retire at 90%, harsh wear",
+   30.333333333333332
   ],
   [
    "multicopter",
-   "retire at 80% capacity, only +25% resistance",
-   26.666666666666668
+   "retire at 80%, harsh wear",
+   26.333333333333332
   ],
   [
    "multicopter",
@@ -38,7 +38,7 @@
   [
    "multicopter",
    "no heat loss to air",
-   25.5
+   26.0
   ],
   [
    "multicopter",
@@ -48,12 +48,12 @@
   [
    "multicopter",
    "module-grade wiring (6.8 mohm)",
-   26.166666666666668
+   26.333333333333332
   ],
   [
    "multicopter",
    "best-case wiring (0.5 mohm)",
-   26.5
+   26.666666666666668
   ],
   [
    "helicopter",
@@ -63,37 +63,37 @@
   [
    "helicopter",
    "pilot 95 kg",
-   16.666666666666668
+   17.166666666666668
   ],
   [
    "helicopter",
    "body 10 kg heavier",
-   19.666666666666668
+   20.333333333333332
   ],
   [
    "helicopter",
-   "retire battery at 90% (+25% resistance)",
+   "retire at 90%",
+   27.833333333333332
+  ],
+  [
+   "helicopter",
+   "retire at 90%, harsh wear",
    27.666666666666668
   ],
   [
    "helicopter",
-   "retire at 90% capacity, same +50% resistance",
-   27.5
-  ],
-  [
-   "helicopter",
-   "retire at 80% capacity, only +25% resistance",
-   24.5
+   "retire at 80%, harsh wear",
+   23.833333333333332
   ],
   [
    "helicopter",
    "half the hover time",
-   25.166666666666668
+   25.333333333333332
   ],
   [
    "helicopter",
    "no heat loss to air",
-   22.333333333333332
+   22.833333333333332
   ],
   [
    "helicopter",
@@ -113,7 +113,7 @@
   [
    "winged",
    "base",
-   23.333333333333332
+   24.833333333333332
   ],
   [
    "winged",
@@ -127,43 +127,43 @@
   ],
   [
    "winged",
-   "retire battery at 90% (+25% resistance)",
-   35.0
+   "retire at 90%",
+   37.333333333333336
   ],
   [
    "winged",
-   "retire at 90% capacity, same +50% resistance",
-   27.5
+   "retire at 90%, harsh wear",
+   34.833333333333336
   ],
   [
    "winged",
-   "retire at 80% capacity, only +25% resistance",
-   29.5
+   "retire at 80%, harsh wear",
+   0.0
   ],
   [
    "winged",
    "half the hover time",
-   36.666666666666664
+   37.5
   ],
   [
    "winged",
    "no heat loss to air",
-   13.666666666666666
+   14.333333333333334
   ],
   [
    "winged",
    "hot-spot fault fixed (70 C limit)",
-   32.0
+   32.166666666666664
   ],
   [
    "winged",
    "module-grade wiring (6.8 mohm)",
-   19.833333333333332
+   22.166666666666668
   ],
   [
    "winged",
    "best-case wiring (0.5 mohm)",
-   24.166666666666668
+   25.5
   ]
  ],
  "dfn": {

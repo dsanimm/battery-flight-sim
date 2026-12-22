@@ -9,6 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
+import ageing
 import cell
 import electrode
 import mission
@@ -107,7 +108,7 @@ def rows_for(designs, s, cases):
                 "tandem" if d["layout"] == "winged" else d["rotors"], 8, d["trim"])[0]
             rows.append(dict(p_hover=p["hover"] / d["cells"], p_cruise=p[d.get("fly_at", "loiter")] / d["cells"],
                              r_ext=mission.at(pack.R_WIRING, s, "wiring") if "r_ext" not in c else c["r_ext"], coolant_g=d["coolant_g"], amb=mission.at(pack.AMBIENT, s, "ambient"),
-                             t0=c["t0"], r=c["r"] * pack.CELL["r"], q=c["q"] * pack.CELL["q"], land=motor if c["land"] == "motor" else c["land"],
+                             t0=c["t0"], r=c["r"] * pack.CELL["r"], r_takeoff=c.get("r_takeoff", c["r"]) * pack.CELL["r"], q=c["q"] * pack.CELL["q"], land=motor if c["land"] == "motor" else c["land"],
                              goaround=c["goaround"], t_max=c["t_max"], soc_min=c["soc_min"]))
     return {k: np.array([r[k] for r in rows]) for k in rows[0]}
 
@@ -177,6 +178,33 @@ def loading_test():
         print(f"{n:10s}", dict(zip(res["rates"], np.round(np.mean(v, 0), 1).tolist())))
 
 
+def wear():
+    """Capacity against resistance growth in the CMU flight-duty cells (about 35 s; needs `run.py wear_fetch`, 1.5 GB)."""
+    H = ageing.all_cells()
+    full = [k for k in H if k not in ("07", "23")]  # those two were never fully charged, so the replay would start from the wrong charge
+    names = ("m_land", "m_takeoff", "r10", "r_small")
+    table = {q: {n: [ageing.at_capacity(H[k], q / 100, n)[0] for k in full] for n in names} for q in (95, 90, 85, 80)}
+    summary = {q: {n: dict(cells=int(np.isfinite(x).sum()), **dict(zip(("p10", "p50", "p90"), np.nanpercentile(x, (10, 50, 90))))) for n, x in v.items()}
+               for q, v in table.items()}
+    life = {k: dict(test=ageing.FILES[k][2], to_90=ageing.at_capacity(H[k], 0.9)[1], to_80=ageing.at_capacity(H[k], 0.8)[1], flown=H[k]["flown"],
+                    last_capacity=H[k]["q_ah"][-1] / H[k]["q_ah"][0], last_growth=H[k]["last"][-1, 0], voltage_cutoff=bool(H[k]["last"][-1, 1] < 2.51)) for k in full}
+    miss, low = (np.concatenate([H[k][n] for k in full]) for n in ("miss_mV", "soc_end"))
+    curves = {k: dict(capacity=(h["q_ah"] / h["q_ah"][0]).round(4).tolist(), missions=h["missions"].tolist(),
+                      land=(h["m_land"] / h["m_land"][0]).round(3).tolist(), takeoff=(h["m_takeoff"] / h["m_takeoff"][0]).round(3).tolist()) for k, h in H.items()}
+    none = lambda x: None if isinstance(x, float) and np.isnan(x) else x
+    save("ageing.json", dict(summary=summary, landing_miss_mV=dict(zip(("p5", "p50", "p95"), np.percentile(miss, (5, 50, 95)))),
+                             life={k: {a: none(b) for a, b in v.items()} for k, v in life.items()}, curves=curves))
+    for q, v in summary.items():
+        print(f"{q}% capacity", {n: f"{x['p50']:.2f} ({x['p10']:.2f}-{x['p90']:.2f}, {x['cells']} cells)" for n, x in v.items()})
+    print("landing voltage miss mV p5/p50/p95", np.percentile(miss, (5, 50, 95)).round(), "| landings ending below 30% charge", int((low < 0.3).sum()),
+          np.percentile(miss[low < 0.3], (0, 50, 100)).round(), "lowest charge", round(float(low.min()), 2))
+    share = [v["to_90"] / (v["to_80"] if v["to_80"] == v["to_80"] else v["flown"]) for v in life.values()]
+    print(f"missions to 90% as a share of missions to 80% or failure: {np.median(share):.2f}")
+    early = [v for v in life.values() if np.isnan(v["to_80"])]
+    cut = [v["last_growth"] for v in early if v["voltage_cutoff"]]
+    print(f"never reached 80%: {len(early)} of {len(life)}, of which {len(cut)} by voltage cutoff in flight, with final landing growth {min(cut):.2f}-{max(cut):.2f}")
+
+
 def _cell_point(job):
     """Best re-optimised design for a hypothetical cell. Returns minutes and what stops it."""
     layout, q, r, kg = job
@@ -209,20 +237,21 @@ def cellmap():
 
 
 def _option(job):
-    layout, name, retire, r_new = job
-    pack.use(name, retire, r_new)
+    layout, name, retire, r_new, wear = job
+    pack.use(name, retire, r_new, wear)
     b = _size((layout, 1, 280))
-    return dict(layout=layout, cell=name, retire=retire, r_new=pack.CELL["r"], minutes=float(b["minutes"]), limit=b["limit"], cells=b.get("cells", 0))
+    return dict(layout=layout, cell=name, retire=retire, wear=wear, r_new=pack.CELL["r"], minutes=float(b["minutes"]), limit=b["limit"], cells=b.get("cells", 0))
 
 
 def options():
     """Which cell and which retirement rule? Nominal airframes re-optimised for each choice; newer cells also with no resistance credit."""
-    jobs = [(lay, n, k, r) for lay in ("winged", "multicopter") for n in pack.CELLS for k in pack.RETIRE for r in ((None,) if n == "P45B" else (None, 1.0))]
+    jobs = [(lay, n, k, r, w) for w in ("measured", "harsh") for lay in ("winged", "multicopter") for n in pack.CELLS for k in pack.RETIRE
+            for r in ((None,) if n == "P45B" else (None, 1.0))]
     with ProcessPoolExecutor(8) as ex:
         res = list(ex.map(_option, jobs))
     save("options.json", res)
     for x in res:
-        print(x["layout"], x["cell"], f"retire {x['retire']}% R x{x['r_new']:.2f}: {x['minutes']:.1f} min, {x['limit']}, {x['cells']} cells")
+        print(x["wear"], x["layout"], x["cell"], f"retire {x['retire']}% R x{x['r_new']:.2f}: {x['minutes']:.1f} min, {x['limit']}, {x['cells']} cells")
 
 
 def fits(d, s, coolant_g=0):
@@ -254,8 +283,8 @@ def _fly_mixed(items, cases):
 
 def _uncertain(job):
     """Random airframe worlds: in each, every layout gets its best geometry, then must pass every case."""
-    seeds, gross, name, retire = job
-    pack.use(name, retire)
+    seeds, gross, name, retire, wear = job
+    pack.use(name, retire, wear=wear)
     keys = ["eta", "torque", "esc", "boom", "wing", "rotor", "drive", "overhead", "wiring", "ambient"]
     keys += [f"{k}:{lay}" for k in ("body", "drag") for lay in mission.LAYOUTS]
     items, tag, worlds = [], [], []
@@ -291,12 +320,8 @@ def _sensitivity(job):
     hover = (pack.TAKEOFF_S, pack.LANDING_S)
     if tag == "pilot 95 kg":
         s = {"pilot": 2.0}
-    elif tag == "retire battery at 90% (+25% resistance)":
-        [cases[k].update(r=1.25, q=0.9) for k in ("worn", "worn hot")]
-    elif tag == "retire at 90% capacity, same +50% resistance":
-        [cases[k].update(q=0.9) for k in ("worn", "worn hot")]
-    elif tag == "retire at 80% capacity, only +25% resistance":
-        [cases[k].update(r=1.25) for k in ("worn", "worn hot")]
+    elif tag.startswith("retire at"):
+        [cases[k].update(pack.worn(int(tag[10:12]), "harsh" if "harsh" in tag else "measured")) for k in ("worn", "worn hot")]
     elif tag == "no heat loss to air":
         s = {"ambient": 2.0}
     elif tag == "half the hover time":
@@ -320,8 +345,8 @@ def _sensitivity(job):
     return lay, tag, v
 
 
-TAGS = ("base", "pilot 95 kg", "body 10 kg heavier", "retire battery at 90% (+25% resistance)",
-        "retire at 90% capacity, same +50% resistance", "retire at 80% capacity, only +25% resistance", "half the hover time",
+TAGS = ("base", "pilot 95 kg", "body 10 kg heavier", "retire at 90%", "retire at 90%, harsh wear",
+        "retire at 80%, harsh wear", "half the hover time",
         "no heat loss to air",
         "hot-spot fault fixed (70 C limit)", "module-grade wiring (6.8 mohm)", "best-case wiring (0.5 mohm)")
 
@@ -339,14 +364,14 @@ def _dfn(lay):
                      vmin_ecm=float(np.nanmin(a["V"])), vmin_dfn=float(b["V"].min()), ce_min=b["ce_min"])
 
 
-def stress(gross=280, worlds=96, name="P45B", retire=80):
+def stress(gross=280, worlds=96, name="P45B", retire=80, wear="measured"):
     t0 = time.perf_counter()
     with ProcessPoolExecutor(4) as ex:
-        w = [ex.submit(_uncertain, (range(i, i + 12), gross, name, retire)) for i in range(0, worlds, 12)]
+        w = [ex.submit(_uncertain, (range(i, i + 12), gross, name, retire, wear)) for i in range(0, worlds, 12)]
         w = [x for j in w for x in j.result()]
     M = np.array([[x["minutes"][lay] for lay in mission.LAYOUTS] for x in w])
     names = list(mission.LAYOUTS)
-    summary = dict(worlds=worlds, gross=gross, cell=name, retire=retire,
+    summary = dict(worlds=worlds, gross=gross, cell=name, retire=retire, wear=wear,
                    win_share={n: float((M.argmax(1) == i)[M.max(1) > 0].sum() / worlds) for i, n in enumerate(names)},
                    minutes={n: dict(zip(("p10", "p50", "p90"), np.percentile(M[:, i], (10, 50, 90)))) for i, n in enumerate(names)},
                    cannot_fly={n: float((M[:, i] == 0).mean()) for i, n in enumerate(names)})
@@ -354,7 +379,8 @@ def stress(gross=280, worlds=96, name="P45B", retire=80):
     rank = lambda x: np.argsort(np.argsort(x)).astype(float)
     drivers = {n: sorted(((k, float(np.corrcoef(rank([x["s"][k] for x in w]), rank(M[:, i]))[0, 1])) for k in w[0]["s"]),
                          key=lambda z: -abs(z[1]))[:4] for i, n in enumerate(names)}
-    save(f"stress_{gross}.json" if (name, retire) == ("P45B", 80) else f"stress_{gross}_{name}_{retire}.json", dict(summary=summary, drivers=drivers, worlds=w))
+    tag = ("" if (name, retire) == ("P45B", 80) else f"_{name}_{retire}") + ("_harsh" if wear == "harsh" else "")
+    save(f"stress_{gross}{tag}.json", dict(summary=summary, drivers=drivers, worlds=w))
     print(f"{time.perf_counter()-t0:.0f} s", json.dumps(summary, default=float))
     for n in names:
         print(n, "drivers", [(k, round(c, 2)) for k, c in drivers[n]])
@@ -375,5 +401,5 @@ def finalists():
 
 if __name__ == "__main__":
     {"fetch": cell.fetch, "validate": validate, "anchors": anchors, "size": size, "stress": stress, "finalists": finalists,
-     "cellmap": cellmap, "options": options,
+     "cellmap": cellmap, "options": options, "wear": wear, "wear_fetch": ageing.fetch,
      "loading_fit": loading_fit, "loading_test": loading_test}[sys.argv[1]](*(int(a) if a.isdigit() else a for a in sys.argv[2:]))

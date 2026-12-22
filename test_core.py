@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+import ageing
 import electrode
 import cell
 import json
@@ -105,5 +106,27 @@ def test_cell_selection_resets_cleanly():
     pack.use("P50B", 90)
     assert pack.CASES["worn hot"]["q"] == 0.9 and pack._AVERAGE.params(0.2, 45.0)[1] < cell.ECM().params(0.2, 45.0)[1] - 0.1
     pack.use()
-    assert pack.CELL == dict(q=1.0, r=1.0, kg=0.070) and pack.CASES["worn"]["r"] == 1.5
+    assert pack.CELL == dict(q=1.0, r=1.0, kg=0.070) and pack.CASES["worn"]["r"] == 1.41
     assert np.allclose(pack._AVERAGE.tab, cell.ECM().tab)
+
+
+def test_retirement_values_are_the_measured_medians():
+    m = json.loads((run.OUT / "ageing.json").read_text())["summary"]
+    for q, x in pack.RETIRE.items():
+        assert abs(x["r"] - m[str(q)]["m_land"]["p50"]) < 0.006 and abs(x["r_takeoff"] - m[str(q)]["m_takeoff"]["p50"]) < 0.006
+        assert all(pack.CASES[k][n] == pack.RETIRE[80][n] for k in ("worn", "worn hot") for n in ("q", "r", "r_takeoff"))
+
+
+def test_wear_fit_recovers_a_known_multiplier():
+    """Fly a synthetic worn cell through the logger's format and get its resistance and landing charge back."""
+    t = np.r_[np.arange(0, 80, 10.0), 75 + 1e-3, np.arange(85, 875, 10.0), 875 + 1e-3, np.arange(885, 981, 10.0)]
+    t = np.unique(t[(t < 71) | (t > 74)])
+    i, V = np.where((t < 75) | (t > 875), 15.0, 4.2), []
+    l = int(np.argmax(t > 875))
+    m = cell.ECM(2.0 * 1.6)
+    m.q_ah = 2.4
+    ocv = (m.soc, m.tab[3, :, 1].copy())
+    m.tab[:, :, :2] = ocv[1][None, :, None]
+    V = m.replay(t, np.full(len(t), 30.0), I=i)["V"]
+    a, b, miss = ageing.multipliers(t, i, V, np.full(len(t), 30.0), 0, l, 2.4, ocv)
+    assert abs(a / 3.2 - 1) < 0.02 and abs(b / 3.2 - 1) < 0.02 and abs(miss) < 5

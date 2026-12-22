@@ -4,26 +4,27 @@
   "gross": 260,
   "cell": "P45B",
   "retire": 80,
+  "wear": "measured",
   "win_share": {
-   "multicopter": 0.7708333333333334,
-   "helicopter": 0.16666666666666666,
-   "winged": 0.0625
+   "multicopter": 0.78125,
+   "helicopter": 0.14583333333333334,
+   "winged": 0.07291666666666667
   },
   "minutes": {
    "multicopter": {
-    "p10": 18.333333333333336,
-    "p50": 22.666666666666668,
+    "p10": 18.833333333333336,
+    "p50": 22.75,
     "p90": 26.833333333333332
    },
    "helicopter": {
-    "p10": 9.416666666666666,
-    "p50": 18.166666666666668,
+    "p10": 9.916666666666666,
+    "p50": 18.75,
     "p90": 23.583333333333336
    },
    "winged": {
     "p10": 0.0,
     "p50": 0.0,
-    "p90": 20.583333333333336
+    "p90": 22.083333333333332
    }
   },
   "cannot_fly": {
@@ -36,55 +37,55 @@
   "multicopter": [
    [
     "body:multicopter",
-    -0.7132121540965817
+    -0.7044628323385784
    ],
    [
     "torque",
-    -0.38544492674986436
+    -0.3844953879544221
    ],
    [
     "overhead",
-    -0.33235214324470974
+    -0.34551003798155183
    ],
    [
     "eta",
-    -0.30762344004340747
+    -0.30115301139446554
    ]
   ],
   "helicopter": [
    [
     "body:helicopter",
-    -0.7044628323385784
+    -0.7089256646771569
    ],
    [
     "drive",
-    -0.4449538795442214
+    -0.4484807379272924
    ],
    [
     "rotor",
-    -0.3458898534997287
+    -0.34138632664134555
    ],
    [
     "drag:helicopter",
-    -0.2647042864894194
+    -0.26425664677156807
    ]
   ],
   "winged": [
    [
     "body:winged",
-    -0.4741318502441671
+    -0.4744845360824742
    ],
    [
     "overhead",
-    -0.2898670645686381
+    -0.2883749321758003
    ],
    [
     "ambient",
-    -0.2370591427021161
+    -0.2410607704829083
    ],
    [
     "wing",
-    -0.1987927292457949
+    -0.19499457406402604
    ]
   ]
  },
@@ -110,8 +111,8 @@
     "drag:winged": 0.592715143391088
    },
    "minutes": {
-    "multicopter": 22.166666666666668,
-    "helicopter": 17.5,
+    "multicopter": 22.666666666666668,
+    "helicopter": 18.0,
     "winged": 0.0
    }
   },
@@ -136,8 +137,8 @@
     "drag:winged": 0.9523632599808243
    },
    "minutes": {
-    "multicopter": 18.0,
-    "helicopter": 20.0,
+    "multicopter": 18.5,
+    "helicopter": 20.166666666666668,
     "winged": 0.0
    }
   },
@@ -164,7 +165,7 @@
    "minutes": {
     "multicopter": 25.5,
     "helicopter": 23.5,
-    "winged": 8.833333333333334
+    "winged": 10.666666666666666
    }
   },
   {
@@ -190,7 +191,7 @@
    "minutes": {
     "multicopter": 25.833333333333332,
     "helicopter": 21.666666666666668,
-    "winged": 21.5
+    "winged": 22.833333333333332
    }
   },
   {
@@ -214,8 +215,8 @@
     "drag:winged": 0.8599137080573013
    },
    "minutes": {
-    "multicopter": 19.5,
-    "helicopter": 17.333333333333332,
+    "multicopter": 20.166666666666668,
+    "helicopter": 18.0,
     "winged": 0.0
    }
   },
@@ -240,8 +241,8 @@
     "drag:winged": 1.4418441751781872
    },
    "minutes": {
-    "multicopter": 18.666666666666668,
-    "helicopter": 20.0,
+    "multicopter": 19.333333333333332,
+    "helicopter": 20.5,
     "winged": 0.0
    }
   },
@@ -267,8 +268,8 @@
    },
    "minutes": {
     "multicopter": 26.666666666666668,
-    "helicopter": 13.0,
-    "winged": 15.333333333333334
+    "helicopter": 13.833333333333334,
+    "winged": 17.5
    }
   },
   {
@@ -293,7 +294,7 @@
    },
    "minutes": {
     "multicopter": 22.666666666666668,
-    "helicopter": 19.833333333333332,
+    "helicopter": 20.5,
     "winged": 0.0
    }
   },
@@ -318,7 +319,7 @@
     "drag:winged": 0.9197653919823536
    },
    "minutes": {
-    "multicopter": 22.166666666666668,
+    "multicopter": 22.5,
     "helicopter": 22.5,
     "winged": 0.0
    }
@@ -344,9 +345,9 @@
     "drag:winged": 1.3436614481423166
    },
    "minutes": {
-    "multicopter": 22.0,
-    "helicopter": 14.166666666666666,
-    "winged": 12.0
+    "multicopter": 22.166666666666668,
+    "helicopter": 14.833333333333334,
+    "winged": 14.0
    }
   },
   {
@@ -370,8 +371,8 @@
     "drag:winged": 1.635139672892712
    },
    "minutes": {
-    "multicopter": 18.666666666666668,
-    "helicopter": 17.166666666666668,
+    "multicopter": 19.166666666666668,
+    "helicopter": 17.666666666666668,
     "winged": 0.0
    }
   },
@@ -397,8 +398,8 @@
    },
    "minutes": {
     "multicopter": 27.333333333333332,
-    "helicopter": 19.333333333333332,
-    "winged": 8.333333333333334
+    "helicopter": 20.0,
+    "winged": 9.833333333333334
    }
   },
   {
@@ -422,9 +423,9 @@
     "drag:winged": 0.9524873981877938
    },
    "minutes": {
-    "multicopter": 27.166666666666668,
-    "helicopter": 19.833333333333332,
-    "winged": 10.166666666666666
+    "multicopter": 27.333333333333332,
+    "helicopter": 20.5,
+    "winged": 11.833333333333334
    }
   },
   {
@@ -448,9 +449,9 @@
     "drag:winged": 0.9041386317261016
    },
    "minutes": {
-    "multicopter": 21.333333333333332,
-    "helicopter": 8.5,
-    "winged": 14.666666666666666
+    "multicopter": 21.833333333333332,
+    "helicopter": 8.833333333333334,
+    "winged": 15.666666666666666
    }
   },
   {
@@ -474,8 +475,8 @@
     "drag:winged": 1.0072085116421712
    },
    "minutes": {
-    "multicopter": 20.0,
-    "helicopter": 20.5,
+    "multicopter": 20.5,
+    "helicopter": 21.0,
     "winged": 0.0
    }
   },
@@ -500,8 +501,8 @@
     "drag:winged": 1.5292217207471468
    },
    "minutes": {
-    "multicopter": 18.833333333333332,
-    "helicopter": 13.833333333333334,
+    "multicopter": 19.5,
+    "helicopter": 14.5,
     "winged": 0.0
    }
   },
@@ -526,9 +527,9 @@
     "drag:winged": 1.826708267652191
    },
    "minutes": {
-    "multicopter": 23.5,
-    "helicopter": 15.5,
-    "winged": 5.5
+    "multicopter": 23.833333333333332,
+    "helicopter": 16.166666666666668,
+    "winged": 6.0
    }
   },
   {
@@ -552,9 +553,9 @@
     "drag:winged": 0.2712097257375731
    },
    "minutes": {
-    "multicopter": 24.5,
-    "helicopter": 19.333333333333332,
-    "winged": 28.666666666666668
+    "multicopter": 24.666666666666668,
+    "helicopter": 19.666666666666668,
+    "winged": 31.0
    }
   },
   {
@@ -579,7 +580,7 @@
    },
    "minutes": {
     "multicopter": 23.5,
-    "helicopter": 15.666666666666666,
+    "helicopter": 16.333333333333332,
     "winged": 0.0
    }
   },
@@ -604,8 +605,8 @@
     "drag:winged": 1.128355401056584
    },
    "minutes": {
-    "multicopter": 16.166666666666668,
-    "helicopter": 15.333333333333334,
+    "multicopter": 16.666666666666668,
+    "helicopter": 16.0,
     "winged": 0.0
    }
   },
@@ -657,7 +658,7 @@
    },
    "minutes": {
     "multicopter": 26.5,
-    "helicopter": 11.333333333333334,
+    "helicopter": 12.0,
     "winged": 0.0
    }
   },
@@ -683,7 +684,7 @@
    },
    "minutes": {
     "multicopter": 23.5,
-    "helicopter": 15.333333333333334,
+    "helicopter": 15.833333333333334,
     "winged": 0.0
    }
   },
@@ -709,8 +710,8 @@
    },
    "minutes": {
     "multicopter": 24.833333333333332,
-    "helicopter": 19.5,
-    "winged": 20.5
+    "helicopter": 20.166666666666668,
+    "winged": 22.333333333333332
    }
   },
   {
@@ -734,8 +735,8 @@
     "drag:winged": 1.1078661818560964
    },
    "minutes": {
-    "multicopter": 23.333333333333332,
-    "helicopter": 17.333333333333332,
+    "multicopter": 24.0,
+    "helicopter": 18.0,
     "winged": 0.0
    }
   },
@@ -761,8 +762,8 @@
    },
    "minutes": {
     "multicopter": 23.166666666666668,
-    "helicopter": 6.333333333333333,
-    "winged": 34.5
+    "helicopter": 6.833333333333333,
+    "winged": 36.166666666666664
    }
   },
   {
@@ -786,7 +787,7 @@
     "drag:winged": 0.7173621120527107
    },
    "minutes": {
-    "multicopter": 25.0,
+    "multicopter": 25.166666666666668,
     "helicopter": 21.666666666666668,
     "winged": 0.0
    }
@@ -812,8 +813,8 @@
     "drag:winged": 0.8428500510043075
    },
    "minutes": {
-    "multicopter": 25.166666666666668,
-    "helicopter": 21.666666666666668,
+    "multicopter": 25.333333333333332,
+    "helicopter": 22.333333333333332,
     "winged": 0.0
    }
   },
@@ -838,8 +839,8 @@
     "drag:winged": 0.8291054751098345
    },
    "minutes": {
-    "multicopter": 21.833333333333332,
-    "helicopter": 8.666666666666666,
+    "multicopter": 22.5,
+    "helicopter": 9.166666666666666,
     "winged": 0.0
    }
   },
@@ -864,7 +865,7 @@
     "drag:winged": 0.6107243190690482
    },
    "minutes": {
-    "multicopter": 23.166666666666668,
+    "multicopter": 23.333333333333332,
     "helicopter": 23.333333333333332,
     "winged": 0.0
    }
@@ -891,7 +892,7 @@
    },
    "minutes": {
     "multicopter": 26.833333333333332,
-    "helicopter": 16.833333333333332,
+    "helicopter": 17.333333333333332,
     "winged": 0.0
    }
   },
@@ -917,7 +918,7 @@
    },
    "minutes": {
     "multicopter": 24.833333333333332,
-    "helicopter": 15.666666666666666,
+    "helicopter": 16.333333333333332,
     "winged": 0.0
    }
   },
@@ -943,7 +944,7 @@
    },
    "minutes": {
     "multicopter": 23.333333333333332,
-    "helicopter": 9.166666666666666,
+    "helicopter": 9.666666666666666,
     "winged": 0.0
    }
   },
@@ -970,7 +971,7 @@
    "minutes": {
     "multicopter": 24.333333333333332,
     "helicopter": 23.666666666666668,
-    "winged": 10.166666666666666
+    "winged": 12.666666666666666
    }
   },
   {
@@ -994,8 +995,8 @@
     "drag:winged": 1.9684322693678489
    },
    "minutes": {
-    "multicopter": 15.166666666666666,
-    "helicopter": 9.666666666666666,
+    "multicopter": 15.833333333333334,
+    "helicopter": 10.166666666666666,
     "winged": 0.0
    }
   },
@@ -1020,8 +1021,8 @@
     "drag:winged": 0.29539777861827726
    },
    "minutes": {
-    "multicopter": 16.333333333333332,
-    "helicopter": 24.666666666666668,
+    "multicopter": 17.0,
+    "helicopter": 25.0,
     "winged": 0.0
    }
   },
@@ -1047,7 +1048,7 @@
    },
    "minutes": {
     "multicopter": 22.833333333333332,
-    "helicopter": 20.666666666666668,
+    "helicopter": 20.833333333333332,
     "winged": 0.0
    }
   },
@@ -1073,8 +1074,8 @@
    },
    "minutes": {
     "multicopter": 22.166666666666668,
-    "helicopter": 14.833333333333334,
-    "winged": 22.333333333333332
+    "helicopter": 15.5,
+    "winged": 23.666666666666668
    }
   },
   {
@@ -1124,9 +1125,9 @@
     "drag:winged": 0.981717850190683
    },
    "minutes": {
-    "multicopter": 22.833333333333332,
-    "helicopter": 17.166666666666668,
-    "winged": 11.833333333333334
+    "multicopter": 23.333333333333332,
+    "helicopter": 17.833333333333332,
+    "winged": 14.166666666666666
    }
   },
   {
@@ -1151,7 +1152,7 @@
    },
    "minutes": {
     "multicopter": 26.833333333333332,
-    "helicopter": 18.833333333333332,
+    "helicopter": 19.333333333333332,
     "winged": 0.0
    }
   },
@@ -1176,8 +1177,8 @@
     "drag:winged": 1.7794458521467469
    },
    "minutes": {
-    "multicopter": 18.5,
-    "helicopter": 12.833333333333334,
+    "multicopter": 19.166666666666668,
+    "helicopter": 13.5,
     "winged": 0.0
    }
   },
@@ -1202,7 +1203,7 @@
     "drag:winged": 0.6741494222867462
    },
    "minutes": {
-    "multicopter": 22.166666666666668,
+    "multicopter": 22.333333333333332,
     "helicopter": 0.0,
     "winged": 0.0
    }
@@ -1228,9 +1229,9 @@
     "drag:winged": 0.0903075299849208
    },
    "minutes": {
-    "multicopter": 21.5,
-    "helicopter": 13.333333333333334,
-    "winged": 23.833333333333332
+    "multicopter": 22.0,
+    "helicopter": 14.166666666666666,
+    "winged": 25.5
    }
   },
   {
@@ -1254,8 +1255,8 @@
     "drag:winged": 0.19729222388803946
    },
    "minutes": {
-    "multicopter": 17.5,
-    "helicopter": 19.333333333333332,
+    "multicopter": 18.166666666666668,
+    "helicopter": 19.833333333333332,
     "winged": 0.0
    }
   },
@@ -1280,8 +1281,8 @@
     "drag:winged": 0.9682501816476863
    },
    "minutes": {
-    "multicopter": 21.833333333333332,
-    "helicopter": 9.0,
+    "multicopter": 22.5,
+    "helicopter": 9.5,
     "winged": 0.0
    }
   },
@@ -1306,8 +1307,8 @@
     "drag:winged": 1.3260604367156468
    },
    "minutes": {
-    "multicopter": 20.666666666666668,
-    "helicopter": 19.0,
+    "multicopter": 21.333333333333332,
+    "helicopter": 19.666666666666668,
     "winged": 0.0
    }
   },
@@ -1332,8 +1333,8 @@
     "drag:winged": 0.9313318558301132
    },
    "minutes": {
-    "multicopter": 21.0,
-    "helicopter": 17.333333333333332,
+    "multicopter": 21.166666666666668,
+    "helicopter": 17.833333333333332,
     "winged": 0.0
    }
   },
@@ -1359,7 +1360,7 @@
    },
    "minutes": {
     "multicopter": 25.333333333333332,
-    "helicopter": 20.5,
+    "helicopter": 20.833333333333332,
     "winged": 0.0
    }
   },
@@ -1384,8 +1385,8 @@
     "drag:winged": 1.0708633423115224
    },
    "minutes": {
-    "multicopter": 17.833333333333332,
-    "helicopter": 18.833333333333332,
+    "multicopter": 18.5,
+    "helicopter": 19.333333333333332,
     "winged": 0.0
    }
   },
@@ -1410,7 +1411,7 @@
     "drag:winged": 1.824349221725193
    },
    "minutes": {
-    "multicopter": 12.666666666666666,
+    "multicopter": 13.5,
     "helicopter": 22.166666666666668,
     "winged": 0.0
    }
@@ -1436,8 +1437,8 @@
     "drag:winged": 1.868905841007778
    },
    "minutes": {
-    "multicopter": 19.666666666666668,
-    "helicopter": 13.666666666666666,
+    "multicopter": 20.166666666666668,
+    "helicopter": 14.333333333333334,
     "winged": 0.0
    }
   },
@@ -1462,9 +1463,9 @@
     "drag:winged": 0.35904302534548044
    },
    "minutes": {
-    "multicopter": 22.0,
-    "helicopter": 13.833333333333334,
-    "winged": 20.666666666666668
+    "multicopter": 22.5,
+    "helicopter": 14.333333333333334,
+    "winged": 21.833333333333332
    }
   },
   {
@@ -1488,8 +1489,8 @@
     "drag:winged": 1.3375775250740758
    },
    "minutes": {
-    "multicopter": 23.0,
-    "helicopter": 17.666666666666668,
+    "multicopter": 23.5,
+    "helicopter": 18.166666666666668,
     "winged": 0.0
    }
   },
@@ -1514,9 +1515,9 @@
     "drag:winged": 0.8782357225909018
    },
    "minutes": {
-    "multicopter": 24.0,
-    "helicopter": 15.666666666666666,
-    "winged": 26.666666666666668
+    "multicopter": 24.5,
+    "helicopter": 16.166666666666668,
+    "winged": 27.833333333333332
    }
   },
   {
@@ -1540,8 +1541,8 @@
     "drag:winged": 1.7601621588647962
    },
    "minutes": {
-    "multicopter": 22.333333333333332,
-    "helicopter": 13.333333333333334,
+    "multicopter": 22.666666666666668,
+    "helicopter": 14.0,
     "winged": 0.0
    }
   },
@@ -1567,7 +1568,7 @@
    },
    "minutes": {
     "multicopter": 28.5,
-    "helicopter": 19.666666666666668,
+    "helicopter": 20.166666666666668,
     "winged": 0.0
    }
   },
@@ -1618,8 +1619,8 @@
     "drag:winged": 1.0618363227814562
    },
    "minutes": {
-    "multicopter": 22.0,
-    "helicopter": 24.333333333333332,
+    "multicopter": 22.5,
+    "helicopter": 24.666666666666668,
     "winged": 0.0
    }
   },
@@ -1644,8 +1645,8 @@
     "drag:winged": 0.4542033271704397
    },
    "minutes": {
-    "multicopter": 20.166666666666668,
-    "helicopter": 17.833333333333332,
+    "multicopter": 20.833333333333332,
+    "helicopter": 18.333333333333332,
     "winged": 0.0
    }
   },
@@ -1670,8 +1671,8 @@
     "drag:winged": 1.0752469427919114
    },
    "minutes": {
-    "multicopter": 21.5,
-    "helicopter": 19.0,
+    "multicopter": 21.833333333333332,
+    "helicopter": 19.5,
     "winged": 0.0
    }
   },
@@ -1696,7 +1697,7 @@
     "drag:winged": 0.964387238309814
    },
    "minutes": {
-    "multicopter": 18.833333333333332,
+    "multicopter": 19.333333333333332,
     "helicopter": 0.0,
     "winged": 0.0
    }
@@ -1722,8 +1723,8 @@
     "drag:winged": 0.9372447436075116
    },
    "minutes": {
-    "multicopter": 19.5,
-    "helicopter": 19.333333333333332,
+    "multicopter": 20.0,
+    "helicopter": 19.833333333333332,
     "winged": 0.0
    }
   },
@@ -1748,8 +1749,8 @@
     "drag:winged": 0.8026461428533077
    },
    "minutes": {
-    "multicopter": 18.5,
-    "helicopter": 20.5,
+    "multicopter": 19.0,
+    "helicopter": 21.166666666666668,
     "winged": 0.0
    }
   },
@@ -1775,7 +1776,7 @@
    },
    "minutes": {
     "multicopter": 23.666666666666668,
-    "helicopter": 16.833333333333332,
+    "helicopter": 17.5,
     "winged": 0.0
    }
   },
@@ -1826,9 +1827,9 @@
     "drag:winged": 0.817186802625961
    },
    "minutes": {
-    "multicopter": 18.166666666666668,
-    "helicopter": 16.666666666666668,
-    "winged": 5.166666666666667
+    "multicopter": 18.666666666666668,
+    "helicopter": 17.166666666666668,
+    "winged": 5.5
    }
   },
   {
@@ -1853,7 +1854,7 @@
    },
    "minutes": {
     "multicopter": 27.0,
-    "helicopter": 24.166666666666668,
+    "helicopter": 24.5,
     "winged": 0.0
    }
   },
@@ -1879,7 +1880,7 @@
    },
    "minutes": {
     "multicopter": 23.0,
-    "helicopter": 18.166666666666668,
+    "helicopter": 18.666666666666668,
     "winged": 0.0
    }
   },
@@ -1904,8 +1905,8 @@
     "drag:winged": 1.6192208273784807
    },
    "minutes": {
-    "multicopter": 20.333333333333332,
-    "helicopter": 14.166666666666666,
+    "multicopter": 21.0,
+    "helicopter": 14.833333333333334,
     "winged": 0.0
    }
   },
@@ -1930,9 +1931,9 @@
     "drag:winged": 0.7906440346271905
    },
    "minutes": {
-    "multicopter": 27.166666666666668,
+    "multicopter": 27.333333333333332,
     "helicopter": 24.0,
-    "winged": 8.833333333333334
+    "winged": 12.166666666666666
    }
   },
   {
@@ -1956,9 +1957,9 @@
     "drag:winged": 0.6473374344388835
    },
    "minutes": {
-    "multicopter": 22.333333333333332,
-    "helicopter": 23.333333333333332,
-    "winged": 21.833333333333332
+    "multicopter": 22.5,
+    "helicopter": 23.5,
+    "winged": 23.166666666666668
    }
   },
   {
@@ -1982,8 +1983,8 @@
     "drag:winged": 1.0653634493797457
    },
    "minutes": {
-    "multicopter": 20.5,
-    "helicopter": 20.166666666666668,
+    "multicopter": 21.166666666666668,
+    "helicopter": 20.833333333333332,
     "winged": 0.0
    }
   },
@@ -2034,8 +2035,8 @@
     "drag:winged": 0.1993959072529484
    },
    "minutes": {
-    "multicopter": 19.833333333333332,
-    "helicopter": 11.5,
+    "multicopter": 20.333333333333332,
+    "helicopter": 12.166666666666666,
     "winged": 0.0
    }
   },
@@ -2060,9 +2061,9 @@
     "drag:winged": 1.8881767092614188
    },
    "minutes": {
-    "multicopter": 23.666666666666668,
-    "helicopter": 4.833333333333333,
-    "winged": 7.666666666666667
+    "multicopter": 23.833333333333332,
+    "helicopter": 5.166666666666667,
+    "winged": 10.0
    }
   },
   {
@@ -2086,7 +2087,7 @@
     "drag:winged": 0.06350727481746664
    },
    "minutes": {
-    "multicopter": 19.333333333333332,
+    "multicopter": 20.0,
     "helicopter": 22.0,
     "winged": 0.0
    }
@@ -2112,9 +2113,9 @@
     "drag:winged": 1.7908738034298
    },
    "minutes": {
-    "multicopter": 21.833333333333332,
-    "helicopter": 16.666666666666668,
-    "winged": 16.166666666666668
+    "multicopter": 22.5,
+    "helicopter": 17.166666666666668,
+    "winged": 17.333333333333332
    }
   },
   {
@@ -2138,8 +2139,8 @@
     "drag:winged": 0.6838089703992424
    },
    "minutes": {
-    "multicopter": 16.0,
-    "helicopter": 21.0,
+    "multicopter": 16.666666666666668,
+    "helicopter": 21.666666666666668,
     "winged": 0.0
    }
   },
@@ -2165,8 +2166,8 @@
    },
    "minutes": {
     "multicopter": 26.833333333333332,
-    "helicopter": 18.666666666666668,
-    "winged": 32.833333333333336
+    "helicopter": 19.166666666666668,
+    "winged": 35.666666666666664
    }
   },
   {
@@ -2190,7 +2191,7 @@
     "drag:winged": 0.7735988587888314
    },
    "minutes": {
-    "multicopter": 22.833333333333332,
+    "multicopter": 23.0,
     "helicopter": 21.166666666666668,
     "winged": 0.0
    }
@@ -2217,8 +2218,8 @@
    },
    "minutes": {
     "multicopter": 21.333333333333332,
-    "helicopter": 19.666666666666668,
-    "winged": 15.5
+    "helicopter": 20.0,
+    "winged": 18.333333333333332
    }
   },
   {
@@ -2242,8 +2243,8 @@
     "drag:winged": 0.9959526377649196
    },
    "minutes": {
-    "multicopter": 20.833333333333332,
-    "helicopter": 17.5,
+    "multicopter": 21.166666666666668,
+    "helicopter": 18.166666666666668,
     "winged": 0.0
    }
   },
@@ -2268,9 +2269,9 @@
     "drag:winged": 0.9223799463482621
    },
    "minutes": {
-    "multicopter": 26.666666666666668,
-    "helicopter": 18.333333333333332,
-    "winged": 7.166666666666667
+    "multicopter": 26.833333333333332,
+    "helicopter": 19.0,
+    "winged": 9.0
    }
   },
   {
@@ -2294,8 +2295,8 @@
     "drag:winged": 1.2839369960828146
    },
    "minutes": {
-    "multicopter": 21.833333333333332,
-    "helicopter": 17.0,
+    "multicopter": 22.5,
+    "helicopter": 17.5,
     "winged": 0.0
    }
   },
@@ -2321,8 +2322,8 @@
    },
    "minutes": {
     "multicopter": 24.833333333333332,
-    "helicopter": 18.166666666666668,
-    "winged": 13.666666666666666
+    "helicopter": 18.833333333333332,
+    "winged": 16.0
    }
   },
   {
@@ -2347,8 +2348,8 @@
    },
    "minutes": {
     "multicopter": 27.833333333333332,
-    "helicopter": 15.5,
-    "winged": 19.666666666666668
+    "helicopter": 16.166666666666668,
+    "winged": 21.833333333333332
    }
   },
   {
@@ -2372,9 +2373,9 @@
     "drag:winged": 1.2325812441591435
    },
    "minutes": {
-    "multicopter": 19.5,
+    "multicopter": 20.0,
     "helicopter": 24.666666666666668,
-    "winged": 18.833333333333332
+    "winged": 21.0
    }
   },
   {
@@ -2451,7 +2452,7 @@
    },
    "minutes": {
     "multicopter": 23.0,
-    "helicopter": 16.333333333333332,
+    "helicopter": 17.0,
     "winged": 0.0
    }
   },
@@ -2477,7 +2478,7 @@
    },
    "minutes": {
     "multicopter": 23.166666666666668,
-    "helicopter": 10.5,
+    "helicopter": 11.166666666666666,
     "winged": 0.0
    }
   },
@@ -2504,7 +2505,7 @@
    "minutes": {
     "multicopter": 28.833333333333332,
     "helicopter": 22.833333333333332,
-    "winged": 28.166666666666668
+    "winged": 30.666666666666668
    }
   },
   {
@@ -2528,9 +2529,9 @@
     "drag:winged": 1.6402010677657157
    },
    "minutes": {
-    "multicopter": 17.666666666666668,
-    "helicopter": 3.3333333333333335,
-    "winged": 6.5
+    "multicopter": 18.166666666666668,
+    "helicopter": 3.5,
+    "winged": 8.833333333333334
    }
   },
   {
@@ -2554,8 +2555,8 @@
     "drag:winged": 0.8316819417126332
    },
    "minutes": {
-    "multicopter": 22.166666666666668,
-    "helicopter": 13.333333333333334,
+    "multicopter": 22.833333333333332,
+    "helicopter": 14.0,
     "winged": 0.0
    }
   },
@@ -2581,7 +2582,7 @@
    },
    "minutes": {
     "multicopter": 22.666666666666668,
-    "helicopter": 21.0,
+    "helicopter": 21.5,
     "winged": 0.0
    }
   }

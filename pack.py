@@ -24,10 +24,10 @@ PUMP_KG = 1.5                            # ASSUMED pump, hoses, controller
 # 60 degC leaves 10 degC for the hot-spot miss seen in validation; emergencies may use that margin.
 CASES = {
     "new":       dict(t0=25.0, r=1.0, q=1.0, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.225),
-    "worn":      dict(t0=25.0, r=1.5, q=0.8, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.225),
+    "worn":      dict(t0=25.0, r=1.41, r_takeoff=1.74, q=0.8, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.225),
     "hot day":   dict(t0=35.0, r=1.0, q=1.0, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.10),
     # Added 2026-12-23 after review: Phase 2 flew "worn" and "hot day" only separately. Together they bind for every layout.
-    "worn hot":  dict(t0=35.0, r=1.5, q=0.8, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.10),
+    "worn hot":  dict(t0=35.0, r=1.41, r_takeoff=1.74, q=0.8, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.10),
     "motor out": dict(t0=25.0, r=1.0, q=1.0, land="motor", goaround=False, t_max=70.0, soc_min=0.05, rho=1.225),
     "pack out":  dict(t0=25.0, r=1.0, q=1.0, land=PACKS / (PACKS - 1), goaround=False, t_max=70.0, soc_min=0.05, rho=1.225),
 }
@@ -43,19 +43,29 @@ CELLS = {
     "P50B": dict(q=5.0 / 4.5, r=0.91, kg=0.071, dv=(-0.153, -0.176, -0.153, -0.155, -0.079, -0.040, -0.018, -0.056)),
     "P60B": dict(q=5.8 / 4.5, r=0.853, kg=0.075, dv=(-0.148, -0.200, -0.244, -0.223, -0.134, -0.062, -0.048, -0.060)),
 }
-RETIRE = {80: dict(q=0.8, r=1.5), 90: dict(q=0.9, r=1.25)}  # capacity left and resistance growth at retirement; ASSUMED pairs
+# Capacity left at retirement and the resistance growth that goes with it: medians MEASURED on 20 Sony VTC6 cells flown to end of life
+# (ageing.py, results/ageing.json). Growth is larger for the takeoff hover (cool cell) than for the landing hover (warm cell).
+# The 80% values come from the 9 cells that got that far; 8 others hit the voltage cutoff first. wear="harsh" covers their last flights.
+# Using it for the P45B, P50B and P60B is ASSUMED. Until 2026-12-23 these were guesses: 1.5 at 80%, 1.25 at 90%, for the whole flight.
+RETIRE = {80: dict(q=0.8, r=1.41, r_takeoff=1.74), 90: dict(q=0.9, r=1.13, r_takeoff=1.26)}
 _AVERAGE, _WEAKEST = ECM(), ECM()
 
 
-def use(name="P45B", retire=80, r_new=None):
-    """Select the cell and the retirement rule for every later calculation in this process. r_new overrides the cell's resistance."""
+def use(name="P45B", retire=80, r_new=None, wear="measured"):
+    """Select the cell and the retirement rule for every later calculation in this process. r_new overrides the cell's resistance.
+    wear="harsh" keeps the larger takeoff growth for the whole flight."""
     c = CELLS[name]
     CELL.update(q=c["q"], r=c["r"] if r_new is None else r_new, kg=c["kg"])
     for m in (_AVERAGE, _WEAKEST):
         m.tab = ECM().tab
         m.tab[:, :, :2] += np.interp(m.soc, SOC_DV, c["dv"])[None, :, None]
     for k in ("worn", "worn hot"):
-        CASES[k].update(RETIRE[retire])
+        CASES[k].update(worn(retire, wear))
+
+
+def worn(retire, wear="measured"):
+    x = RETIRE[retire]
+    return x | dict(r=x["r_takeoff"]) if wear == "harsh" else dict(x)
 
 
 def build(battery_kg, s, coolant_g):
@@ -153,9 +163,12 @@ def longest(row, dt=2.5, mark_s=10.0):
     act = np.where(row["p_hover"] < 165)[0]  # beyond ~2.4 kW/kg this cell cannot even take off
     b = _Batch(row).pick(act)
     fail = np.full(len(act), "", dtype="<U8")
+    r_later = b.row["r"]
+    b.row["r"] = b.row.get("r_takeoff", r_later)
     for _ in range(int(np.ceil(TAKEOFF_S / dt))):
         w, _o = b.step(b.row["p_hover"], dt)
         fail = np.where(fail == "", w, fail)
+    b.row["r"] = r_later
     why[act] = fail
     act, b = act[fail == ""], b.pick(np.where(fail == "")[0])
     if not len(act):
