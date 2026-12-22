@@ -1,0 +1,1549 @@
+[
+ {
+  "layout": "winged",
+  "airframe": "nominal",
+  "gross": 280,
+  "designs": 93,
+  "n": 8,
+  "rotors": "flat",
+  "span": 4.5,
+  "wing_area": 4.05,
+  "D": 1.0,
+  "cells": 864,
+  "series": 108,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 75.7790230560966,
+  "masses": {
+   "pilot": 80.0,
+   "body": 53.2,
+   "systems": 4.0,
+   "rotor": 2.0,
+   "drive": 35.97977519229725,
+   "booms": 7.5628332730648085,
+   "wing": 21.47836847854138,
+   "battery": 75.7790230560966
+  },
+  "minutes": 10.666666666666666,
+  "limit": "heat (worn)",
+  "cases": {
+   "new": [
+    32.666666666666664,
+    "heat"
+   ],
+   "worn": [
+    10.666666666666666,
+    "heat"
+   ],
+   "hot day": [
+    23.333333333333332,
+    "heat"
+   ],
+   "motor out": [
+    41.333333333333336,
+    "energy"
+   ],
+   "pack out": [
+    39.166666666666664,
+    "heat"
+   ]
+  },
+  "hover": 60861.67575603282,
+  "loiter": 14348.913542782295,
+  "v_loiter": 31.0
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "nominal",
+  "gross": 280,
+  "designs": 57,
+  "n": 8,
+  "rotors": "coax",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 2.0,
+  "cells": 1056,
+  "series": 88,
+  "parallel": 3,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 93.04912345017584,
+  "masses": {
+   "pilot": 80.0,
+   "body": 39.2,
+   "systems": 4.0,
+   "rotor": 11.313708498984761,
+   "drive": 35.44239210939758,
+   "booms": 16.99477594144182,
+   "battery": 93.04912345017584
+  },
+  "minutes": 24.5,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    31.5,
+    "energy"
+   ],
+   "worn": [
+    24.5,
+    "energy"
+   ],
+   "hot day": [
+    30.5,
+    "energy"
+   ],
+   "motor out": [
+    36.666666666666664,
+    "energy"
+   ],
+   "pack out": [
+    36.0,
+    "energy"
+   ]
+  },
+  "hover": 39521.4299520855,
+  "loiter": 23507.251631593954,
+  "v_loiter": 19.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "nominal",
+  "gross": 280,
+  "designs": 21,
+  "n": 1,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 7.5,
+  "cells": 896,
+  "series": 112,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 79.33976683073416,
+  "masses": {
+   "pilot": 80.0,
+   "body": 56.2,
+   "systems": 4.0,
+   "rotor": 39.760782021995816,
+   "drive": 20.69945114727002,
+   "battery": 79.33976683073416
+  },
+  "minutes": 24.166666666666668,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    31.166666666666668,
+    "energy"
+   ],
+   "worn": [
+    24.166666666666668,
+    "energy"
+   ],
+   "hot day": [
+    30.333333333333332,
+    "energy"
+   ],
+   "motor out": [
+    36.5,
+    "energy"
+   ],
+   "pack out": [
+    35.5,
+    "energy"
+   ]
+  },
+  "hover": 32377.45419315415,
+  "loiter": 20338.251747594288,
+  "v_loiter": 17.0
+ },
+ {
+  "layout": "winged",
+  "airframe": "nominal",
+  "gross": 260,
+  "designs": 51,
+  "n": 8,
+  "rotors": "flat",
+  "span": 4.5,
+  "wing_area": 4.05,
+  "D": 1.0,
+  "cells": 688,
+  "series": 86,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 60.70159383635615,
+  "masses": {
+   "pilot": 80.0,
+   "body": 52.4,
+   "systems": 4.0,
+   "rotor": 2.0,
+   "drive": 32.397406788685146,
+   "booms": 7.022630896417323,
+   "wing": 21.47836847854138,
+   "battery": 60.70159383635615
+  },
+  "minutes": 0.0,
+  "limit": "heat (worn)",
+  "cases": {
+   "new": [
+    21.666666666666668,
+    "heat"
+   ],
+   "worn": [
+    0.0,
+    "heat"
+   ],
+   "hot day": [
+    9.0,
+    "heat"
+   ],
+   "motor out": [
+    34.166666666666664,
+    "heat"
+   ],
+   "pack out": [
+    30.0,
+    "heat"
+   ]
+  },
+  "hover": 54801.911817708555,
+  "loiter": 12899.817305023273,
+  "v_loiter": 30.0
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "nominal",
+  "gross": 260,
+  "designs": 57,
+  "n": 8,
+  "rotors": "coax",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 2.0,
+  "cells": 896,
+  "series": 112,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 78.51285278936226,
+  "masses": {
+   "pilot": 80.0,
+   "body": 38.4,
+   "systems": 4.0,
+   "rotor": 11.313708498984761,
+   "drive": 31.992575337456998,
+   "booms": 15.78086337419598,
+   "battery": 78.51285278936226
+  },
+  "minutes": 22.666666666666668,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    29.333333333333332,
+    "energy"
+   ],
+   "worn": [
+    22.666666666666668,
+    "energy"
+   ],
+   "hot day": [
+    28.166666666666668,
+    "heat"
+   ],
+   "motor out": [
+    34.166666666666664,
+    "energy"
+   ],
+   "pack out": [
+    33.333333333333336,
+    "energy"
+   ]
+  },
+  "hover": 35674.57640227592,
+  "loiter": 21323.701373913213,
+  "v_loiter": 18.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "nominal",
+  "gross": 260,
+  "designs": 21,
+  "n": 1,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 6.5,
+  "cells": 800,
+  "series": 100,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 70.14289739267326,
+  "masses": {
+   "pilot": 80.0,
+   "body": 55.4,
+   "systems": 4.0,
+   "rotor": 29.864765163187972,
+   "drive": 20.59233744413875,
+   "battery": 70.14289739267326
+  },
+  "minutes": 21.333333333333332,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    27.5,
+    "energy"
+   ],
+   "worn": [
+    21.333333333333332,
+    "energy"
+   ],
+   "hot day": [
+    26.166666666666668,
+    "heat"
+   ],
+   "motor out": [
+    32.333333333333336,
+    "energy"
+   ],
+   "pack out": [
+    31.333333333333332,
+    "energy"
+   ]
+  },
+  "hover": 32209.910184768734,
+  "loiter": 20364.290713891078,
+  "v_loiter": 17.0
+ },
+ {
+  "layout": "winged",
+  "airframe": "nominal",
+  "gross": 240,
+  "designs": 19,
+  "n": 8,
+  "rotors": "flat",
+  "span": 4.5,
+  "wing_area": 6.75,
+  "D": 0.9,
+  "cells": 356,
+  "series": 89,
+  "parallel": 1,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 31.230656508282465,
+  "masses": {
+   "pilot": 80.0,
+   "body": 51.6,
+   "systems": 4.0,
+   "rotor": 1.5368669428418325,
+   "drive": 29.352767231536927,
+   "booms": 6.482428519769835,
+   "wing": 35.797280797568966,
+   "battery": 31.230656508282465
+  },
+  "minutes": 0.0,
+  "limit": "current (new)",
+  "cases": {
+   "new": [
+    0.0,
+    "current"
+   ],
+   "worn": [
+    0.0,
+    "current"
+   ],
+   "hot day": [
+    0.0,
+    "current"
+   ],
+   "motor out": [
+    0.0,
+    "current"
+   ],
+   "pack out": [
+    0.0,
+    "current"
+   ]
+  },
+  "hover": 53413.87551965944,
+  "loiter": 10087.184641188293,
+  "v_loiter": 22.0
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "nominal",
+  "gross": 240,
+  "designs": 57,
+  "n": 8,
+  "rotors": "coax",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 2.0,
+  "cells": 728,
+  "series": 91,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 63.86859426308618,
+  "masses": {
+   "pilot": 80.0,
+   "body": 37.6,
+   "systems": 4.0,
+   "rotor": 11.313708498984761,
+   "drive": 28.650746430978923,
+   "booms": 14.56695080695013,
+   "battery": 63.86859426308618
+  },
+  "minutes": 19.666666666666668,
+  "limit": "heat (worn)",
+  "cases": {
+   "new": [
+    26.166666666666668,
+    "energy"
+   ],
+   "worn": [
+    19.666666666666668,
+    "heat"
+   ],
+   "hot day": [
+    23.833333333333332,
+    "heat"
+   ],
+   "motor out": [
+    30.5,
+    "energy"
+   ],
+   "pack out": [
+    29.666666666666668,
+    "energy"
+   ]
+  },
+  "hover": 31948.1389589012,
+  "loiter": 19202.496896684737,
+  "v_loiter": 18.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "nominal",
+  "gross": 240,
+  "designs": 18,
+  "n": 1,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 5.5,
+  "cells": 672,
+  "series": 84,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 59.30499896733696,
+  "masses": {
+   "pilot": 80.0,
+   "body": 54.6,
+   "systems": 4.0,
+   "rotor": 21.38246499849553,
+   "drive": 20.712536034167535,
+   "battery": 59.30499896733696
+  },
+  "minutes": 15.0,
+  "limit": "heat (worn)",
+  "cases": {
+   "new": [
+    22.166666666666668,
+    "heat"
+   ],
+   "worn": [
+    15.0,
+    "heat"
+   ],
+   "hot day": [
+    18.666666666666668,
+    "heat"
+   ],
+   "motor out": [
+    26.166666666666668,
+    "energy"
+   ],
+   "pack out": [
+    24.666666666666668,
+    "heat"
+   ]
+  },
+  "hover": 32397.921176705197,
+  "loiter": 20764.192295316385,
+  "v_loiter": 18.0
+ },
+ {
+  "layout": "winged",
+  "airframe": "nominal",
+  "gross": 220,
+  "designs": 2,
+  "n": 8,
+  "rotors": "flat",
+  "span": 4.5,
+  "wing_area": 4.05,
+  "D": 0.9,
+  "cells": 344,
+  "series": 86,
+  "parallel": 1,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 30.29452662026236,
+  "masses": {
+   "pilot": 80.0,
+   "body": 50.8,
+   "systems": 4.0,
+   "rotor": 1.5368669428418325,
+   "drive": 25.948011815232082,
+   "booms": 5.942226143122349,
+   "wing": 21.47836847854138,
+   "battery": 30.29452662026236
+  },
+  "minutes": 0.0,
+  "limit": "heat (new)",
+  "cases": {
+   "new": [
+    0.0,
+    "heat"
+   ],
+   "worn": [
+    0.0,
+    "heat"
+   ],
+   "hot day": [
+    0.0,
+    "heat"
+   ],
+   "motor out": [
+    0.0,
+    "current"
+   ],
+   "pack out": [
+    0.0,
+    "current"
+   ]
+  },
+  "hover": 47218.1672735899,
+  "loiter": 9809.276130092874,
+  "v_loiter": 27.0
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "nominal",
+  "gross": 220,
+  "designs": 57,
+  "n": 8,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 1.2,
+  "cells": 688,
+  "series": 86,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 60.25819875734308,
+  "masses": {
+   "pilot": 80.0,
+   "body": 36.8,
+   "systems": 4.0,
+   "rotor": 3.1548819312297565,
+   "drive": 20.982718381379073,
+   "booms": 14.804200930048092,
+   "battery": 60.25819875734308
+  },
+  "minutes": 11.166666666666666,
+  "limit": "heat (worn)",
+  "cases": {
+   "new": [
+    18.0,
+    "heat"
+   ],
+   "worn": [
+    11.166666666666666,
+    "heat"
+   ],
+   "hot day": [
+    14.166666666666666,
+    "heat"
+   ],
+   "motor out": [
+    21.333333333333332,
+    "heat"
+   ],
+   "pack out": [
+    20.5,
+    "heat"
+   ]
+  },
+  "hover": 35384.27525370335,
+  "loiter": 24894.350269131304,
+  "v_loiter": 20.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "nominal",
+  "gross": 220,
+  "designs": 7,
+  "n": 1,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 6.0,
+  "cells": 448,
+  "series": 112,
+  "parallel": 1,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 39.3689292080623,
+  "masses": {
+   "pilot": 80.0,
+   "body": 53.8,
+   "systems": 4.0,
+   "rotor": 25.446900494077326,
+   "drive": 17.38417029786039,
+   "battery": 39.3689292080623
+  },
+  "minutes": 7.666666666666667,
+  "limit": "heat (worn)",
+  "cases": {
+   "new": [
+    14.5,
+    "heat"
+   ],
+   "worn": [
+    7.666666666666667,
+    "heat"
+   ],
+   "hot day": [
+    10.833333333333334,
+    "heat"
+   ],
+   "motor out": [
+    19.0,
+    "heat"
+   ],
+   "pack out": [
+    17.166666666666668,
+    "heat"
+   ]
+  },
+  "hover": 27191.792357219034,
+  "loiter": 17481.409822400637,
+  "v_loiter": 16.0
+ },
+ {
+  "layout": "winged",
+  "airframe": "optimistic",
+  "gross": 280,
+  "designs": 208,
+  "n": 8,
+  "rotors": "flat",
+  "span": 6.0,
+  "wing_area": 7.2,
+  "D": 1.3,
+  "cells": 1080,
+  "series": 90,
+  "parallel": 3,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 91.41915724263015,
+  "masses": {
+   "pilot": 75.0,
+   "body": 41.2,
+   "systems": 4.0,
+   "rotor": 3.8537929368350867,
+   "drive": 26.403159119324492,
+   "booms": 7.260319942142217,
+   "wing": 30.86357075906804,
+   "battery": 91.41915724263015
+  },
+  "minutes": 69.66666666666667,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    92.0,
+    "energy"
+   ],
+   "worn": [
+    69.66666666666667,
+    "energy"
+   ],
+   "hot day": [
+    85.66666666666667,
+    "energy"
+   ],
+   "motor out": [
+    108.0,
+    "energy"
+   ],
+   "pack out": [
+    105.5,
+    "energy"
+   ]
+  },
+  "hover": 47523.10825448593,
+  "loiter": 7621.090115306602,
+  "v_loiter": 23.0
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "optimistic",
+  "gross": 280,
+  "designs": 57,
+  "n": 8,
+  "rotors": "coax",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 2.0,
+  "cells": 1440,
+  "series": 90,
+  "parallel": 4,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 121.66825874112894,
+  "masses": {
+   "pilot": 75.0,
+   "body": 29.200000000000003,
+   "systems": 4.0,
+   "rotor": 11.313708498984761,
+   "drive": 26.58179408204818,
+   "booms": 12.236238677838111,
+   "battery": 121.66825874112894
+  },
+  "minutes": 37.666666666666664,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    48.0,
+    "energy"
+   ],
+   "worn": [
+    37.666666666666664,
+    "energy"
+   ],
+   "hot day": [
+    46.333333333333336,
+    "energy"
+   ],
+   "motor out": [
+    55.833333333333336,
+    "energy"
+   ],
+   "pack out": [
+    55.166666666666664,
+    "energy"
+   ]
+  },
+  "hover": 38204.04895368265,
+  "loiter": 21648.621410798223,
+  "v_loiter": 21.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "optimistic",
+  "gross": 280,
+  "designs": 21,
+  "n": 1,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 7.5,
+  "cells": 1296,
+  "series": 108,
+  "parallel": 3,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 109.08962506817545,
+  "masses": {
+   "pilot": 75.0,
+   "body": 46.2,
+   "systems": 4.0,
+   "rotor": 30.925052683774528,
+   "drive": 14.785322248050013,
+   "battery": 109.08962506817545
+  },
+  "minutes": 38.833333333333336,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    49.5,
+    "energy"
+   ],
+   "worn": [
+    38.833333333333336,
+    "energy"
+   ],
+   "hot day": [
+    48.333333333333336,
+    "energy"
+   ],
+   "motor out": [
+    57.833333333333336,
+    "energy"
+   ],
+   "pack out": [
+    56.833333333333336,
+    "energy"
+   ]
+  },
+  "hover": 31298.205720049013,
+  "loiter": 19086.723156147098,
+  "v_loiter": 18.0
+ },
+ {
+  "layout": "winged",
+  "airframe": "optimistic",
+  "gross": 260,
+  "designs": 179,
+  "n": 8,
+  "rotors": "flat",
+  "span": 6.0,
+  "wing_area": 7.2,
+  "D": 1.3,
+  "cells": 896,
+  "series": 112,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 75.33117343240664,
+  "masses": {
+   "pilot": 75.0,
+   "body": 40.4,
+   "systems": 4.0,
+   "rotor": 3.8537929368350867,
+   "drive": 23.809737211129605,
+   "booms": 6.741725660560629,
+   "wing": 30.86357075906804,
+   "battery": 75.33117343240664
+  },
+  "minutes": 63.166666666666664,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    84.0,
+    "energy"
+   ],
+   "worn": [
+    63.166666666666664,
+    "energy"
+   ],
+   "hot day": [
+    78.16666666666667,
+    "energy"
+   ],
+   "motor out": [
+    98.83333333333333,
+    "energy"
+   ],
+   "pack out": [
+    96.16666666666667,
+    "energy"
+   ]
+  },
+  "hover": 42855.20205675764,
+  "loiter": 6801.33964239257,
+  "v_loiter": 22.0
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "optimistic",
+  "gross": 260,
+  "designs": 57,
+  "n": 8,
+  "rotors": "coax",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 2.0,
+  "cells": 1260,
+  "series": 105,
+  "parallel": 3,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 105.9296383685014,
+  "masses": {
+   "pilot": 75.0,
+   "body": 28.4,
+   "systems": 4.0,
+   "rotor": 11.313708498984761,
+   "drive": 23.994431503092752,
+   "booms": 11.362221629421102,
+   "battery": 105.9296383685014
+  },
+  "minutes": 36.166666666666664,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    46.166666666666664,
+    "energy"
+   ],
+   "worn": [
+    36.166666666666664,
+    "energy"
+   ],
+   "hot day": [
+    44.666666666666664,
+    "energy"
+   ],
+   "motor out": [
+    53.833333333333336,
+    "energy"
+   ],
+   "pack out": [
+    53.166666666666664,
+    "energy"
+   ]
+  },
+  "hover": 34485.42385553339,
+  "loiter": 19640.118819435265,
+  "v_loiter": 20.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "optimistic",
+  "gross": 260,
+  "designs": 21,
+  "n": 1,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 7.5,
+  "cells": 1080,
+  "series": 90,
+  "parallel": 3,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 91.26423203853042,
+  "masses": {
+   "pilot": 75.0,
+   "body": 45.4,
+   "systems": 4.0,
+   "rotor": 30.925052683774528,
+   "drive": 13.410715277695049,
+   "battery": 91.26423203853042
+  },
+  "minutes": 35.166666666666664,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    44.833333333333336,
+    "energy"
+   ],
+   "worn": [
+    35.166666666666664,
+    "energy"
+   ],
+   "hot day": [
+    43.833333333333336,
+    "energy"
+   ],
+   "motor out": [
+    52.5,
+    "energy"
+   ],
+   "pack out": [
+    51.5,
+    "energy"
+   ]
+  },
+  "hover": 28388.37859416022,
+  "loiter": 17444.708522430585,
+  "v_loiter": 17.0
+ },
+ {
+  "layout": "winged",
+  "airframe": "optimistic",
+  "gross": 240,
+  "designs": 138,
+  "n": 8,
+  "rotors": "flat",
+  "span": 6.0,
+  "wing_area": 7.2,
+  "D": 1.3,
+  "cells": 704,
+  "series": 88,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 59.15998549941827,
+  "masses": {
+   "pilot": 75.0,
+   "body": 39.6,
+   "systems": 4.0,
+   "rotor": 3.8537929368350867,
+   "drive": 21.299519425699557,
+   "booms": 6.223131378979042,
+   "wing": 30.86357075906804,
+   "battery": 59.15998549941827
+  },
+  "minutes": 52.666666666666664,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    71.0,
+    "energy"
+   ],
+   "worn": [
+    52.666666666666664,
+    "energy"
+   ],
+   "hot day": [
+    67.16666666666667,
+    "energy"
+   ],
+   "motor out": [
+    83.66666666666667,
+    "energy"
+   ],
+   "pack out": [
+    81.0,
+    "energy"
+   ]
+  },
+  "hover": 38337.055155464404,
+  "loiter": 6133.111043090578,
+  "v_loiter": 22.0
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "optimistic",
+  "gross": 240,
+  "designs": 57,
+  "n": 8,
+  "rotors": "coax",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 2.0,
+  "cells": 1068,
+  "series": 89,
+  "parallel": 3,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 90.11002709677697,
+  "masses": {
+   "pilot": 75.0,
+   "body": 27.6,
+   "systems": 4.0,
+   "rotor": 11.313708498984761,
+   "drive": 21.48805982323419,
+   "booms": 10.488204581004094,
+   "battery": 90.11002709677697
+  },
+  "minutes": 33.833333333333336,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    43.333333333333336,
+    "energy"
+   ],
+   "worn": [
+    33.833333333333336,
+    "energy"
+   ],
+   "hot day": [
+    41.833333333333336,
+    "energy"
+   ],
+   "motor out": [
+    50.5,
+    "energy"
+   ],
+   "pack out": [
+    49.666666666666664,
+    "energy"
+   ]
+  },
+  "hover": 30883.200993604492,
+  "loiter": 17693.156802546313,
+  "v_loiter": 19.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "optimistic",
+  "gross": 240,
+  "designs": 21,
+  "n": 1,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 7.5,
+  "cells": 872,
+  "series": 109,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 73.40138002584828,
+  "masses": {
+   "pilot": 75.0,
+   "body": 44.6,
+   "systems": 4.0,
+   "rotor": 30.925052683774528,
+   "drive": 12.073567290377184,
+   "battery": 73.40138002584828
+  },
+  "minutes": 31.0,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    39.666666666666664,
+    "energy"
+   ],
+   "worn": [
+    31.0,
+    "energy"
+   ],
+   "hot day": [
+    38.833333333333336,
+    "energy"
+   ],
+   "motor out": [
+    46.5,
+    "energy"
+   ],
+   "pack out": [
+    45.5,
+    "energy"
+   ]
+  },
+  "hover": 25557.846253835778,
+  "loiter": 15836.731601398898,
+  "v_loiter": 17.0
+ },
+ {
+  "layout": "winged",
+  "airframe": "optimistic",
+  "gross": 220,
+  "designs": 84,
+  "n": 8,
+  "rotors": "flat",
+  "span": 4.5,
+  "wing_area": 4.05,
+  "D": 1.0,
+  "cells": 728,
+  "series": 91,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 61.69069391994154,
+  "masses": {
+   "pilot": 75.0,
+   "body": 38.8,
+   "systems": 4.0,
+   "rotor": 2.0,
+   "drive": 19.196045322031427,
+   "booms": 4.278402823048092,
+   "wing": 15.034857934978964,
+   "battery": 61.69069391994154
+  },
+  "minutes": 39.5,
+  "limit": "heat (worn)",
+  "cases": {
+   "new": [
+    54.333333333333336,
+    "energy"
+   ],
+   "worn": [
+    39.5,
+    "heat"
+   ],
+   "hot day": [
+    50.5,
+    "energy"
+   ],
+   "motor out": [
+    64.0,
+    "energy"
+   ],
+   "pack out": [
+    62.0,
+    "energy"
+   ]
+  },
+  "hover": 41851.66177802321,
+  "loiter": 8232.065259089777,
+  "v_loiter": 27.0
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "optimistic",
+  "gross": 220,
+  "designs": 57,
+  "n": 8,
+  "rotors": "coax",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 2.0,
+  "cells": 880,
+  "series": 110,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 74.20611239383794,
+  "masses": {
+   "pilot": 75.0,
+   "body": 26.8,
+   "systems": 4.0,
+   "rotor": 11.313708498984761,
+   "drive": 19.065991574590203,
+   "booms": 9.614187532587087,
+   "battery": 74.20611239383794
+  },
+  "minutes": 31.0,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    39.833333333333336,
+    "energy"
+   ],
+   "worn": [
+    31.0,
+    "energy"
+   ],
+   "hot day": [
+    38.5,
+    "energy"
+   ],
+   "motor out": [
+    46.333333333333336,
+    "energy"
+   ],
+   "pack out": [
+    45.5,
+    "energy"
+   ]
+  },
+  "hover": 27402.141225601597,
+  "loiter": 15806.828622291288,
+  "v_loiter": 19.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "optimistic",
+  "gross": 220,
+  "designs": 21,
+  "n": 1,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 6.5,
+  "cells": 736,
+  "series": 92,
+  "parallel": 2,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 62.18606717980248,
+  "masses": {
+   "pilot": 75.0,
+   "body": 43.8,
+   "systems": 4.0,
+   "rotor": 23.228150682479534,
+   "drive": 11.785782137717998,
+   "battery": 62.18606717980248
+  },
+  "minutes": 26.333333333333332,
+  "limit": "energy (worn)",
+  "cases": {
+   "new": [
+    33.833333333333336,
+    "energy"
+   ],
+   "worn": [
+    26.333333333333332,
+    "energy"
+   ],
+   "hot day": [
+    33.0,
+    "energy"
+   ],
+   "motor out": [
+    39.666666666666664,
+    "energy"
+   ],
+   "pack out": [
+    38.666666666666664,
+    "energy"
+   ]
+  },
+  "hover": 24948.650271496546,
+  "loiter": 15505.481656178159,
+  "v_loiter": 17.0
+ },
+ {
+  "layout": "winged",
+  "airframe": "pessimistic",
+  "gross": 280,
+  "designs": 0,
+  "minutes": 0.0,
+  "limit": "no room for a battery"
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "pessimistic",
+  "gross": 280,
+  "designs": 46,
+  "n": 8,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 0.8,
+  "cells": 448,
+  "series": 112,
+  "parallel": 1,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 59.864808903976154,
+  "masses": {
+   "pilot": 95.0,
+   "body": 56.2,
+   "systems": 4.0,
+   "rotor": 1.1448668044798924,
+   "drive": 46.20472803524442,
+   "booms": 17.585596256299553,
+   "battery": 59.864808903976154
+  },
+  "minutes": 0.0,
+  "limit": "current (new)",
+  "cases": {
+   "new": [
+    0.0,
+    "current"
+   ],
+   "worn": [
+    0.0,
+    "current"
+   ],
+   "hot day": [
+    0.0,
+    "power"
+   ],
+   "motor out": [
+    0.0,
+    "current"
+   ],
+   "pack out": [
+    0.0,
+    "current"
+   ]
+  },
+  "hover": 73199.74471882982,
+  "loiter": 61095.435576786,
+  "v_loiter": 23.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "pessimistic",
+  "gross": 280,
+  "designs": 3,
+  "n": 1,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 5.0,
+  "cells": 436,
+  "series": 109,
+  "parallel": 1,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 41.35756415865424,
+  "masses": {
+   "pilot": 95.0,
+   "body": 76.2,
+   "systems": 4.0,
+   "rotor": 25.525440310417068,
+   "drive": 37.91699553092868,
+   "battery": 41.35756415865424
+  },
+  "minutes": 0.0,
+  "limit": "heat (new)",
+  "cases": {
+   "new": [
+    0.0,
+    "heat"
+   ],
+   "worn": [
+    0.0,
+    "heat"
+   ],
+   "hot day": [
+    0.0,
+    "heat"
+   ],
+   "motor out": [
+    4.833333333333333,
+    "heat"
+   ],
+   "pack out": [
+    0.0,
+    "current"
+   ]
+  },
+  "hover": 44760.140544658025,
+  "loiter": 30331.933961796967,
+  "v_loiter": 18.0
+ },
+ {
+  "layout": "winged",
+  "airframe": "pessimistic",
+  "gross": 260,
+  "designs": 0,
+  "minutes": 0.0,
+  "limit": "no room for a battery"
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "pessimistic",
+  "gross": 260,
+  "designs": 23,
+  "n": 8,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 0.8,
+  "cells": 448,
+  "series": 112,
+  "parallel": 1,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 46.57614777466992,
+  "masses": {
+   "pilot": 95.0,
+   "body": 55.4,
+   "systems": 4.0,
+   "rotor": 1.1448668044798924,
+   "drive": 41.54950318285778,
+   "booms": 16.32948223799244,
+   "battery": 46.57614777466992
+  },
+  "minutes": 0.0,
+  "limit": "current (new)",
+  "cases": {
+   "new": [
+    0.0,
+    "current"
+   ],
+   "worn": [
+    0.0,
+    "current"
+   ],
+   "hot day": [
+    0.0,
+    "current"
+   ],
+   "motor out": [
+    0.0,
+    "current"
+   ],
+   "pack out": [
+    0.0,
+    "current"
+   ]
+  },
+  "hover": 65824.7143854941,
+  "loiter": 54959.871950595225,
+  "v_loiter": 22.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "pessimistic",
+  "gross": 260,
+  "designs": 0,
+  "minutes": 0.0,
+  "limit": "no room for a battery"
+ },
+ {
+  "layout": "winged",
+  "airframe": "pessimistic",
+  "gross": 240,
+  "designs": 0,
+  "minutes": 0.0,
+  "limit": "no room for a battery"
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "pessimistic",
+  "gross": 240,
+  "designs": 2,
+  "n": 8,
+  "rotors": "flat",
+  "span": 0.0,
+  "wing_area": 0.0,
+  "D": 0.8,
+  "cells": 348,
+  "series": 87,
+  "parallel": 1,
+  "cooling_kg": 0.0,
+  "coolant_g": 0,
+  "battery_kg": 33.12814379258924,
+  "masses": {
+   "pilot": 95.0,
+   "body": 54.6,
+   "systems": 4.0,
+   "rotor": 1.1448668044798924,
+   "drive": 37.05362118324552,
+   "booms": 15.07336821968533,
+   "battery": 33.12814379258924
+  },
+  "minutes": 0.0,
+  "limit": "power (new)",
+  "cases": {
+   "new": [
+    0.0,
+    "power"
+   ],
+   "worn": [
+    0.0,
+    "power"
+   ],
+   "hot day": [
+    0.0,
+    "power"
+   ],
+   "motor out": [
+    0.0,
+    "power"
+   ],
+   "pack out": [
+    0.0,
+    "power"
+   ]
+  },
+  "hover": 58702.12263673263,
+  "loiter": 49038.20598098793,
+  "v_loiter": 21.0
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "pessimistic",
+  "gross": 240,
+  "designs": 0,
+  "minutes": 0.0,
+  "limit": "no room for a battery"
+ },
+ {
+  "layout": "winged",
+  "airframe": "pessimistic",
+  "gross": 220,
+  "designs": 0,
+  "minutes": 0.0,
+  "limit": "no room for a battery"
+ },
+ {
+  "layout": "multicopter",
+  "airframe": "pessimistic",
+  "gross": 220,
+  "designs": 0,
+  "minutes": 0.0,
+  "limit": "no room for a battery"
+ },
+ {
+  "layout": "helicopter",
+  "airframe": "pessimistic",
+  "gross": 220,
+  "designs": 0,
+  "minutes": 0.0,
+  "limit": "no room for a battery"
+ }
+]

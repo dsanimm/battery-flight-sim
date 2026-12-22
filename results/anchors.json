@@ -1,38 +1,58 @@
 [
  {
-  "scenario": "optimistic",
-  "blackfly_kwh": 9.787802478905972,
-  "blackfly_spec_max_kwh": 9.600000000000001,
-  "helix_kwh": 6.366518774589689,
-  "helix_spec_kwh": 6.4,
-  "jetson_min_if_4m2": 14.384213956432824,
-  "jetson_spec_min": 20,
-  "volta_min": 25.31880279615146,
-  "volta_spec_min": 40,
-  "volta_hover_kw": 72.22118276841336
+  "aircraft": "Jetson ONE, ~1.2 m rotors",
+  "empty_model": [
+   56.726615587850006,
+   74.75643277366937,
+   106.5924432775243
+  ],
+  "empty_published": 55,
+  "hover_kw": [
+   38.39700931494873,
+   39.721044118912474,
+   41.635311305366095
+  ]
  },
  {
-  "scenario": "nominal",
-  "blackfly_kwh": 11.634585694358966,
-  "blackfly_spec_max_kwh": 9.600000000000001,
-  "helix_kwh": 7.043064549260682,
-  "helix_spec_kwh": 6.4,
-  "jetson_min_if_4m2": 13.021051948062928,
-  "jetson_spec_min": 20,
-  "volta_min": 23.654535356155893,
-  "volta_spec_min": 40,
-  "volta_hover_kw": 74.71156838111727
+  "aircraft": "LIFT HEXA, ~0.65 m rotors, floats",
+  "empty_model": [
+   69.2417040485116,
+   91.25154791320399,
+   128.69701657597432
+  ],
+  "empty_published": 136,
+  "hover_kw": [
+   65.57029999769546,
+   67.83134482520221,
+   71.10032529870593
+  ]
  },
  {
-  "scenario": "pessimistic",
-  "blackfly_kwh": 14.661234204329753,
-  "blackfly_spec_max_kwh": 9.600000000000001,
-  "helix_kwh": 8.409268137237962,
-  "helix_spec_kwh": 6.4,
-  "jetson_min_if_4m2": 11.124363788480206,
-  "jetson_spec_min": 20,
-  "volta_min": 20.790973998689005,
-  "volta_spec_min": 40,
-  "volta_hover_kw": 81.41647309145182
+  "aircraft": "Pivotal Helix",
+  "empty_model": [
+   92.67198200620646,
+   122.21469867450311,
+   164.1876050347841
+  ],
+  "empty_published": 114,
+  "hover_kw": [
+   56.687174553865084,
+   58.64190471089492,
+   61.46802060057661
+  ]
+ },
+ {
+  "aircraft": "Aquinea Volta, conversion",
+  "empty_model": [
+   122.25520954035936,
+   154.15853255598512,
+   208.88885405030305
+  ],
+  "empty_published": 298,
+  "hover_kw": [
+   75.18190675735741,
+   77.77438630071457,
+   81.52254949592974
+  ]
  }
 ]

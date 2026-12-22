@@ -1,0 +1,147 @@
+{
+ "sensitivity": [
+  [
+   "multicopter",
+   "base",
+   24.5
+  ],
+  [
+   "multicopter",
+   "pilot 95 kg",
+   19.333333333333332
+  ],
+  [
+   "multicopter",
+   "body 10 kg heavier",
+   19.666666666666668
+  ],
+  [
+   "multicopter",
+   "retire battery at 90% (+25% resistance)",
+   28.0
+  ],
+  [
+   "multicopter",
+   "half the hover time",
+   25.5
+  ],
+  [
+   "multicopter",
+   "hot-spot fault fixed (70 C limit)",
+   24.5
+  ],
+  [
+   "multicopter",
+   "module-grade wiring (6.8 mohm)",
+   24.166666666666668
+  ],
+  [
+   "multicopter",
+   "best-case wiring (0.5 mohm)",
+   24.5
+  ],
+  [
+   "helicopter",
+   "base",
+   24.166666666666668
+  ],
+  [
+   "helicopter",
+   "pilot 95 kg",
+   18.166666666666668
+  ],
+  [
+   "helicopter",
+   "body 10 kg heavier",
+   21.0
+  ],
+  [
+   "helicopter",
+   "retire battery at 90% (+25% resistance)",
+   27.666666666666668
+  ],
+  [
+   "helicopter",
+   "half the hover time",
+   25.166666666666668
+  ],
+  [
+   "helicopter",
+   "hot-spot fault fixed (70 C limit)",
+   24.166666666666668
+  ],
+  [
+   "helicopter",
+   "module-grade wiring (6.8 mohm)",
+   24.0
+  ],
+  [
+   "helicopter",
+   "best-case wiring (0.5 mohm)",
+   24.333333333333332
+  ],
+  [
+   "winged",
+   "base",
+   10.666666666666666
+  ],
+  [
+   "winged",
+   "pilot 95 kg",
+   0.0
+  ],
+  [
+   "winged",
+   "body 10 kg heavier",
+   0.0
+  ],
+  [
+   "winged",
+   "retire battery at 90% (+25% resistance)",
+   22.166666666666668
+  ],
+  [
+   "winged",
+   "half the hover time",
+   27.0
+  ],
+  [
+   "winged",
+   "hot-spot fault fixed (70 C limit)",
+   23.333333333333332
+  ],
+  [
+   "winged",
+   "module-grade wiring (6.8 mohm)",
+   7.833333333333333
+  ],
+  [
+   "winged",
+   "best-case wiring (0.5 mohm)",
+   13.333333333333334
+  ]
+ ],
+ "dfn": {
+  "multicopter": {
+   "completed": 1.0,
+   "rms_mV": 5.993323822591874,
+   "vmin_ecm": 3.2800439961252543,
+   "vmin_dfn": 3.286578467853667,
+   "ce_min": 729.6402147939262
+  },
+  "helicopter": {
+   "completed": 1.0,
+   "rms_mV": 5.953471433064973,
+   "vmin_ecm": 3.283693728734745,
+   "vmin_dfn": 3.291587614127338,
+   "ce_min": 738.5384274278604
+  },
+  "winged": {
+   "completed": 1.0,
+   "rms_mV": 9.292734554909785,
+   "vmin_ecm": 3.1964908125199267,
+   "vmin_dfn": 3.1650157823878486,
+   "ce_min": 509.2506801062448
+  }
+ }
+}

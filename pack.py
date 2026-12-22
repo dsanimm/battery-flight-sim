@@ -1,76 +1,178 @@
-"""Pack layer: turn aircraft power into cell power, fly the mission, find the longest safe flight."""
+"""Pack layer: buildable cell layout, cooling mass, worst-cell mission simulation, longest safe flight."""
 from __future__ import annotations
 
 import numpy as np
 
+from mission import at
 from cell import CAPACITY_AH, ECM, MASS_KG, fitted_heat
 
-LIMITS = dict(v_min=2.8, i_max=45.0, t_max=60.0, soc_reserve=0.20)
-# t_max: tests stop at 70 degC on the surface; 10 degC margin covers the worst hot-spot miss seen in validation.
 TAKEOFF_S, LANDING_S, GOAROUND_S = 75.0, 105.0, 60.0  # hover power; first two match the measured eVTOL cycle
-CELL_FRACTION = {"optimistic": 0.80, "nominal": 0.75, "pessimistic": 0.65}      # ASSUMED cells / whole pack
-R_WIRING = {"optimistic": 0.5e-3, "nominal": 2.0e-3, "pessimistic": 6.8e-3}     # ohm per cell; last = measured module
-COOLING = ("none", "module")  # no cooling at all / the measured bottom plate at 0.025 L/min per cell
+V_PACK_MIN, V_CELL_MIN, I_MAX = 2.8, 2.5, 45.0        # per series cell after wiring; weakest cell; weakest cell A
+OVERHEAD = (0.20, 0.25, 0.35)            # ASSUMED case, busbars, BMS, fire barriers per kg of cells
+R_WIRING = (0.5e-3, 2.0e-3, 6.8e-3)      # ohm per cell; ASSUMED except the last = measured module
+SPREAD = dict(current=1.05, r=1.10, q=0.98)  # ASSUMED weakest cell relative to the average cell
+PACKS = 4                                # independent packs; every motor can draw from any three
+COOLANT_G = (0, 15, 40)                  # g of water-glycol per cell; 0 = no cooling system at all
+PUMP_KG = 1.5                            # ASSUMED pump, hoses, controller
+
+# Operating cases, fixed before any Phase 2 result was seen. A design counts only if it passes all five.
+# land = landing power multiplier ('motor' is filled per layout). Heat limits are on the predicted surface:
+# 60 degC leaves 10 degC for the hot-spot miss seen in validation; emergencies may use that margin.
+CASES = {
+    "new":       dict(t0=25.0, r=1.0, q=1.0, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.225),
+    "worn":      dict(t0=25.0, r=1.5, q=0.8, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.225),
+    "hot day":   dict(t0=35.0, r=1.0, q=1.0, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.10),
+    "motor out": dict(t0=25.0, r=1.0, q=1.0, land="motor", goaround=False, t_max=70.0, soc_min=0.05, rho=1.225),
+    "pack out":  dict(t0=25.0, r=1.0, q=1.0, land=PACKS / (PACKS - 1), goaround=False, t_max=70.0, soc_min=0.05, rho=1.225),
+}
 
 
-def fly(p_hover, p_cruise, t_cruise, r_ext, cooling, t0=25.0, dt=2.0, aged=(1.0, 1.0), limits=LIMITS):
-    """Fly takeoff, cruise, landing, go-around for a batch of cells (arrays of W per cell).
+def build(battery_kg, s, coolant_g):
+    """Largest 4-pack layout that fits: PACKS x (series x parallel). Returns None if nothing fits."""
+    plate_kg = fitted_heat().th["C_plate"] / 4 / 900 if coolant_g else 0.0  # aluminium, 900 J/kg/K
+    per_cell = MASS_KG * (1 + at(OVERHEAD, s, "overhead")) + plate_kg + coolant_g / 1000
+    n_max = int((battery_kg - (PUMP_KG if coolant_g else 0.0)) / per_cell)
+    fits = [(PACKS * ns * np_, ns, np_) for ns in range(84, 113) for np_ in [n_max // (PACKS * ns)] if np_ > 0]
+    if not fits:
+        return None
+    n, ns, np_ = max(fits)
+    return dict(cells=n, series=ns, parallel=np_, cooling_kg=n * (plate_kg + coolant_g / 1000) + (PUMP_KG if coolant_g else 0))
 
-    Returns a boolean 'ok' and the first limit each cell hit ('' if none).
-    """
-    p_hover, p_cruise, t_cruise, r_ext, cooling = np.broadcast_arrays(p_hover, p_cruise, t_cruise, r_ext, cooling)
-    n, th = p_hover.shape, fitted_heat().th
-    ecm = ECM(r_scale=aged[0], q_scale=aged[1])
-    x, Tn, Tp = ecm.start(n), np.full((3, *n), float(t0)), np.full(n, float(t0))
-    on = (cooling == "module").astype(float)
-    g_cool = fitted_heat().g_cool(0.1) / 4
-    c, cp = th["C_cell"] / 3, th["C_plate"] / 4
-    land0 = TAKEOFF_S + t_cruise
-    land1 = land0 + LANDING_S
-    end = land1 + GOAROUND_S
-    why = np.full(n, "", dtype="<U8")
-    peak, vlow, soc_land = Tn.max(0), np.full(n, 9.0), np.full(n, np.nan)
-    for t in np.arange(0.0, end.max(), dt):
-        live = (t < end) & (why == "")
-        if not live.any():
-            break
-        P = np.where((t >= TAKEOFF_S) & (t < land0), p_cruise, p_hover)
-        o = ecm.step(x, dt, Tn.mean(0), P=P, r_ext=r_ext)
+
+class _Batch:
+    """State of a batch of flights: the average cell (sets pack voltage and current) and the weakest cell (sets limits)."""
+
+    def __init__(self, row):
+        self.row, n = row, len(row["p_hover"])
+        self.xa, self.xw = ECM().start((n,)), ECM().start((n,))
+        self.T = np.repeat(np.asarray(row["t0"], float)[None], 5, 0)  # weakest cell top, middle, bottom, plate, coolant
+
+    def pick(self, idx):
+        b = object.__new__(_Batch)
+        b.row = {k: v[idx] for k, v in self.row.items()}
+        b.xa, b.xw = ({k: v[idx] for k, v in x.items()} for x in (self.xa, self.xw))
+        b.T = self.T[:, idx]
+        return b
+
+    def vector(self):
+        return np.stack([*self.xa.values(), *self.xw.values(), *self.T])
+
+    def load(self, z):
+        self.xa, self.xw = dict(zip(self.xa, z[:4])), dict(zip(self.xw, z[4:8]))
+        self.T = z[8:].copy()
+        return self
+
+    def step(self, P, dt, a=ECM(), w=ECM()):
+        """Advance dt at average-cell power P. Returns the limit hit per flight ('' = none) and a log."""
+        r, th, T = self.row, fitted_heat().th, self.T
+        c, cp, g_cool = th["C_cell"] / 3, th["C_plate"] / 4, fitted_heat().g_cool(0.1) / 4
+        a.r_scale, a.q_ah = r["r"], CAPACITY_AH * r["q"]
+        w.r_scale, w.q_ah = r["r"] * SPREAD["r"], CAPACITY_AH * r["q"] * SPREAD["q"]
+        Tm = T[:3].mean(0)
+        o = a.step(self.xa, dt, Tm, P=P, r_ext=r["r_ext"])
         bad = ~np.isfinite(o["I"])
-        I, V, q = (np.where(bad, 0.0, o[k]) for k in ("I", "V", "q"))
-        for k in ("soc", "u1", "u2", "h"):
-            x[k] = np.where(np.isfinite(x[k]), x[k], 0.0)
-        f1, f2 = th["G_ax"] * (Tn[1] - Tn[0]), th["G_ax"] * (Tn[2] - Tn[1])
-        fb = on * th["G_base"] * (Tp - Tn[2])
-        Tn = Tn + dt / c * np.stack([q / 3 + f1, q / 3 - f1 + f2, q / 3 - f2 + fb])
-        Tp = Tp + dt / cp * (-fb + on * g_cool * (t0 - Tp))
-        landed = (t < land1) & (t + dt >= land1)
-        soc_land = np.where(landed, x["soc"], soc_land)
-        for name, hit in (("voltage", bad | (V < limits["v_min"])), ("current", I > limits["i_max"]),
-                          ("heat", Tn.max(0) > limits["t_max"]),
-                          ("energy", (t < land1) & (x["soc"] < limits["soc_reserve"]))):
-            why = np.where(live & (why == "") & hit, name, why)
-        peak = np.where(live, np.maximum(peak, Tn.max(0)), peak)
-        vlow = np.where(live & ~bad, np.minimum(vlow, V), vlow)
-    return dict(ok=why == "", why=why, peak=peak, vlow=vlow, soc_land=soc_land)
+        iw = np.where(bad, 0.0, o["I"]) * SPREAD["current"]
+        z = w.step(self.xw, dt, Tm, I=iw)
+        for x in (self.xa, self.xw):
+            for k in x:
+                x[k] = np.where(np.isfinite(x[k]), x[k], 0.0)
+        on, q = r["coolant_g"] > 0, z["q"] / 3
+        f1, f2 = th["G_ax"] * (T[1] - T[0]), th["G_ax"] * (T[2] - T[1])
+        fb, fc = on * th["G_base"] * (T[3] - T[2]), on * g_cool * (T[4] - T[3])
+        self.T = T + dt * np.stack([(q + f1) / c, (q - f1 + f2) / c, (q - f2 + fb) / c, (fc - fb) / cp,
+                                    -fc / np.maximum(r["coolant_g"] * 3.5, 1.0)])
+        hot = self.T[:3].max(0)
+        why = np.where(bad | (o["V"] < V_PACK_MIN) | (z["V"] < V_CELL_MIN), "voltage",
+                       np.where(iw > I_MAX, "current", np.where(hot > r["t_max"], "heat",
+                                np.where(self.xw["soc"] < r["soc_min"], "energy", "")))).astype("<U8")
+        return why, dict(hot=hot, V=o["V"], I=iw, soc=self.xw["soc"])
 
 
-def longest(p_hover, p_cruise, r_ext, cooling, t_hi=3 * 3600.0, iters=11, **kw):
-    """Longest cruise (s) that still lands and goes around inside every limit; also what stops a longer one."""
-    p_hover = np.asarray(p_hover, float)
-    lo, base = np.zeros(p_hover.shape), fly(p_hover, p_cruise, np.zeros(p_hover.shape), r_ext, cooling, **kw)
-    # energy alone gives a safe upper bound, so the search never simulates absurd durations
-    hi = np.minimum(t_hi, 1.05 * CAPACITY_AH * 4.0 * 3600 / np.maximum(p_cruise, 1e-9))
-    why = base["why"].copy()
-    for _ in range(iters):
-        mid = 0.5 * (lo + hi)
-        r = fly(p_hover, p_cruise, mid, r_ext, cooling, **kw)
-        ok = r["ok"] & base["ok"]
-        why = np.where(~ok & base["ok"], r["why"], why)
-        lo, hi = np.where(ok, mid, lo), np.where(ok, hi, mid)
-    total = np.where(base["ok"], lo + TAKEOFF_S + LANDING_S, 0.0)
-    return total, why
+def _land(b, dt):
+    """Landing, then go-around where required. The reserve applies until touchdown, not during the go-around."""
+    n = len(b.row["p_hover"])
+    why, P = np.full(n, "", dtype="<U8"), b.row["p_hover"] * b.row["land"]
+    log = dict(peak=b.T[:3].max(0), vlow=np.full(n, 9.0), i_max=np.zeros(n), soc_land=np.zeros(n))
+    n1, n2 = int(np.ceil(LANDING_S / dt)), int(np.ceil(GOAROUND_S / dt))
+    for k in range(n1 + n2):
+        w, o = b.step(P, dt)
+        if k >= n1:
+            w = np.where(~b.row["goaround"] | (w == "energy"), "", w)
+        else:
+            log["soc_land"] = o["soc"]
+        use = (why == "") & ((k < n1) | b.row["goaround"])
+        log["peak"] = np.where(use, np.maximum(log["peak"], o["hot"]), log["peak"])
+        log["vlow"], log["i_max"] = np.where(use, np.fmin(log["vlow"], o["V"]), log["vlow"]), np.where(use, np.maximum(log["i_max"], o["I"]), log["i_max"])
+        why = np.where(why == "", w, why)
+        if (why != "").all():
+            break
+    return why, log
 
 
-def cell_power(pack_w, battery_kg, cell_fraction):
-    return np.asarray(pack_w) / (np.asarray(battery_kg) * cell_fraction / MASS_KG)
+def longest(row, dt=2.5, mark_s=10.0):
+    """Longest flight that passes every limit: total airborne s (0 = cannot fly), binding limit, landing log.
+
+    Takeoff and cruise are flown once with a checkpoint every mark_s; landings are then tried from the checkpoints.
+    """
+    n = len(row["p_hover"])
+    out, why = np.zeros(n), np.full(n, "power", dtype="<U8")
+    log = {k: np.full(n, np.nan) for k in ("peak", "vlow", "i_max", "soc_land")}
+    act = np.where(row["p_hover"] < 165)[0]  # beyond ~2.4 kW/kg this cell cannot even take off
+    b = _Batch(row).pick(act)
+    fail = np.full(len(act), "", dtype="<U8")
+    for _ in range(int(np.ceil(TAKEOFF_S / dt))):
+        w, _o = b.step(b.row["p_hover"], dt)
+        fail = np.where(fail == "", w, fail)
+    why[act] = fail
+    act, b = act[fail == ""], b.pick(np.where(fail == "")[0])
+    if not len(act):
+        return out, why, log
+    m, per = len(act), int(round(mark_s / dt))
+    live, last, stop = np.arange(m), np.zeros(m, int), np.full(m, "energy", dtype="<U8")
+    marks, c = [b.vector()], b
+    while len(live):  # cruise until each flight breaks a limit; its last clean checkpoint bounds the search
+        w = np.full(len(live), "", dtype="<U8")
+        for _ in range(per):
+            x, _o = c.step(c.row["p_cruise"], dt)
+            w = np.where(w == "", x, w)
+        stop[live[w != ""]] = w[w != ""]
+        z = np.full_like(marks[0], np.nan)
+        ok = np.where(w == "")[0]
+        live, c = live[ok], c.pick(ok)
+        z[:, live] = c.vector()
+        marks.append(z)
+        last[live] = len(marks) - 1
+    marks = np.stack(marks)
+
+    def attempt(k):
+        t = b.pick(np.arange(m)).load(marks[k, :, np.arange(m)].T)
+        return _land(t, dt)
+
+    # A flight must be able to land at any moment of the cruise, so walk forward to the FIRST landing that fails
+    # (hot cells after takeoff can make an early landing unsafe although a later one would pass).
+    lo, hi, lim = np.zeros(m, int), last + 1, stop.copy()  # hi = first mark known to fail; last+1 failed in cruise
+    w0, g = attempt(lo)
+    ok0 = w0 == ""
+    lim, hi = np.where(ok0, lim, w0), np.where(ok0, hi, 0)
+    coarse = max(1, int(round(60 / mark_s)))
+    walking = ok0.copy()
+    while walking.any():
+        k = np.where(walking, np.minimum(lo + coarse, last), lo)
+        w, h = attempt(k)
+        good, bad = walking & (w == ""), walking & (w != "")
+        lim, hi = np.where(bad, w, lim), np.where(bad, k, hi)
+        lo = np.where(good, k, lo)
+        g = {q: np.where(good, h[q], g[q]) for q in g}
+        walking = good & (k < last)
+    while (hi - lo > 1).any():  # refine inside the last minute
+        mid = np.where(hi - lo > 1, (lo + hi) // 2, lo)
+        w, h = attempt(mid)
+        good, bad = (w == "") & (hi - lo > 1), (w != "") & (hi - lo > 1)
+        lim = np.where(bad, w, lim)
+        lo, hi = np.where(good, mid, lo), np.where(bad, mid, hi)
+        g = {q: np.where(good, h[q], g[q]) for q in g}
+    out[act] = np.where(ok0, TAKEOFF_S + lo * mark_s + LANDING_S, 0.0)
+    why[act] = lim
+    for k in log:
+        log[k][act] = g[k]
+    return out, why, log

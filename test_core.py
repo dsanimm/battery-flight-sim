@@ -37,3 +37,31 @@ def test_edgewise_rotor_power_reduces_to_hover():
     a = mission.rotor_shaft_w(L, 200, 4, 0.0, 1.225, 0.0)
     b = L["kappa"] * mission.ideal_hover_w(200, 4) + 200 * 9.81 * L["vtip"] * L["cd0"] / (8 * L["ct_sigma"])
     assert np.isclose(a, b)
+
+
+def test_motor_out_trim_is_balanced_and_costs_power():
+    for kind in ("flat", "coax", "tandem"):
+        total, peak = mission.motor_out(kind)
+        assert 1.0 < total < 1.3 and 8 / 7 < peak < 2.0
+
+
+def test_masses_close_and_pack_is_buildable():
+    import pack
+    d = dict(layout="multicopter", gross=280, D=1.6, rotors="coax", n=8, span=0.0, wing_area=0.0)
+    m = mission.masses(d, 1)
+    assert np.isclose(sum(m.values()), 280)
+    b = pack.build(m["battery"], 1, 0)
+    assert b["cells"] == 4 * b["series"] * b["parallel"]
+    assert b["cells"] * cell.MASS_KG * 1.25 <= m["battery"]
+
+
+def test_longest_flight_matches_direct_replay():
+    """The claimed flight, flown directly on the weakest cell, lands at or just above the 20% reserve."""
+    import pack
+    c = pack.CASES["new"]
+    row = {k: np.array([v]) for k, v in dict(p_hover=38.0, p_cruise=22.0, r_ext=2e-3, coolant_g=0, t0=c["t0"], r=c["r"],
+           q=c["q"], land=c["land"], goaround=c["goaround"], t_max=c["t_max"], soc_min=c["soc_min"]).items()}
+    t, why, log = pack.longest(row)
+    assert why[0] == "energy" and 0.20 <= log["soc_land"][0] < 0.22
+    ah = (38 * 180 + 22 * (t[0] - 180)) / 3600 / 3.6 * 1.05 / (4.5 * 0.98)  # rough charge count at 3.6 V
+    assert abs((1 - ah) - log["soc_land"][0]) < 0.05
