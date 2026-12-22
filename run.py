@@ -128,7 +128,7 @@ def _size(job):
     if not D:
         return base | dict(minutes=0.0, limit="no room for a battery")
     names = list(pack.CASES)
-    bound, _, _ = pack.longest(rows_for(D, s, ["worn"]))
+    bound, _, _ = pack.longest(rows_for(D, s, ["worn hot"]))
     order = np.argsort(-bound)
     best, done = None, 0
     while done < len(D):  # one case is an upper bound on the all-case time, so stop once it cannot win
@@ -208,6 +208,23 @@ def cellmap():
             print("  ", *(round(y, 3) if isinstance(y, float) else y for y in x))
 
 
+def _option(job):
+    layout, name, retire, r_new = job
+    pack.use(name, retire, r_new)
+    b = _size((layout, 1, 280))
+    return dict(layout=layout, cell=name, retire=retire, r_new=pack.CELL["r"], minutes=float(b["minutes"]), limit=b["limit"], cells=b.get("cells", 0))
+
+
+def options():
+    """Which cell and which retirement rule? Nominal airframes re-optimised for each choice; newer cells also with no resistance credit."""
+    jobs = [(lay, n, k, r) for lay in ("winged", "multicopter") for n in pack.CELLS for k in pack.RETIRE for r in ((None,) if n == "P45B" else (None, 1.0))]
+    with ProcessPoolExecutor(8) as ex:
+        res = list(ex.map(_option, jobs))
+    save("options.json", res)
+    for x in res:
+        print(x["layout"], x["cell"], f"retire {x['retire']}% R x{x['r_new']:.2f}: {x['minutes']:.1f} min, {x['limit']}, {x['cells']} cells")
+
+
 def fits(d, s, coolant_g=0):
     """Rebuild the largest pack a fixed airframe can carry in scenario s."""
     b = pack.build(mission.masses(d, s)["battery"], s, coolant_g)
@@ -236,8 +253,9 @@ def _fly_mixed(items, cases):
 
 
 def _uncertain(job):
-    """Random airframe worlds: in each, every layout gets its best geometry, then must pass all five cases."""
-    seeds, gross = job
+    """Random airframe worlds: in each, every layout gets its best geometry, then must pass every case."""
+    seeds, gross, name, retire = job
+    pack.use(name, retire)
     keys = ["eta", "torque", "esc", "boom", "wing", "rotor", "drive", "overhead", "wiring", "ambient"]
     keys += [f"{k}:{lay}" for k in ("body", "drag") for lay in mission.LAYOUTS]
     items, tag, worlds = [], [], []
@@ -254,7 +272,7 @@ def _uncertain(job):
             for k in {*np.argsort(e)[:12].tolist(), *np.argsort(h)[:12].tolist()}:
                 items.append((built[k], s))
                 tag.append((n, lay))
-    worn = _fly_mixed(items, ["worn"])  # an upper bound on the all-case time; keep each layout's best four
+    worn = _fly_mixed(items, ["worn hot"])  # an upper bound on the all-case time; keep each layout's best four
     keep = [i for key in dict.fromkeys(tag) for i in sorted((i for i, t in enumerate(tag) if t == key), key=lambda i: -worn[i])[:4]
             if worn[i] > 0]
     if keep:
@@ -274,11 +292,11 @@ def _sensitivity(job):
     if tag == "pilot 95 kg":
         s = {"pilot": 2.0}
     elif tag == "retire battery at 90% (+25% resistance)":
-        cases["worn"] |= dict(r=1.25, q=0.9)
+        [cases[k].update(r=1.25, q=0.9) for k in ("worn", "worn hot")]
     elif tag == "retire at 90% capacity, same +50% resistance":
-        cases["worn"] |= dict(q=0.9)
+        [cases[k].update(q=0.9) for k in ("worn", "worn hot")]
     elif tag == "retire at 80% capacity, only +25% resistance":
-        cases["worn"] |= dict(r=1.25)
+        [cases[k].update(r=1.25) for k in ("worn", "worn hot")]
     elif tag == "no heat loss to air":
         s = {"ambient": 2.0}
     elif tag == "half the hover time":
@@ -321,14 +339,14 @@ def _dfn(lay):
                      vmin_ecm=float(np.nanmin(a["V"])), vmin_dfn=float(b["V"].min()), ce_min=b["ce_min"])
 
 
-def stress(gross=280, worlds=96):
+def stress(gross=280, worlds=96, name="P45B", retire=80):
     t0 = time.perf_counter()
     with ProcessPoolExecutor(4) as ex:
-        w = [ex.submit(_uncertain, (range(i, i + 12), gross)) for i in range(0, worlds, 12)]
+        w = [ex.submit(_uncertain, (range(i, i + 12), gross, name, retire)) for i in range(0, worlds, 12)]
         w = [x for j in w for x in j.result()]
     M = np.array([[x["minutes"][lay] for lay in mission.LAYOUTS] for x in w])
     names = list(mission.LAYOUTS)
-    summary = dict(worlds=worlds, gross=gross,
+    summary = dict(worlds=worlds, gross=gross, cell=name, retire=retire,
                    win_share={n: float((M.argmax(1) == i)[M.max(1) > 0].sum() / worlds) for i, n in enumerate(names)},
                    minutes={n: dict(zip(("p10", "p50", "p90"), np.percentile(M[:, i], (10, 50, 90)))) for i, n in enumerate(names)},
                    cannot_fly={n: float((M[:, i] == 0).mean()) for i, n in enumerate(names)})
@@ -336,7 +354,7 @@ def stress(gross=280, worlds=96):
     rank = lambda x: np.argsort(np.argsort(x)).astype(float)
     drivers = {n: sorted(((k, float(np.corrcoef(rank([x["s"][k] for x in w]), rank(M[:, i]))[0, 1])) for k in w[0]["s"]),
                          key=lambda z: -abs(z[1]))[:4] for i, n in enumerate(names)}
-    save(f"stress_{gross}.json", dict(summary=summary, drivers=drivers, worlds=w))
+    save(f"stress_{gross}.json" if (name, retire) == ("P45B", 80) else f"stress_{gross}_{name}_{retire}.json", dict(summary=summary, drivers=drivers, worlds=w))
     print(f"{time.perf_counter()-t0:.0f} s", json.dumps(summary, default=float))
     for n in names:
         print(n, "drivers", [(k, round(c, 2)) for k, c in drivers[n]])
@@ -357,5 +375,5 @@ def finalists():
 
 if __name__ == "__main__":
     {"fetch": cell.fetch, "validate": validate, "anchors": anchors, "size": size, "stress": stress, "finalists": finalists,
-     "cellmap": cellmap,
-     "loading_fit": loading_fit, "loading_test": loading_test}[sys.argv[1]](*map(int, sys.argv[2:]))
+     "cellmap": cellmap, "options": options,
+     "loading_fit": loading_fit, "loading_test": loading_test}[sys.argv[1]](*(int(a) if a.isdigit() else a for a in sys.argv[2:]))

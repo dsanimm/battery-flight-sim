@@ -5,7 +5,7 @@
 Which personal aircraft layout flies longest on a real battery cell, and what stops it: energy, power or heat?
 
 Links a measured cell (Molicel INR21700-P45B) to a buildable pack, a mission and an aircraft weight model. A design counts
-only if it survives a normal day, a worn battery, a hot day, a motor failure and the loss of one of four packs, and can land
+only if it survives a normal day, a worn battery, a hot day, both together, a motor failure and the loss of one of four packs, and can land
 safely at any moment of the cruise.
 
 ## Run
@@ -18,6 +18,8 @@ python -m venv .venv
 .venv/Scripts/python run.py anchors      # weight model against published aircraft
 .venv/Scripts/python run.py size         # best design per layout, weight and airframe scenario
 .venv/Scripts/python run.py stress 280   # 96 random airframes: how often does each layout win?
+.venv/Scripts/python run.py stress 280 96 P60B 90  # same with another cell and retirement rule
+.venv/Scripts/python run.py options      # P45B, P50B, P60B, retired at 80 or 90%
 .venv/Scripts/python run.py finalists    # one-at-a-time sensitivities and DFN cross-check
 .venv/Scripts/python run.py loading_fit  # electrode model fitted on thin electrodes (5 min)
 .venv/Scripts/python run.py loading_test # its prediction of thick electrodes, scored (it fails)
@@ -38,3 +40,4 @@ python -m venv .venv
 - About:Energy P45B cell data and ECM: https://zenodo.org/records/19052626
 - FreeTwinEV P45B 1s4p module: https://zenodo.org/records/18405243
 - Calendered NMC622 half-cells at two loadings (CC0): https://cellatlas.warwick.ac.uk/dataset/cathode_calendering_nmc622/
+- Molicel P45B, P50B, P60B datasheets; curve values from https://lemonergy.com/data/ (CC BY 4.0)

@@ -1,19 +1,48 @@
 # Handoff
 
-Status: Phase 3 complete (2026-12-23): the electrode model FAILED its blind test, so no electrode design is recommended.
+Status: Phase 3 and one rescue round complete (2026-12-23). The electrode model FAILED its blind test. Better route found: a newer
+commercial cell plus earlier retirement. The multicopter is now the default layout.
 
 ## Question
 Aircraft layout is a design variable: find what works best. Battery mass may grow; takeoff weight cap 280 kg (user decisions).
 
-## Phase 2 result (results/sizing.json, stress_280.json, stress_260.json, finalists.json)
-Gate met with nominal and optimistic airframes: buildable designs pass all five cases. Not met with every estimate
-pessimistic at once (nothing flies). Minutes that pass all cases at 280 kg, nominal: winged 33.0, multicopter 27.5,
-helicopter 24.8. Over 96 random airframes: winged best in 54%, multicopter 38%, helicopter 8%; medians 26.4, 26.6, 23.8;
-P10-P90 winged 15-39, multicopter 22-30. So winged vs multicopter is undecided at 280 kg; the multicopter is the safer bet
-and wins clearly at 260 kg and below.
-- Winged is a cliff: 10 kg extra body mass 33.0 -> 16.7; a 95 kg pilot cannot fly. Multicopter 24.5 and 21.3.
-- Binding case is always the worn battery (80% Ah, +50% R, ASSUMED).
-- Liquid cooling never earned its mass (options: none, 15 g, 40 g coolant per cell on the measured plate).
+## Current result (sizing, stress_*, options, finalists, cellmap in results/)
+All minutes are TOTAL AIRBORNE time including 3 min of takeoff and landing hover; subtract 3 for cruise.
+Correction 2026-12-23: Phase 2 flew the worn battery and the hot day only separately. Flown together ("worn hot" case) they bind
+for every layout and reverse the ranking at 280 kg, nominal airframe: multicopter 26.5, helicopter 24.3, winged 23.3
+(without that case: 27.5, 24.8, 33.0). The multicopter is the default. The winged design needs low resistance at end of life.
+
+Median (P10-P90) over 96 random airframes at 280 kg, all six cases:
+| cell, retire at | winged | multicopter | best layout W/M/H | winged cannot fly |
+|---|---|---|---|---|
+| P45B, 80% | 16.7 (0-32) | 25.4 (20-29) | 24 / 57 / 19% | 33% |
+| P45B, 90% | 28.4 (11-43) | 29.2 (24-33) | 48 / 40 / 12% | 6% |
+| P50B, 80% | 20.1 (0-35) | 27.4 (22-31) | 24 / 56 / 20% | 22% |
+| P50B, 90% | 30.8 (16-47) | 31.6 (26-35) | 48 / 41 / 11% | 4% |
+| P60B, 80% | 18.5 (0-35) | 28.8 (22-34) | 21 / 53 / 26% | 34% |
+| P60B, 90% | 31.8 (12-48) | 33.2 (27-39) | 43 / 39 / 19% | 6% |
+Nominal minutes multicopter / winged: P45B 26.5 / 23.3; P45B retired at 90% 30.3 / 35.0; P50B 28.8 / 25.8; P60B 31.3 / 25.0;
+P50B at 90% 32.8 / 35.8; P60B at 90% 35.8 / 36.0. With no resistance credit P60B is 29.7 (80%) and 35.7 (90%) multicopter, 6.0 and
+31.3 winged. So the multicopter gain does not hang on the resistance claim; the winged gain does.
+- Retirement needs BOTH limits: capacity >= 90% and resistance <= 1.25x. With 90% and 1.5x: 30.2 / 27.5.
+- Winged: 95 kg pilot or 10 kg extra body cannot fly. Multicopter 19.0 and 23.7. Pessimistic airframe: nothing flies.
+- Liquid cooling still never earns its mass.
+
+## Newer cells: what is and is not known
+Capacity, mass and voltage curves come from Molicel datasheets (P50B v1.1, P60B v0.1; curve numbers via lemonergy.com, CC BY 4.0).
+Newer cells sag earlier: at 20% charge the open-circuit voltage is about 0.15 V (P50B) and 0.24 V (P60B) below the P45B's, so scaling
+the P45B by capacity alone overstates them. P50B resistance (0.91x) comes from its rate curves; P60B's (0.85x) is only a quoted number.
+The P60B's 6.0 Ah is quoted to 1.8 V; 5.8 Ah to 2.5 V is used. The 1C rate of its 45 degC curve is ASSUMED. Heat capacity,
+temperature dependence and wear are ASSUMED equal to the P45B. Gate before promotion: measured P60B voltage and temperature on the
+multicopter mission at 25-45 degC, fresh and at 90% capacity.
+
+## Rescue round 2026-12-23 (two isolated Astra tracks, one of ours, one blind judge)
+- FAILED: "a thicker electrode equals the stock one at higher current". It predicted 5C capacity well in 7 of 9 pairs but raw voltage
+  curves break it as a bound in 4 of 9 (worst 363 mV). Do not use it as a limit.
+- PASSED as a requirement only: for +1 min, a 1.3x electrode may add at most about 20 mV (multicopter) or 2 mV (winged) with the hot worn
+  case. Winged is below model error, so stop there.
+- NOT GROUNDED: replacing the four packs in turn (gain comes from carrying healthier packs; equal-average uniform packs do better);
+  a landing-only fan (needs six times the assumed air conductance for 0.75 kg).
 
 ## Phase 3 result (results/loading_fit.json, loading_test.json, cellmap.json)
 Question: does a thicker or thinner electrode in the same can lengthen the flight? Plan converged with Astra in two rounds.
@@ -25,13 +54,10 @@ Question: does a thicker or thinner electrode in the same can lengthen the fligh
 - Contacts do not explain it: groups 11, 12, 14, 15, 17, 18 have about the same pulse resistance as their thin pairs and lose
   29-49 points. Groups 10, 13, 16 (porous) do have worse contacts. A lithium counter-electrode limit cannot be excluded.
 - Agreed rule applied: no loading ranking, no DFN-derived electrode design. Do not tune to 3.0 and call the gate passed.
-Still valid (circuit model and geometry only; airframe re-optimised at every point, nominal airframe, 280 kg):
-- Ceiling with NO resistance penalty, minutes winged / multicopter: 1.15x 34.2 / 28.3; 1.3x 35.3 / 29.0; 1.5x 36.3 / 29.7
-  (stock 33.0 / 27.5). 1.5x adds only 7.3% capacity; infinite thickness 25%.
-- Cell requirement: winged needs low resistance (+25% R: 22.8 min; +50%: cannot fly). Multicopter barely cares (+50% R: 27.0)
-  and gains about 3 min per +10% Ah. +20% Ah at stock R: 42.2 / 33.5.
-- Specific energy at 70 g with R x Ah constant: 300 Wh/kg cell 49 / 36 min; 400: 71 / 50; 500: 92 / 63; 625 (= 500 Wh/kg pack at
-  25% overhead): 119 / 80. Stock is 231. Conditional on the ASSUMED wear and on the 45 A limit.
+Still valid (circuit model and geometry only; airframe re-optimised at every point, nominal airframe, 280 kg, six cases):
+- Ceiling with NO resistance penalty, winged / multicopter: 1.15x 24.3 / 27.3; 1.3x 25.0 / 27.8; 1.5x 25.8 / 28.5 (stock 23.3 / 26.5).
+- Specific energy at 70 g with R x Ah constant: 300 Wh/kg cell 44 / 35 min; 400: 66 / 48; 500: 86 / 61; 625: 110 / 77.
+- +25% resistance: winged cannot fly, multicopter 26.2.
 
 ## Phase 2 corrections (do not reintroduce)
 - Phase 1's map (tag phase-1) used mass fractions and a new battery only; superseded.
@@ -59,12 +85,10 @@ Independent review (Astra) found the trim, rotor, heat, spread and helicopter dr
 
 ## Weak points
 - Airframe mass is the main driver and is ASSUMED, bracketed by Jetson ONE, HEXA and Helix. Body mass matters most.
-- Heat loss from cells to air inside a pack is ASSUMED at half the module's value (range 0-1); none gives winged 26.2 min.
+- Heat loss from cells to air inside a pack is ASSUMED at half the module's value (range 0-1); none gives winged 13.7 min.
 - Wear, cell spread and pack overhead are ASSUMED. Only one winged family (tandem, 8 fixed rotors) was searched.
 - Cold day not covered: the cell model is weak below 25 degC, so assume the pack is preheated.
 
 ## Next action
-Two routes, user's choice:
-1. Measurement: P45B-type electrodes (or cells) at two or more loadings, discharged at 1C-6C near 45 degC in full cells. Half
-   for fitting, half held out. Without this, electrode simulation cannot say how close a design is to the collapse.
-2. Selection: screen measured commercial 21700 cells against results/cellmap.json (needs capacity, resistance, mass).
+Ground the wear assumption: it now decides the result. Find open P45B/P50B/P60B or similar 21700 ageing data with BOTH capacity and
+resistance against cycles, and replace the ASSUMED pairs in pack.RETIRE. Then P60B measurements (gate above).

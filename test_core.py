@@ -3,7 +3,11 @@ import pytest
 
 import electrode
 import cell
+import json
+
 import mission
+import pack
+import run
 
 
 def test_brief_hover_reproduced():
@@ -88,3 +92,18 @@ def test_transfer_gate_needs_more_than_ohmic_scaling():
     meas = np.tile([-1.0, -2.0, -8.0, -20.0, -40.0], (9, 1))
     assert electrode.score(meas, {"DFN": meas + 1, "SPM": meas + 6})["passed"]
     assert not electrode.score(meas, {"DFN": meas + 1, "SPM": meas + 1})["passed"]
+
+
+def test_worn_battery_on_a_hot_day_is_flown_together():
+    """Phase 2 missed this: each stress alone kept the winged design ahead, both together do not."""
+    r = next(x for x in json.loads((run.OUT / "sizing.json").read_text()) if x["layout"] == "winged" and x["gross"] == 280 and x["airframe"] == "nominal")
+    t = lambda *c: run._robust([{k: r[k] for k in run.AIR}], 1, list(c))[0]
+    assert t("worn hot") < min(t("worn"), t("hot day")) - 1
+
+
+def test_cell_selection_resets_cleanly():
+    pack.use("P50B", 90)
+    assert pack.CASES["worn hot"]["q"] == 0.9 and pack._AVERAGE.params(0.2, 45.0)[1] < cell.ECM().params(0.2, 45.0)[1] - 0.1
+    pack.use()
+    assert pack.CELL == dict(q=1.0, r=1.0, kg=0.070) and pack.CASES["worn"]["r"] == 1.5
+    assert np.allclose(pack._AVERAGE.tab, cell.ECM().tab)

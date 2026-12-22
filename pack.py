@@ -19,16 +19,43 @@ CELL = dict(q=1.0, r=1.0, kg=MASS_KG)   # cell under study relative to the P45B;
 COOLANT_G = (0, 15, 40)                  # g of water-glycol per cell; 0 = no cooling system at all
 PUMP_KG = 1.5                            # ASSUMED pump, hoses, controller
 
-# Operating cases, fixed before any Phase 2 result was seen. A design counts only if it passes all five.
+# Operating cases. The first four and "pack out" were fixed before any Phase 2 result was seen. A design must pass all six.
 # land = landing power multiplier ('motor' is filled per layout). Heat limits are on the predicted surface:
 # 60 degC leaves 10 degC for the hot-spot miss seen in validation; emergencies may use that margin.
 CASES = {
     "new":       dict(t0=25.0, r=1.0, q=1.0, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.225),
     "worn":      dict(t0=25.0, r=1.5, q=0.8, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.225),
     "hot day":   dict(t0=35.0, r=1.0, q=1.0, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.10),
+    # Added 2026-12-23 after review: Phase 2 flew "worn" and "hot day" only separately. Together they bind for every layout.
+    "worn hot":  dict(t0=35.0, r=1.5, q=0.8, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.10),
     "motor out": dict(t0=25.0, r=1.0, q=1.0, land="motor", goaround=False, t_max=70.0, soc_min=0.05, rho=1.225),
     "pack out":  dict(t0=25.0, r=1.0, q=1.0, land=PACKS / (PACKS - 1), goaround=False, t_max=70.0, soc_min=0.05, rho=1.225),
 }
+
+
+# Commercial cells beside the P45B, from the maker's datasheets. dV = open-circuit voltage minus the P45B's at the same charge,
+# taken from both makers' 1C curves at 45 degC (the P45B sheet matches the measured cell within 20 mV). q = Ah to 2.5 V.
+# r: P50B from its 10 and 30 A curves; P60B only from the quoted 12.8 against 15 mohm. Heat capacity, heat paths, temperature
+# dependence and wear are ASSUMED equal to the P45B. kg is the datasheet maximum. The 45 A limit is kept.
+SOC_DV = (0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 0.9, 0.97)
+CELLS = {
+    "P45B": dict(q=1.0, r=1.0, kg=MASS_KG, dv=(0,) * 8),
+    "P50B": dict(q=5.0 / 4.5, r=0.91, kg=0.071, dv=(-0.153, -0.176, -0.153, -0.155, -0.079, -0.040, -0.018, -0.056)),
+    "P60B": dict(q=5.8 / 4.5, r=0.853, kg=0.075, dv=(-0.148, -0.200, -0.244, -0.223, -0.134, -0.062, -0.048, -0.060)),
+}
+RETIRE = {80: dict(q=0.8, r=1.5), 90: dict(q=0.9, r=1.25)}  # capacity left and resistance growth at retirement; ASSUMED pairs
+_AVERAGE, _WEAKEST = ECM(), ECM()
+
+
+def use(name="P45B", retire=80, r_new=None):
+    """Select the cell and the retirement rule for every later calculation in this process. r_new overrides the cell's resistance."""
+    c = CELLS[name]
+    CELL.update(q=c["q"], r=c["r"] if r_new is None else r_new, kg=c["kg"])
+    for m in (_AVERAGE, _WEAKEST):
+        m.tab = ECM().tab
+        m.tab[:, :, :2] += np.interp(m.soc, SOC_DV, c["dv"])[None, :, None]
+    for k in ("worn", "worn hot"):
+        CASES[k].update(RETIRE[retire])
 
 
 def build(battery_kg, s, coolant_g):
@@ -66,8 +93,9 @@ class _Batch:
         self.T = z[8:].copy()
         return self
 
-    def step(self, P, dt, a=ECM(), w=ECM()):
+    def step(self, P, dt):
         """Advance dt at average-cell power P. Returns the limit hit per flight ('' = none) and a log."""
+        a, w = _AVERAGE, _WEAKEST
         r, th, T = self.row, fitted_heat().th, self.T
         c, cp, g_cool = th["C_cell"] / 3, th["C_plate"] / 4, fitted_heat().g_cool(0.1) / 4
         a.r_scale, a.q_ah = r["r"], CAPACITY_AH * r["q"]

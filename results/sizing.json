@@ -26,8 +26,8 @@
    "wing": 27.95084971874737,
    "battery": 75.68425483382651
   },
-  "minutes": 33.0,
-  "limit": "voltage (worn)",
+  "minutes": 23.333333333333332,
+  "limit": "heat (worn hot)",
   "cases": {
    "new": [
     46.0,
@@ -40,6 +40,10 @@
    "hot day": [
     44.0,
     "energy"
+   ],
+   "worn hot": [
+    23.333333333333332,
+    "heat"
    ],
    "motor out": [
     50.666666666666664,
@@ -80,8 +84,8 @@
    "booms": 15.388258002341338,
    "battery": 98.2609385284762
   },
-  "minutes": 27.5,
-  "limit": "energy (worn)",
+  "minutes": 26.5,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     35.333333333333336,
@@ -93,6 +97,10 @@
    ],
    "hot day": [
     34.0,
+    "energy"
+   ],
+   "worn hot": [
+    26.5,
     "energy"
    ],
    "motor out": [
@@ -133,8 +141,8 @@
    "drive": 22.53470811843529,
    "battery": 77.50450985956888
   },
-  "minutes": 24.833333333333332,
-  "limit": "energy (worn)",
+  "minutes": 24.333333333333332,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     32.0,
@@ -146,6 +154,10 @@
    ],
    "hot day": [
     31.166666666666668,
+    "energy"
+   ],
+   "worn hot": [
+    24.333333333333332,
     "energy"
    ],
    "motor out": [
@@ -168,53 +180,57 @@
   "designs": 336,
   "n": 8,
   "rotors": "flat",
-  "span": 4.75,
-  "wing_area": 4.5125,
-  "trim": "peak",
-  "D": 1.0875,
-  "cells": 728,
-  "series": 91,
-  "parallel": 2,
+  "span": 4.0,
+  "wing_area": 5.333333333333333,
+  "trim": "power",
+  "D": 0.9,
+  "cells": 448,
+  "series": 112,
+  "parallel": 1,
   "cooling_kg": 0.0,
   "coolant_g": 0,
-  "battery_kg": 63.84484577885422,
+  "battery_kg": 56.26860165696621,
   "masses": {
    "pilot": 80.0,
    "body": 52.4,
    "systems": 4.0,
-   "rotor": 2.4666251751408583,
-   "drive": 26.45151386017395,
-   "booms": 6.250100832421877,
-   "wing": 24.586914353409114,
-   "battery": 63.84484577885422
+   "rotor": 1.5368669428418325,
+   "drive": 32.885526158932166,
+   "booms": 6.242338574593176,
+   "wing": 26.666666666666664,
+   "battery": 56.26860165696621
   },
-  "minutes": 19.5,
-  "limit": "heat (worn)",
+  "minutes": 0.0,
+  "limit": "heat (new)",
   "cases": {
    "new": [
-    38.666666666666664,
-    "energy"
+    0.0,
+    "heat"
    ],
    "worn": [
-    19.5,
+    0.0,
     "heat"
    ],
    "hot day": [
-    31.833333333333332,
+    0.0,
+    "heat"
+   ],
+   "worn hot": [
+    0.0,
     "heat"
    ],
    "motor out": [
-    42.333333333333336,
-    "voltage"
+    0.0,
+    "current"
    ],
    "pack out": [
-    40.166666666666664,
-    "voltage"
+    0.0,
+    "current"
    ]
   },
-  "hover": 51151.820171257976,
-  "loiter": 11507.557612659763,
-  "v_loiter": 28.0
+  "hover": 59842.51456756889,
+  "loiter": 13582.243830323709,
+  "v_loiter": 26.0
  },
  {
   "layout": "multicopter",
@@ -242,8 +258,8 @@
    "booms": 14.289096716459815,
    "battery": 83.24105509713698
   },
-  "minutes": 24.0,
-  "limit": "energy (worn)",
+  "minutes": 23.166666666666668,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     30.833333333333332,
@@ -255,6 +271,10 @@
    ],
    "hot day": [
     29.833333333333332,
+    "energy"
+   ],
+   "worn hot": [
+    23.166666666666668,
     "energy"
    ],
    "motor out": [
@@ -280,26 +300,26 @@
   "span": 0.0,
   "wing_area": 0.0,
   "trim": "power",
-  "D": 6.0,
-  "cells": 816,
-  "series": 102,
+  "D": 6.5,
+  "cells": 776,
+  "series": 97,
   "parallel": 2,
   "cooling_kg": 0.0,
   "coolant_g": 0,
-  "battery_kg": 71.49846145432133,
+  "battery_kg": 68.31713734821298,
   "masses": {
    "pilot": 80.0,
    "body": 55.4,
    "systems": 4.0,
-   "rotor": 25.446900494077326,
-   "drive": 23.65463805160134,
-   "battery": 71.49846145432133
+   "rotor": 29.864765163187972,
+   "drive": 22.418097488599038,
+   "battery": 68.31713734821298
   },
-  "minutes": 21.5,
-  "limit": "energy (worn)",
+  "minutes": 20.166666666666668,
+  "limit": "heat (worn hot)",
   "cases": {
    "new": [
-    27.666666666666668,
+    27.833333333333332,
     "energy"
    ],
    "worn": [
@@ -307,21 +327,25 @@
     "energy"
    ],
    "hot day": [
-    26.833333333333332,
+    27.166666666666668,
     "energy"
    ],
+   "worn hot": [
+    20.166666666666668,
+    "heat"
+   ],
    "motor out": [
-    32.333333333333336,
+    32.5,
     "energy"
    ],
    "pack out": [
-    31.166666666666668,
+    31.333333333333332,
     "voltage"
    ]
   },
-  "hover": 33986.54892471457,
-  "loiter": 21543.435818736292,
-  "v_loiter": 18.0
+  "hover": 32209.910184768734,
+  "loiter": 20364.290713891078,
+  "v_loiter": 17.0
  },
  {
   "layout": "winged",
@@ -365,6 +389,10 @@
     0.0,
     "heat"
    ],
+   "worn hot": [
+    0.0,
+    "heat"
+   ],
    "motor out": [
     0.0,
     "heat"
@@ -404,8 +432,8 @@
    "booms": 13.189935430578288,
    "battery": 68.12483002489788
   },
-  "minutes": 23.0,
-  "limit": "energy (worn)",
+  "minutes": 21.666666666666668,
+  "limit": "heat (worn hot)",
   "cases": {
    "new": [
     29.666666666666668,
@@ -418,6 +446,10 @@
    "hot day": [
     28.666666666666668,
     "energy"
+   ],
+   "worn hot": [
+    21.666666666666668,
+    "heat"
    ],
    "motor out": [
     34.166666666666664,
@@ -457,8 +489,8 @@
    "drive": 24.104192077571213,
    "battery": 59.624349245986195
   },
-  "minutes": 16.0,
-  "limit": "heat (worn)",
+  "minutes": 11.5,
+  "limit": "heat (worn hot)",
   "cases": {
    "new": [
     21.833333333333332,
@@ -470,6 +502,10 @@
    ],
    "hot day": [
     19.5,
+    "heat"
+   ],
+   "worn hot": [
+    11.5,
     "heat"
    ],
    "motor out": [
@@ -527,6 +563,10 @@
     0.0,
     "heat"
    ],
+   "worn hot": [
+    0.0,
+    "heat"
+   ],
    "motor out": [
     0.0,
     "current"
@@ -566,8 +606,8 @@
    "booms": 10.27715802209091,
    "battery": 58.86935058397674
   },
-  "minutes": 18.833333333333332,
-  "limit": "energy (worn)",
+  "minutes": 15.0,
+  "limit": "heat (worn hot)",
   "cases": {
    "new": [
     24.5,
@@ -579,6 +619,10 @@
    ],
    "hot day": [
     23.333333333333332,
+    "heat"
+   ],
+   "worn hot": [
+    15.0,
     "heat"
    ],
    "motor out": [
@@ -619,8 +663,8 @@
    "drive": 18.925487480624447,
    "battery": 37.82761202529824
   },
-  "minutes": 8.5,
-  "limit": "heat (worn)",
+  "minutes": 5.166666666666667,
+  "limit": "heat (worn hot)",
   "cases": {
    "new": [
     16.0,
@@ -632,6 +676,10 @@
    ],
    "hot day": [
     11.833333333333334,
+    "heat"
+   ],
+   "worn hot": [
+    5.166666666666667,
     "heat"
    ],
    "motor out": [
@@ -674,8 +722,8 @@
    "wing": 37.700875528626646,
    "battery": 87.88792005274428
   },
-  "minutes": 80.16666666666667,
-  "limit": "energy (worn)",
+  "minutes": 75.83333333333333,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     105.0,
@@ -687,6 +735,10 @@
    ],
    "hot day": [
     99.5,
+    "energy"
+   ],
+   "worn hot": [
+    75.83333333333333,
     "energy"
    ],
    "motor out": [
@@ -728,8 +780,8 @@
    "booms": 11.079545761685763,
    "battery": 125.48582973524088
   },
-  "minutes": 41.0,
-  "limit": "energy (worn)",
+  "minutes": 39.666666666666664,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     52.333333333333336,
@@ -741,6 +793,10 @@
    ],
    "hot day": [
     50.5,
+    "energy"
+   ],
+   "worn hot": [
+    39.666666666666664,
     "energy"
    ],
    "motor out": [
@@ -781,8 +837,8 @@
    "drive": 15.4546106914522,
    "battery": 104.15955158834211
   },
-  "minutes": 40.166666666666664,
-  "limit": "energy (worn)",
+  "minutes": 39.333333333333336,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     51.166666666666664,
@@ -794,6 +850,10 @@
    ],
    "hot day": [
     50.166666666666664,
+    "energy"
+   ],
+   "worn hot": [
+    39.333333333333336,
     "energy"
    ],
    "motor out": [
@@ -836,8 +896,8 @@
    "wing": 37.700875528626646,
    "battery": 71.28618503502281
   },
-  "minutes": 71.16666666666667,
-  "limit": "energy (worn)",
+  "minutes": 67.16666666666667,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     93.83333333333333,
@@ -849,6 +909,10 @@
    ],
    "hot day": [
     88.83333333333333,
+    "energy"
+   ],
+   "worn hot": [
+    67.16666666666667,
     "energy"
    ],
    "motor out": [
@@ -890,8 +954,8 @@
    "booms": 10.288149635851065,
    "battery": 109.38794232315999
   },
-  "minutes": 39.166666666666664,
-  "limit": "energy (worn)",
+  "minutes": 38.0,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     50.166666666666664,
@@ -903,6 +967,10 @@
    ],
    "hot day": [
     48.5,
+    "energy"
+   ],
+   "worn hot": [
+    38.0,
     "energy"
    ],
    "motor out": [
@@ -943,8 +1011,8 @@
    "drive": 14.59973756271097,
    "battery": 90.07520975351451
   },
-  "minutes": 36.333333333333336,
-  "limit": "energy (worn)",
+  "minutes": 35.5,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     46.333333333333336,
@@ -956,6 +1024,10 @@
    ],
    "hot day": [
     45.333333333333336,
+    "energy"
+   ],
+   "worn hot": [
+    35.5,
     "energy"
    ],
    "motor out": [
@@ -998,8 +1070,8 @@
    "wing": 27.748381454417185,
    "battery": 66.88718734038525
   },
-  "minutes": 61.5,
-  "limit": "energy (worn)",
+  "minutes": 58.333333333333336,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     81.66666666666667,
@@ -1011,6 +1083,10 @@
    ],
    "hot day": [
     77.33333333333333,
+    "energy"
+   ],
+   "worn hot": [
+    58.333333333333336,
     "energy"
    ],
    "motor out": [
@@ -1052,8 +1128,8 @@
    "booms": 9.496753510016367,
    "battery": 93.2177986804042
   },
-  "minutes": 37.0,
-  "limit": "energy (worn)",
+  "minutes": 35.833333333333336,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     47.166666666666664,
@@ -1065,6 +1141,10 @@
    ],
    "hot day": [
     45.666666666666664,
+    "energy"
+   ],
+   "worn hot": [
+    35.833333333333336,
     "energy"
    ],
    "motor out": [
@@ -1105,8 +1185,8 @@
    "drive": 13.725927336136914,
    "battery": 75.7349156593306
   },
-  "minutes": 32.0,
-  "limit": "energy (worn)",
+  "minutes": 31.166666666666668,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     40.833333333333336,
@@ -1118,6 +1198,10 @@
    ],
    "hot day": [
     40.0,
+    "energy"
+   ],
+   "worn hot": [
+    31.166666666666668,
     "energy"
    ],
    "motor out": [
@@ -1160,8 +1244,8 @@
    "wing": 22.103767453638557,
    "battery": 57.03737826563432
   },
-  "minutes": 50.166666666666664,
-  "limit": "energy (worn)",
+  "minutes": 47.5,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     67.16666666666667,
@@ -1173,6 +1257,10 @@
    ],
    "hot day": [
     63.666666666666664,
+    "energy"
+   ],
+   "worn hot": [
+    47.5,
     "energy"
    ],
    "motor out": [
@@ -1214,8 +1302,8 @@
    "booms": 8.70535738418167,
    "battery": 76.97244352326283
   },
-  "minutes": 33.333333333333336,
-  "limit": "energy (worn)",
+  "minutes": 32.166666666666664,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     42.666666666666664,
@@ -1227,6 +1315,10 @@
    ],
    "hot day": [
     41.333333333333336,
+    "energy"
+   ],
+   "worn hot": [
+    32.166666666666664,
     "energy"
    ],
    "motor out": [
@@ -1267,8 +1359,8 @@
    "drive": 13.518205343303178,
    "battery": 63.88976093908113
   },
-  "minutes": 27.0,
-  "limit": "energy (worn)",
+  "minutes": 26.333333333333332,
+  "limit": "energy (worn hot)",
   "cases": {
    "new": [
     34.666666666666664,
@@ -1280,6 +1372,10 @@
    ],
    "hot day": [
     33.833333333333336,
+    "energy"
+   ],
+   "worn hot": [
+    26.333333333333332,
     "energy"
    ],
    "motor out": [
@@ -1337,6 +1433,10 @@
     0.0,
     "power"
    ],
+   "worn hot": [
+    0.0,
+    "power"
+   ],
    "motor out": [
     0.0,
     "power"
@@ -1391,6 +1491,10 @@
     0.0,
     "heat"
    ],
+   "worn hot": [
+    0.0,
+    "heat"
+   ],
    "motor out": [
     0.0,
     "heat"
@@ -1441,6 +1545,10 @@
     "heat"
    ],
    "hot day": [
+    0.0,
+    "heat"
+   ],
+   "worn hot": [
     0.0,
     "heat"
    ],
@@ -1503,6 +1611,10 @@
     "heat"
    ],
    "hot day": [
+    0.0,
+    "heat"
+   ],
+   "worn hot": [
     0.0,
     "heat"
    ],
@@ -1575,6 +1687,10 @@
    "hot day": [
     0.0,
     "heat"
+   ],
+   "worn hot": [
+    0.0,
+    "current"
    ],
    "motor out": [
     0.0,

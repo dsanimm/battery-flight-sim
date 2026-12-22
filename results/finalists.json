@@ -3,117 +3,117 @@
   [
    "multicopter",
    "base",
-   27.5
+   26.5
   ],
   [
    "multicopter",
    "pilot 95 kg",
-   21.333333333333332
+   19.0
   ],
   [
    "multicopter",
    "body 10 kg heavier",
-   24.5
+   23.666666666666668
   ],
   [
    "multicopter",
    "retire battery at 90% (+25% resistance)",
-   31.333333333333332
+   30.333333333333332
   ],
   [
    "multicopter",
    "retire at 90% capacity, same +50% resistance",
-   31.166666666666668
+   30.166666666666668
   ],
   [
    "multicopter",
    "retire at 80% capacity, only +25% resistance",
+   26.666666666666668
+  ],
+  [
+   "multicopter",
+   "half the hover time",
    27.666666666666668
   ],
   [
    "multicopter",
-   "half the hover time",
-   28.5
-  ],
-  [
-   "multicopter",
    "no heat loss to air",
-   27.5
+   25.5
   ],
   [
    "multicopter",
    "hot-spot fault fixed (70 C limit)",
-   27.5
+   26.5
   ],
   [
    "multicopter",
    "module-grade wiring (6.8 mohm)",
-   27.166666666666668
+   26.166666666666668
   ],
   [
    "multicopter",
    "best-case wiring (0.5 mohm)",
-   27.5
+   26.5
   ],
   [
    "helicopter",
    "base",
-   24.833333333333332
+   24.333333333333332
   ],
   [
    "helicopter",
    "pilot 95 kg",
-   19.5
+   16.666666666666668
   ],
   [
    "helicopter",
    "body 10 kg heavier",
-   21.333333333333332
+   19.666666666666668
   ],
   [
    "helicopter",
    "retire battery at 90% (+25% resistance)",
-   28.5
+   27.666666666666668
   ],
   [
    "helicopter",
    "retire at 90% capacity, same +50% resistance",
-   28.166666666666668
+   27.5
   ],
   [
    "helicopter",
    "retire at 80% capacity, only +25% resistance",
-   25.0
+   24.5
   ],
   [
    "helicopter",
    "half the hover time",
-   25.833333333333332
+   25.166666666666668
   ],
   [
    "helicopter",
    "no heat loss to air",
-   24.833333333333332
+   22.333333333333332
   ],
   [
    "helicopter",
    "hot-spot fault fixed (70 C limit)",
-   24.833333333333332
+   24.333333333333332
   ],
   [
    "helicopter",
    "module-grade wiring (6.8 mohm)",
-   24.666666666666668
+   24.0
   ],
   [
    "helicopter",
    "best-case wiring (0.5 mohm)",
-   25.0
+   24.333333333333332
   ],
   [
    "winged",
    "base",
-   33.0
+   23.333333333333332
   ],
   [
    "winged",
@@ -123,47 +123,47 @@
   [
    "winged",
    "body 10 kg heavier",
-   16.666666666666668
+   0.0
   ],
   [
    "winged",
    "retire battery at 90% (+25% resistance)",
-   39.833333333333336
+   35.0
   ],
   [
    "winged",
    "retire at 90% capacity, same +50% resistance",
-   38.666666666666664
+   27.5
   ],
   [
    "winged",
    "retire at 80% capacity, only +25% resistance",
-   34.166666666666664
+   29.5
   ],
   [
    "winged",
    "half the hover time",
-   38.833333333333336
+   36.666666666666664
   ],
   [
    "winged",
    "no heat loss to air",
-   26.166666666666668
+   13.666666666666666
   ],
   [
    "winged",
    "hot-spot fault fixed (70 C limit)",
-   33.0
+   32.0
   ],
   [
    "winged",
    "module-grade wiring (6.8 mohm)",
-   29.166666666666668
+   19.833333333333332
   ],
   [
    "winged",
    "best-case wiring (0.5 mohm)",
-   33.5
+   24.166666666666668
   ]
  ],
  "dfn": {
