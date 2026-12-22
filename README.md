@@ -19,6 +19,9 @@ python -m venv .venv
 .venv/Scripts/python run.py size         # best design per layout, weight and airframe scenario
 .venv/Scripts/python run.py stress 280   # 96 random airframes: how often does each layout win?
 .venv/Scripts/python run.py finalists    # one-at-a-time sensitivities and DFN cross-check
+.venv/Scripts/python run.py loading_fit  # electrode model fitted on thin electrodes (5 min)
+.venv/Scripts/python run.py loading_test # its prediction of thick electrodes, scored (it fails)
+.venv/Scripts/python run.py cellmap      # flight time against cell capacity, resistance, specific energy (3 min)
 .venv/Scripts/python -m pytest -q
 ```
 
@@ -27,9 +30,11 @@ python -m venv .venv
 - `cell.py`: published circuit model (ECM), PyBaMM DFN reference, axial heat network, data loaders.
 - `pack.py`: cell layout, cooling mass, operating cases, longest-safe-flight search.
 - `mission.py`: component weights, hover and forward-flight power, motor-failure trim, design candidates.
+- `electrode.py`: half-cell model, blind loading-transfer test, electrode geometry.
 - `run.py`: commands above. Results land in `results/`.
 
 ## Data (CC BY 4.0, not committed)
 
 - About:Energy P45B cell data and ECM: https://zenodo.org/records/19052626
 - FreeTwinEV P45B 1s4p module: https://zenodo.org/records/18405243
+- Calendered NMC622 half-cells at two loadings (CC0): https://cellatlas.warwick.ac.uk/dataset/cathode_calendering_nmc622/

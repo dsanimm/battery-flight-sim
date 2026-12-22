@@ -1,6 +1,6 @@
 # Handoff
 
-Status: Phase 2 complete (2026-12-23). Next: Phase 3, pending the user's choice of design direction.
+Status: Phase 3 complete (2026-12-23): the electrode model FAILED its blind test, so no electrode design is recommended.
 
 ## Question
 Aircraft layout is a design variable: find what works best. Battery mass may grow; takeoff weight cap 280 kg (user decisions).
@@ -14,7 +14,24 @@ and wins clearly at 260 kg and below.
 - Winged is a cliff: 10 kg extra body mass 33.0 -> 16.7; a 95 kg pilot cannot fly. Multicopter 24.5 and 21.3.
 - Binding case is always the worn battery (80% Ah, +50% R, ASSUMED).
 - Liquid cooling never earned its mass (options: none, 15 g, 40 g coolant per cell on the measured plate).
-- Better cell, minutes winged / multicopter: +15% Ah 39.8 / 32.0; -25% R 35.2 / 27.7; +15% Ah with +25% R 27.7 / 31.7.
+
+## Phase 3 result (results/loading_fit.json, loading_test.json, cellmap.json)
+Question: does a thicker or thinner electrode in the same can lengthen the flight? Plan converged with Astra in two rounds.
+- Blind test (NMC622 half-cells; fit on 38-46 um, predict 56-69 um; gate and code committed in dc38682 before unblinding):
+  FAILED. Loss from 1.5x loading at 5C: measured 45 points of capacity, predicted 0.1. At 2C: 5.8 against 0.1.
+- Cause: thin electrodes cannot reveal the electrolyte limit (Bruggeman 1 to 2.5 fit equally well). AFTER the fact, 3.0
+  reproduces the thick collapse and slightly underpredicts thin 5C: the physics is plausible, the parameter was unidentifiable.
+  This is hindsight, not validation. The P45B parameter set also comes from one electrode thickness, so the same trap applies.
+- Contacts do not explain it: groups 11, 12, 14, 15, 17, 18 have about the same pulse resistance as their thin pairs and lose
+  29-49 points. Groups 10, 13, 16 (porous) do have worse contacts. A lithium counter-electrode limit cannot be excluded.
+- Agreed rule applied: no loading ranking, no DFN-derived electrode design. Do not tune to 3.0 and call the gate passed.
+Still valid (circuit model and geometry only; airframe re-optimised at every point, nominal airframe, 280 kg):
+- Ceiling with NO resistance penalty, minutes winged / multicopter: 1.15x 34.2 / 28.3; 1.3x 35.3 / 29.0; 1.5x 36.3 / 29.7
+  (stock 33.0 / 27.5). 1.5x adds only 7.3% capacity; infinite thickness 25%.
+- Cell requirement: winged needs low resistance (+25% R: 22.8 min; +50%: cannot fly). Multicopter barely cares (+50% R: 27.0)
+  and gains about 3 min per +10% Ah. +20% Ah at stock R: 42.2 / 33.5.
+- Specific energy at 70 g with R x Ah constant: 300 Wh/kg cell 49 / 36 min; 400: 71 / 50; 500: 92 / 63; 625 (= 500 Wh/kg pack at
+  25% overhead): 119 / 80. Stock is 231. Conditional on the ASSUMED wear and on the 45 A limit.
 
 ## Phase 2 corrections (do not reintroduce)
 - Phase 1's map (tag phase-1) used mass fractions and a new battery only; superseded.
@@ -47,6 +64,7 @@ Independent review (Astra) found the trim, rotor, heat, spread and helicopter dr
 - Cold day not covered: the cell model is weak below 25 degC, so assume the pack is preheated.
 
 ## Next action
-Phase 3: does a different electrode loading lengthen the flight? First run the loading-transfer falsification test
-(https://data.mendeley.com/datasets/wwhm2frfmy/1). A thicker, higher-energy electrode favours the multicopter; the winged
-design needs low resistance as well. Kill Phase 3 if the transfer test fails or the paired gain stays below 3%.
+Two routes, user's choice:
+1. Measurement: P45B-type electrodes (or cells) at two or more loadings, discharged at 1C-6C near 45 degC in full cells. Half
+   for fitting, half held out. Without this, electrode simulation cannot say how close a design is to the collapse.
+2. Selection: screen measured commercial 21700 cells against results/cellmap.json (needs capacity, resistance, mass).
