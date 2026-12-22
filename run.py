@@ -10,10 +10,12 @@ from pathlib import Path
 import numpy as np
 
 import cell
+import electrode
 import mission
 import pack
 
 OUT = Path(__file__).parent / "results"
+WH_PER_KG = 3.6 * cell.CAPACITY_AH / cell.MASS_KG  # P45B, nominal
 GATES = dict(rmse_mV=50.0, vmin_err_mV=100.0, energy_err_pct=3.0, temp_rmse_C=3.0, hot_under_C=3.0)
 EVTOL = ("025degC_eVTOL", "040degC_eVTOL", "060degC_eVTOL")
 CC = ("025degC_3C_Dch", "025degC_10C_Dch", "040degC_3C_Dch", "040degC_10C_Dch")
@@ -105,7 +107,7 @@ def rows_for(designs, s, cases):
                 "tandem" if d["layout"] == "winged" else d["rotors"], 8, d["trim"])[0]
             rows.append(dict(p_hover=p["hover"] / d["cells"], p_cruise=p[d.get("fly_at", "loiter")] / d["cells"],
                              r_ext=mission.at(pack.R_WIRING, s, "wiring") if "r_ext" not in c else c["r_ext"], coolant_g=d["coolant_g"], amb=mission.at(pack.AMBIENT, s, "ambient"),
-                             t0=c["t0"], r=c["r"], q=c["q"], land=motor if c["land"] == "motor" else c["land"],
+                             t0=c["t0"], r=c["r"] * pack.CELL["r"], q=c["q"] * pack.CELL["q"], land=motor if c["land"] == "motor" else c["land"],
                              goaround=c["goaround"], t_max=c["t_max"], soc_min=c["soc_min"]))
     return {k: np.array([r[k] for r in rows]) for k in rows[0]}
 
@@ -157,6 +159,53 @@ def size():
             f" 4x{r['series']}s{r['parallel']}p coolant {r['coolant_g']} g | hover {r['hover']/1e3:.0f} kW"
             f" loiter {r['loiter']/1e3:.0f} kW | " + ", ".join(f"{k} {v[0]:.1f} {v[1]}" for k, v in r["cases"].items()))
         print(r["airframe"], r["gross"], r["layout"], f"{r['minutes']:.1f} min, {r['limit']}", extra)
+
+
+def loading_fit():
+    """Fit both half-cell models on thin electrodes only (about 5 min)."""
+    with ProcessPoolExecutor(10) as ex:
+        save("loading_fit.json", {m: electrode.fit(m, ex) for m in ("SPM", "DFN")})
+
+
+def loading_test():
+    """Blind prediction of the thick electrodes with the frozen fit, scored against electrode.GATE."""
+    with ProcessPoolExecutor(12) as ex:
+        res = electrode.blind_test(json.loads((OUT / "loading_fit.json").read_text()), ex)
+    save("loading_test.json", res)
+    print(json.dumps({k: res[k] for k in ("mean_abs_contrast", "mae", "pooled", "checks", "passed")}, indent=1))
+    for n, v in (("measured", res["measured"]), *res["predicted"].items()):
+        print(f"{n:10s}", dict(zip(res["rates"], np.round(np.mean(v, 0), 1).tolist())))
+
+
+def _cell_point(job):
+    """Best re-optimised design for a hypothetical cell. Returns minutes and what stops it."""
+    layout, q, r, kg = job
+    pack.CELL.update(q=q, r=r, kg=kg)
+    try:
+        b = _size((layout, 1, 280))
+    finally:
+        pack.CELL.update(q=1.0, r=1.0, kg=cell.MASS_KG)
+    return [layout, q, r, kg, b["minutes"], b["limit"], b.get("cells", 0)]
+
+
+def cellmap():
+    """What must a cell deliver? Robust minutes over capacity x resistance at 70 g, both layouts re-optimised at every point."""
+    lays, kg, t0 = ("winged", "multicopter"), cell.MASS_KG, time.perf_counter()
+    grid = [(lay, q, r, kg) for lay in lays for q in (0.9, 1.0, 1.1, 1.2, 1.35, 1.5) for r in (0.6, 0.8, 1.0, 1.25, 1.5)]
+    ceiling = [(lay, *electrode.geometry(f)[:1], 1.0, electrode.geometry(f)[2]) for lay in lays for f in (*electrode.LOADINGS, 1e6)]
+    # specific energy at 70 g and the same voltage: capacity scales up, resistance falls so that R x Ah is unchanged
+    future = [(lay, e / WH_PER_KG, WH_PER_KG / e, kg) for lay in lays for e in (WH_PER_KG, 300, 400, 500, 625)]
+    with ProcessPoolExecutor(8) as ex:
+        res = list(ex.map(_cell_point, grid + ceiling + future))
+    a, b = len(grid), len(grid) + len(ceiling)
+    out = dict(grid=res[:a], no_penalty=[[f, *x] for f, x in zip((*electrode.LOADINGS, 1e6) * 2, res[a:b])],
+               specific_energy=[[e, *x] for e, x in zip((WH_PER_KG, 300, 400, 500, 625) * 2, res[b:])])
+    save("cellmap.json", out)
+    print(f"{time.perf_counter()-t0:.0f} s")
+    for k, v in out.items():
+        print(k)
+        for x in v:
+            print("  ", *(round(y, 3) if isinstance(y, float) else y for y in x))
 
 
 def fits(d, s, coolant_g=0):
@@ -307,4 +356,6 @@ def finalists():
 
 
 if __name__ == "__main__":
-    {"fetch": cell.fetch, "validate": validate, "anchors": anchors, "size": size, "stress": stress, "finalists": finalists}[sys.argv[1]](*map(int, sys.argv[2:]))
+    {"fetch": cell.fetch, "validate": validate, "anchors": anchors, "size": size, "stress": stress, "finalists": finalists,
+     "cellmap": cellmap,
+     "loading_fit": loading_fit, "loading_test": loading_test}[sys.argv[1]](*map(int, sys.argv[2:]))

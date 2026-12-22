@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 
 DATA = Path(__file__).parent / "data"
-SOURCES = {  # file: (url, md5) - both datasets CC BY 4.0
+SOURCES = {  # file: (url, md5) - Zenodo files CC BY 4.0
     "p45b_ecm.csv": (
         "https://zenodo.org/api/records/19052626/files/Molicel_INR-21700-P45B_ECM.csv/content",
         "2b670bf683b99e59124f4b2454f17a75"),
@@ -26,6 +26,9 @@ SOURCES = {  # file: (url, md5) - both datasets CC BY 4.0
     "p45b_module.zip": (
         "https://zenodo.org/api/records/18405243/files/1s4p%20Battery%20Module%20Measurement.zip/content",
         "dea7c0e8c7146f517d71979ac546249d"),
+    "nmc622_loading.zip": (  # CC0; inner zip matches the sha256 published by Mendeley for 10.17632/wwhm2frfmy.1
+        "https://cellatlas.warwick.ac.uk/files/cathode_calendering_nmc622/cathode_calendering_nmc622.zip",
+        "1425adc3d83fec378c19307969ba5fd0"),
 }
 CAPACITY_AH = 4.5
 MASS_KG = 0.070

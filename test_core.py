@@ -1,5 +1,7 @@
 import numpy as np
+import pytest
 
+import electrode
 import cell
 import mission
 
@@ -67,3 +69,22 @@ def test_longest_flight_matches_direct_replay():
     assert why[0] == "energy" and 0.20 <= log["soc_land"][0] < 0.22
     ah = (38 * 180 + 22 * (t[0] - 180)) / 3600 / 3.6 / (4.5 * 0.98)  # rough charge count at 3.6 V
     assert abs((1 - ah) - log["soc_land"][0]) < 0.05
+
+
+def test_electrode_geometry_keeps_the_stock_cell_and_saturates():
+    q, a, kg = electrode.geometry(1.0)
+    assert (q, a) == (1.0, 1.0) and abs(kg - 0.070) < 1e-12
+    assert abs(electrode.geometry(1.5)[0] - 1.5 * 114.2 / 159.7) < 1e-9
+    assert electrode.geometry(1e6)[0] < 1.26  # only foil and separator can be displaced
+
+
+@pytest.mark.skipif(not (electrode.DATA / "nmc622_loading.zip").exists(), reason="run.py fetch first")
+def test_thick_electrode_results_stay_locked():
+    low, high = electrode.load_groups([1])[0], electrode.load_groups([14])[0]
+    assert abs(low["ret"]["5C"] - 76.6) < 0.1 and "ret" not in high and 55e-6 < high["L"] < 70e-6
+
+
+def test_transfer_gate_needs_more_than_ohmic_scaling():
+    meas = np.tile([-1.0, -2.0, -8.0, -20.0, -40.0], (9, 1))
+    assert electrode.score(meas, {"DFN": meas + 1, "SPM": meas + 6})["passed"]
+    assert not electrode.score(meas, {"DFN": meas + 1, "SPM": meas + 1})["passed"]

@@ -15,6 +15,7 @@ R_WIRING = (0.5e-3, 2.0e-3, 6.8e-3)      # ohm per cell; ASSUMED except the last
 SPREAD = dict(r=1.10, q=0.98)
 AMBIENT = (1.0, 0.5, 0.0)                # share of the module's measured heat loss to air that survives in a pack; ASSUMED
 PACKS = 4                                # independent packs; every motor can draw from any three
+CELL = dict(q=1.0, r=1.0, kg=MASS_KG)   # cell under study relative to the P45B; Phase 3 changes this per job
 COOLANT_G = (0, 15, 40)                  # g of water-glycol per cell; 0 = no cooling system at all
 PUMP_KG = 1.5                            # ASSUMED pump, hoses, controller
 
@@ -33,7 +34,7 @@ CASES = {
 def build(battery_kg, s, coolant_g):
     """Largest 4-pack layout that fits: PACKS x (series x parallel). Returns None if nothing fits."""
     plate_kg = fitted_heat().th["C_plate"] / 4 / 900 if coolant_g else 0.0  # aluminium, 900 J/kg/K
-    per_cell = MASS_KG * (1 + at(OVERHEAD, s, "overhead")) + plate_kg + coolant_g / 1000
+    per_cell = CELL["kg"] * (1 + at(OVERHEAD, s, "overhead")) + plate_kg + coolant_g / 1000
     n_max = int((battery_kg - (PUMP_KG if coolant_g else 0.0)) / per_cell)
     fits = [(PACKS * ns * np_, ns, np_) for ns in range(84, 113) for np_ in [n_max // (PACKS * ns)] if np_ > 0]
     if not fits:
