@@ -5,8 +5,8 @@
 Which personal aircraft layout flies longest on a real battery cell, and what stops it: energy, power or heat?
 
 Links a measured cell (Molicel INR21700-P45B) to a buildable pack, a mission and an aircraft weight model. A design counts
-only if it survives a normal day, a worn battery, a hot day, both together, a motor failure and the loss of one of four packs, and can land
-safely at any moment of the cruise.
+only if it survives a normal day, a worn battery, a hot day and both together, and can lose a motor or a battery pack at any
+moment, fly 3 more minutes and land.
 
 ## Run
 
@@ -17,9 +17,10 @@ python -m venv .venv
 .venv/Scripts/python run.py validate     # scorecard against measurements; also fits the heat model
 .venv/Scripts/python run.py anchors      # weight model against published drive units and aircraft
 .venv/Scripts/python run.py size         # best design per layout, weight and airframe scenario
-.venv/Scripts/python run.py choices      # minutes lost to a shell, cabin, parachute, fire-contained pack or heavier pilot
+.venv/Scripts/python run.py choices      # minutes lost or gained by a shell, parachute, lighter pilot, pack type, pack count, landing distance
+.venv/Scripts/python run.py budget       # heaviest battery housing that still flies 20, 25 or 30 min (3 min)
 .venv/Scripts/python run.py stress 280   # 96 random airframes: how often does each layout win?
-.venv/Scripts/python run.py stress 280 96 P60B 90  # same with another cell and retirement rule
+.venv/Scripts/python run.py stress 280 96 P45B 90 measured "eight packs"  # other cell, retirement, wear, or any name from choices
 .venv/Scripts/python run.py options      # P45B, P50B, P60B, retired at 80 or 90%, measured and harsh wear
 .venv/Scripts/python run.py wear_fetch   # flight-duty ageing data, 1.5 GB
 .venv/Scripts/python run.py wear         # resistance growth against capacity left, measured (35 s)

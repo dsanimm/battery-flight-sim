@@ -12,7 +12,7 @@ import numpy as np
 G = 9.81
 RHO0 = 1.225
 SCENARIOS = ("optimistic", "nominal", "pessimistic")
-PILOT_KG = (75.0, 80.0, 95.0)
+PILOT_KG = (95.0,) * 3                # user decision 2026-12-23, so not an uncertainty
 ETA_ELEC = (0.90, 0.87, 0.83)        # ASSUMED motor + controller
 # Weights below were grounded on 2026-12-23; sources and the aircraft check are in HANDOFF.md and `run.py anchors`.
 TORQUE_NM_KG = (20.0, 15.5, 13.0)    # bench tables at full throttle: T-Motor U15XXL PRO 18.0 / 15.5, U15XL PRO 15.1, U15XXL 15.0
@@ -54,8 +54,13 @@ BODY_FROM = {
 BODY_TRANSFER = (0.85, 1.0, 1.25)    # ASSUMED: one aircraft per layout, so carrying its body to our design is itself uncertain
 BODY_EXTRA_KG = 0.0                  # for sensitivity runs
 CABIN_EXTRA_KG = dict(standard=0.0, shell=26.0, cabin=65.0)  # multicopter only: Helix-like shell, EHang 184-like closed cabin
-CHOICE = dict(cabin="standard", chute=True)                  # helicopters autorotate and carry no parachute
-COAX = 1.25                          # ASSUMED extra induced power of stacked rotors
+CHOICE = dict(cabin="standard", chute=True, wing="closed")   # parachute on every layout: user decision
+# Winged with an open frame: the multicopter's body plus what ties two wings to it. CALCULATED: 280 kg at 5.7 g on two wings 2.4 m apart is
+# 9.4 kN.m; an aluminium tube 150 x 2 mm carries it with 6 kg, fittings and landing loads ASSUMED 4 kg. No real aircraft behind it.
+OPEN_WING_KG = (7.0, 10.0, 14.0)
+OPEN_WING_DRAG = (0.35, 0.5, 0.7)    # ASSUMED m2: seated pilot in the open plus frame and gear, without the multicopter's arms
+COAX = (1.22, 1.28, 1.41)            # extra induced power of stacked rotors, both discs counted: momentum theory with the lower rotor in the
+                                     # contracted wake 1.22-1.28, both in one plane 1.41 (https://www.sciepublish.com/article/pii/396, Table 1)
 ROTOR_KG_M2 = (0.7, 0.9, 1.3)        # ASSUMED helicopter rotor, hub, mast per disc m2
 DRIVE_W_KG = (3500.0, 2500.0, 1800.0)  # ASSUMED helicopter dual motor + gearbox
 WING = dict(cd0=0.012, oswald=1.4, cl_max=1.2, eta_prop=0.75)  # tandem; drag tuned to BlackFly's published range
@@ -137,13 +142,14 @@ def powers(d, s, rho=RHO0):
     """Electrical W for hover, best loiter and best range of design d."""
     L, eta, m = LAYOUTS[d["layout"]], at(ETA_ELEC, s, "eta"), d["gross"]
     area = _geometry(d)[0]
-    kappa = L["kappa"] * (COAX if d["rotors"] == "coax" else 1.0)
+    kappa = L["kappa"] * (at(COAX, s, "coax") if d["rotors"] == "coax" else 1.0)
     hover = rotor_shaft_w(L, m, area, 0.0, rho, 0.0, kappa) / eta
     v = np.arange(6.0, 45.0, 1.0)
     q = 0.5 * rho * v**2
     if d["layout"] == "winged":
         S, W = d["wing_area"], m * G
-        drag = q * (at(L["drag_area"], s, "drag:" + d["layout"]) + S * WING["cd0"]) + W**2 / (q * np.pi * d["span"] ** 2 * WING["oswald"])
+        area_m2 = OPEN_WING_DRAG if CHOICE["wing"] == "open" else L["drag_area"]
+        drag = q * (at(area_m2, s, "drag:" + d["layout"]) + S * WING["cd0"]) + W**2 / (q * np.pi * d["span"] ** 2 * WING["oswald"])
         p = np.where(W / (q * S) <= WING["cl_max"], drag * v / WING["eta_prop"] / eta, np.inf)
     else:
         p = rotor_shaft_w(L, m, area, v, rho, q * at(L["drag_area"], s, "drag:" + d["layout"]), kappa) / eta
@@ -200,9 +206,10 @@ def body_kg(name, gross, s):
 def masses(d, s):
     """Component masses in kg; 'battery' is what remains for cells, case, wiring and cooling."""
     name, gross = d["layout"], d["gross"]
-    m = dict(pilot=at(PILOT_KG, s, "pilot"), body=body_kg(name, gross, s) + BODY_EXTRA_KG
+    body = body_kg("multicopter", gross, s) + at(OPEN_WING_KG, s, "open_wing") if name == "winged" and CHOICE["wing"] == "open" else body_kg(name, gross, s)
+    m = dict(pilot=at(PILOT_KG, s, "pilot"), body=body + BODY_EXTRA_KG
              + (CABIN_EXTRA_KG[CHOICE["cabin"]] if name == "multicopter" else 0.0)) | _parts(d, s)
-    if CHOICE["chute"] and name != "helicopter":
+    if CHOICE["chute"]:
         m["parachute"] = CHUTE_KG
     m["battery"] = gross - sum(m.values())
     return m

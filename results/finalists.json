@@ -3,121 +3,121 @@
   [
    "multicopter",
    "base",
-   30.666666666666668
+   16.666666666666668
   ],
   [
    "multicopter",
-   "pilot 95 kg",
-   25.833333333333332
+   "pilot 80 kg",
+   21.333333333333332
   ],
   [
    "multicopter",
    "body 10 kg heavier",
-   27.5
-  ],
-  [
-   "multicopter",
-   "retire at 90%",
-   35.0
+   9.833333333333334
   ],
   [
    "multicopter",
    "retire at 90%, harsh wear",
-   35.0
+   14.333333333333334
+  ],
+  [
+   "multicopter",
+   "retire at 80%",
+   9.5
   ],
   [
    "multicopter",
    "retire at 80%, harsh wear",
-   30.5
+   4.0
   ],
   [
    "multicopter",
    "half the hover time",
-   31.833333333333332
+   20.166666666666668
   ],
   [
    "multicopter",
    "no heat loss to air",
-   30.666666666666668
+   13.333333333333334
   ],
   [
    "multicopter",
    "hot-spot fault fixed (70 C limit)",
-   30.666666666666668
+   22.0
   ],
   [
    "multicopter",
    "module-grade wiring (6.8 mohm)",
-   30.5
+   15.5
   ],
   [
    "multicopter",
    "best-case wiring (0.5 mohm)",
-   30.833333333333332
+   17.0
   ],
   [
    "helicopter",
    "base",
-   28.666666666666668
+   0.0
   ],
   [
    "helicopter",
-   "pilot 95 kg",
-   23.5
+   "pilot 80 kg",
+   9.5
   ],
   [
    "helicopter",
    "body 10 kg heavier",
-   23.5
-  ],
-  [
-   "helicopter",
-   "retire at 90%",
-   32.666666666666664
+   0.0
   ],
   [
    "helicopter",
    "retire at 90%, harsh wear",
-   32.666666666666664
+   0.0
+  ],
+  [
+   "helicopter",
+   "retire at 80%",
+   0.0
   ],
   [
    "helicopter",
    "retire at 80%, harsh wear",
-   28.5
+   0.0
   ],
   [
    "helicopter",
    "half the hover time",
-   29.666666666666668
+   5.166666666666667
   ],
   [
    "helicopter",
    "no heat loss to air",
-   28.666666666666668
+   0.0
   ],
   [
    "helicopter",
    "hot-spot fault fixed (70 C limit)",
-   28.666666666666668
+   5.0
   ],
   [
    "helicopter",
    "module-grade wiring (6.8 mohm)",
-   28.333333333333332
+   0.0
   ],
   [
    "helicopter",
    "best-case wiring (0.5 mohm)",
-   28.833333333333332
+   0.0
   ],
   [
    "winged",
    "base",
-   23.0
+   0.0
   ],
   [
    "winged",
-   "pilot 95 kg",
+   "pilot 80 kg",
    0.0
   ],
   [
@@ -127,13 +127,13 @@
   ],
   [
    "winged",
-   "retire at 90%",
-   35.666666666666664
+   "retire at 90%, harsh wear",
+   0.0
   ],
   [
    "winged",
-   "retire at 90%, harsh wear",
-   31.5
+   "retire at 80%",
+   0.0
   ],
   [
    "winged",
@@ -143,50 +143,44 @@
   [
    "winged",
    "half the hover time",
-   38.5
+   0.0
   ],
   [
    "winged",
    "no heat loss to air",
-   7.0
+   0.0
   ],
   [
    "winged",
    "hot-spot fault fixed (70 C limit)",
-   32.666666666666664
+   0.0
   ],
   [
    "winged",
    "module-grade wiring (6.8 mohm)",
-   18.0
+   0.0
   ],
   [
    "winged",
    "best-case wiring (0.5 mohm)",
-   24.0
+   0.0
   ]
  ],
  "dfn": {
   "multicopter": {
    "completed": 1.0,
-   "rms_mV": 5.85591424993705,
-   "vmin_ecm": 3.2415920698269183,
-   "vmin_dfn": 3.241641071538013,
-   "ce_min": 774.7434748947325
+   "rms_mV": 6.623620936341396,
+   "vmin_ecm": 3.244764988321719,
+   "vmin_dfn": 3.2435841489160913,
+   "ce_min": 652.040254049232
   },
   "helicopter": {
    "completed": 1.0,
-   "rms_mV": 5.850808684411404,
-   "vmin_ecm": 3.2360745720841995,
-   "vmin_dfn": 3.2355812246463116,
-   "ce_min": 768.9674249519464
+   "rms_mV": 8.816935556546529,
+   "vmin_ecm": 3.5598246007804,
+   "vmin_dfn": 3.5506533502974547,
+   "ce_min": 605.9704447078216
   },
-  "winged": {
-   "completed": 1.0,
-   "rms_mV": 10.600093588254104,
-   "vmin_ecm": 3.054211568327281,
-   "vmin_dfn": 2.9755235407028673,
-   "ce_min": 520.6932505855553
-  }
+  "winged": {}
  }
 }

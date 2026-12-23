@@ -96,10 +96,12 @@ def test_transfer_gate_needs_more_than_ohmic_scaling():
 
 
 def test_worn_battery_on_a_hot_day_is_flown_together():
-    """Phase 2 missed this: each stress alone kept the winged design ahead, both together do not."""
-    r = next(x for x in json.loads((run.OUT / "sizing.json").read_text()) if x["layout"] == "winged" and x["gross"] == 280 and x["airframe"] == "nominal")
-    t = lambda *c: run._robust([{k: r[k] for k in run.AIR}], 1, list(c))[0]
-    assert t("worn hot") < min(t("worn"), t("hot day")) - 1
+    """Phase 2 flew each stress alone. Emergencies are flown worn and hot too, and cost more than the normal landing."""
+    d = dict(layout="multicopter", gross=280, D=2.0, rotors="coax", n=8, span=0.0, wing_area=0.0, trim="peak")
+    pack.use("P60B", 90)
+    t = lambda *c: run._robust([d], 1, list(c))[0]
+    assert 0 < t("worn hot") <= min(t("worn"), t("hot day")) and t("pack out") < t("worn hot") - 1
+    pack.use()
 
 
 def test_cell_selection_resets_cleanly():
@@ -114,7 +116,7 @@ def test_retirement_values_are_the_measured_medians():
     m = json.loads((run.OUT / "ageing.json").read_text())["summary"]
     for q, x in pack.RETIRE.items():
         assert abs(x["r"] - m[str(q)]["m_land"]["p50"]) < 0.006 and abs(x["r_takeoff"] - m[str(q)]["m_takeoff"]["p50"]) < 0.006
-        assert all(pack.CASES[k][n] == pack.RETIRE[80][n] for k in ("worn", "worn hot") for n in ("q", "r", "r_takeoff"))
+        assert all(pack.CASES[k][n] == pack.RETIRE[80][n] for k in pack.WORN for n in ("q", "r", "r_takeoff"))
 
 
 def test_wear_fit_recovers_a_known_multiplier():
@@ -154,3 +156,41 @@ def test_cabin_and_parachute_choices_change_only_their_own_mass():
     b = mission.masses(d, 1)
     mission.CHOICE.update(cabin="standard", chute=True)
     assert np.isclose(b["body"] - a["body"], 26) and np.isclose(b["battery"], a["battery"] - 26 + mission.CHUTE_KG) and "parachute" not in b
+
+
+def test_pack_loss_can_happen_at_any_moment():
+    """Fly the claimed flight step by step, lose a pack at the last allowed moment, divert 3 min and land. One minute later it must fail."""
+    pack.use("P60B", 90)
+    d = dict(layout="multicopter", gross=280, D=2.0, rotors="coax", n=8, span=0.0, wing_area=0.0, trim="peak")
+    b = run.fits(d, 1)
+    row = run.rows_for([b], 1, ["pack out"])
+    t = pack.longest(row)[0][0]
+    assert t > 300 and np.isclose(row["land"][0], 4 / 3)
+
+    def fly(cruise_s):
+        x, dt = pack._Batch(row | {"r": row["r_takeoff"]}), 1.0
+        hov, k = row["p_hover"], 4 / 3
+        for power, secs in ((hov, 75), (row["p_cruise"], cruise_s), (hov * k, 15), (row["p_divert"] * k, 180), (hov * k, 105)):
+            for _ in range(int(secs)):
+                why, _o = x.step(power, dt)
+                if why[0]:
+                    return why[0]
+            x.row["r"] = row["r"]
+        return ""
+    assert fly(t - 180) == "" and fly(t - 180 + 60) != ""
+    pack.use()
+
+
+def test_second_landing_uses_only_the_last_reserve():
+    c = pack.CASES["new"]
+    row = {k: np.array([v]) for k, v in dict(p_hover=60.0, p_cruise=22.0, r_ext=2e-3, coolant_g=0, amb=0.5, t0=c["t0"], r=c["r"],
+           q=c["q"], land=c["land"], goaround=True, t_max=c["t_max"], soc_min=c["soc_min"]).items()}
+    a, b = pack.longest(row), pack.longest(row | {"goaround": np.array([False])})
+    assert a[0][0] < b[0][0] and a[2]["soc_land"][0] > b[2]["soc_land"][0]
+
+
+def test_every_layout_carries_the_parachute_and_the_decided_pilot():
+    for d in (d for d in mission.candidates([280])):
+        if d["trim"] == "power":
+            m = mission.masses(d, 1)
+            assert m["pilot"] == 95 and m["parachute"] == mission.CHUTE_KG

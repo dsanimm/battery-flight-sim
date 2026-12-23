@@ -6,34 +6,41 @@ import numpy as np
 from mission import at
 from cell import CAPACITY_AH, ECM, MASS_KG, fitted_heat
 
-TAKEOFF_S, LANDING_S, GOAROUND_S = 75.0, 105.0, 60.0  # hover power; first two match the measured eVTOL cycle
+TAKEOFF_S, LANDING_S, GOAROUND_S = 75.0, 105.0, 60.0  # hover power; first two match the measured eVTOL cycle. A go-around is GOAROUND_S + a second landing
+DETECT_S, DIVERT_S = 15.0, 180.0         # emergency at any moment: hover power while it is noticed and isolated, then best-range cruise to a landing place (user decision: 3 min)
+RESERVE_LAST = 0.05                      # charge floor once the normal reserve has been spent on an emergency or a second landing
 V_PACK_MIN, V_CELL_MIN, I_MAX = 2.8, 2.5, 45.0        # per series cell after wiring; weakest cell; weakest cell A
+V_BUS_MIN = 280.0                        # lowest input of the 400 V class drive units the weights come from (Hobbywing P50M: 280-480 V)
 # Case, busbars, BMS per kg of cells. "light": OpenPPG paramotor packs (4.8 kWh 22.5 kg, older 4 kWh 20.5 kg) with 231-262 Wh/kg cells give
 # 0.08-0.34. "contained": NASA X-57 pack, built to stop one burning cell spreading (225 Wh/kg cells, 149 Wh/kg pack = 0.51).
 # The light packs have NOT been shown to contain a cell fire.
 OVERHEADS = dict(light=(0.10, 0.21, 0.34), contained=(0.40, 0.51, 0.65))
-OVERHEAD = OVERHEADS["light"]
+OVERHEAD = OVERHEADS["contained"]       # user and review decision 2026-12-23: no crewed flight on a pack not shown to stop a cell fire
 R_WIRING = (0.5e-3, 2.0e-3, 6.8e-3)      # ohm per cell; ASSUMED except the last = measured module
 # ASSUMED weakest series group: all its cells are 10% more resistive and 2% smaller, and it carries the full string
 # current. (A single odd cell inside a parallel group sheds current to its neighbours, so this is the harder case.)
 SPREAD = dict(r=1.10, q=0.98)
 AMBIENT = (1.0, 0.5, 0.0)                # share of the module's measured heat loss to air that survives in a pack; ASSUMED
-PACKS = 4                                # independent packs; every motor can draw from any three
+PRECOOL_C = 99.0                         # pack temperature at lift-off if it is cooled on the ground below the air temperature; 99 = not cooled
+PACKS = 4                                # independent packs; every motor can draw from all that are left
+PACK_EXTRA_KG = (0.8, 1.2, 1.8)          # ASSUMED contactors, fuse, monitoring and plugs for each pack beyond four (four are in mission.SYSTEMS_KG)
 CELL = dict(q=1.0, r=1.0, kg=MASS_KG)   # cell under study relative to the P45B; Phase 3 changes this per job
 COOLANT_G = (0, 15, 40)                  # g of water-glycol per cell; 0 = no cooling system at all
 PUMP_KG = 1.5                            # ASSUMED pump, hoses, controller
 
-# Operating cases. The first four and "pack out" were fixed before any Phase 2 result was seen. A design must pass all six.
-# land = landing power multiplier ('motor' is filled per layout). Heat limits are on the predicted surface:
-# 60 degC leaves 10 degC for the hot-spot miss seen in validation; emergencies may use that margin.
+# Operating cases. A design must pass all six. land = power multiplier after a failure ('motor' and 'pack' are filled per design).
+# Heat limits are on the predicted surface: 60 degC leaves 10 degC for the hot-spot miss seen in validation.
+# Tightened 2026-12-23, agreed with the reviewer before the rerun: emergencies used to start with a new battery at 25 degC during the landing
+# only, with a 70 degC limit. They now happen to the worn battery on the hot day, at any moment from lift-off on, keep the 60 degC limit and
+# include DIVERT_S on what is left. A failure during the landing itself needs less than one just before it, so it is covered.
 CASES = {
     "new":       dict(t0=25.0, r=1.0, q=1.0, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.225),
     "worn":      dict(t0=25.0, r=1.41, r_takeoff=1.74, q=0.8, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.225),
     "hot day":   dict(t0=35.0, r=1.0, q=1.0, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.10),
     # Added 2026-12-23 after review: Phase 2 flew "worn" and "hot day" only separately. Together they bind for every layout.
     "worn hot":  dict(t0=35.0, r=1.41, r_takeoff=1.74, q=0.8, land=1.0, goaround=True, t_max=60.0, soc_min=0.20, rho=1.10),
-    "motor out": dict(t0=25.0, r=1.0, q=1.0, land="motor", goaround=False, t_max=70.0, soc_min=0.05, rho=1.225),
-    "pack out":  dict(t0=25.0, r=1.0, q=1.0, land=PACKS / (PACKS - 1), goaround=False, t_max=70.0, soc_min=0.05, rho=1.225),
+    "motor out": dict(t0=35.0, r=1.41, r_takeoff=1.74, q=0.8, land="motor", goaround=False, t_max=60.0, soc_min=RESERVE_LAST, rho=1.10),
+    "pack out":  dict(t0=35.0, r=1.41, r_takeoff=1.74, q=0.8, land="pack", goaround=False, t_max=60.0, soc_min=RESERVE_LAST, rho=1.10),
 }
 
 
@@ -52,6 +59,7 @@ CELLS = {
 # The 80% values come from the 9 cells that got that far; 8 others hit the voltage cutoff first. wear="harsh" covers their last flights.
 # Using it for the P45B, P50B and P60B is ASSUMED. Until 2026-12-23 these were guesses: 1.5 at 80%, 1.25 at 90%, for the whole flight.
 RETIRE = {80: dict(q=0.8, r=1.41, r_takeoff=1.74), 90: dict(q=0.9, r=1.13, r_takeoff=1.26)}
+WORN = ("worn", "worn hot", "motor out", "pack out")
 _AVERAGE, _WEAKEST = ECM(), ECM()
 
 
@@ -63,7 +71,7 @@ def use(name="P45B", retire=80, r_new=None, wear="measured"):
     for m in (_AVERAGE, _WEAKEST):
         m.tab = ECM().tab
         m.tab[:, :, :2] += np.interp(m.soc, SOC_DV, c["dv"])[None, :, None]
-    for k in ("worn", "worn hot"):
+    for k in WORN:
         CASES[k].update(worn(retire, wear))
 
 
@@ -73,10 +81,10 @@ def worn(retire, wear="measured"):
 
 
 def build(battery_kg, s, coolant_g):
-    """Largest 4-pack layout that fits: PACKS x (series x parallel). Returns None if nothing fits."""
+    """Largest layout that fits: PACKS x (series x parallel). Returns None if nothing fits."""
     plate_kg = fitted_heat().th["C_plate"] / 4 / 900 if coolant_g else 0.0  # aluminium, 900 J/kg/K
     per_cell = CELL["kg"] * (1 + at(OVERHEAD, s, "overhead")) + plate_kg + coolant_g / 1000
-    n_max = int((battery_kg - (PUMP_KG if coolant_g else 0.0)) / per_cell)
+    n_max = int((battery_kg - (PUMP_KG if coolant_g else 0.0) - (PACKS - 4) * at(PACK_EXTRA_KG, s, "packs")) / per_cell)
     fits = [(PACKS * ns * np_, ns, np_) for ns in range(84, 113) for np_ in [n_max // (PACKS * ns)] if np_ > 0]
     if not fits:
         return None
@@ -123,35 +131,36 @@ class _Batch:
             for k in x:
                 x[k] = np.where(np.isfinite(x[k]), x[k], 0.0)
         on, q = r["coolant_g"] > 0, z["q"] / 3
-        qj, air = iw**2 * th["R_joint"], r["amb"] * th["G_amb"] * (r["t0"] - T[:3])  # joint heats the top node
+        qj, air = iw**2 * th["R_joint"], r["amb"] * th["G_amb"] * (r["t_air"] - T[:3])  # joint heats the top node
         f1, f2 = th["G_ax"] * (T[1] - T[0]), th["G_ax"] * (T[2] - T[1])
         fb, fc = on * th["G_base"] * (T[3] - T[2]), on * g_cool * (T[4] - T[3])
         self.T = T + dt * np.stack([(q + qj + f1 + air[0]) / c, (q - f1 + f2 + air[1]) / c, (q - f2 + fb + air[2]) / c, (fc - fb) / cp,
                                     -fc / np.maximum(r["coolant_g"] * 3.5, 1.0)])
         hot = self.T[:3].max(0)
-        why = np.where(bad | (o["V"] < V_PACK_MIN) | (z["V"] < V_CELL_MIN), "voltage",
+        why = np.where(bad | (o["V"] < r["v_min"]) | (z["V"] < V_CELL_MIN), "voltage",
                        np.where(iw > I_MAX, "current", np.where(hot > r["t_max"], "heat",
                                 np.where(self.xw["soc"] < r["soc_min"], "energy", "")))).astype("<U8")
         return why, dict(hot=hot, V=o["V"], I=iw, soc=self.xw["soc"])
 
 
 def _land(b, dt):
-    """Landing, then go-around where required. The reserve applies until touchdown, not during the go-around."""
-    n = len(b.row["p_hover"])
-    why, P = np.full(n, "", dtype="<U8"), b.row["p_hover"] * b.row["land"]
+    """What must still work after leaving the cruise at this moment. Normal: landing on the full reserve, then where required a climb-out and
+    a second landing on RESERVE_LAST. After a failure: notice it, divert, land, all on what is left."""
+    r, n = b.row, len(b.row["p_hover"])
+    e, reserve = r["divert"], r["soc_min"]
+    t_div, t_end = DETECT_S + DIVERT_S, np.where(e, DETECT_S + DIVERT_S + LANDING_S, np.where(r["goaround"], 2 * LANDING_S + GOAROUND_S, LANDING_S))
+    why = np.full(n, "", dtype="<U8")
     log = dict(peak=b.T[:3].max(0), vlow=np.full(n, 9.0), i_max=np.zeros(n), soc_land=np.zeros(n))
-    n1, n2 = int(np.ceil(LANDING_S / dt)), int(np.ceil(GOAROUND_S / dt))
-    for k in range(n1 + n2):
-        w, o = b.step(P, dt)
-        if k >= n1:
-            w = np.where(~b.row["goaround"] | (w == "energy"), "", w)
-        else:
-            log["soc_land"] = o["soc"]
-        use = (why == "") & ((k < n1) | b.row["goaround"])
+    for k in range(int(np.ceil(t_end.max() / dt))):
+        t = k * dt
+        r["soc_min"] = np.where(~e & (t >= LANDING_S), RESERVE_LAST, reserve)
+        w, o = b.step(np.where(e & (t >= DETECT_S) & (t < t_div), r["p_divert"], r["p_hover"]) * r["land"], dt)
+        use = (why == "") & (t < t_end)
+        log["soc_land"] = np.where(e & use | (t < LANDING_S), o["soc"], log["soc_land"])
         log["peak"] = np.where(use, np.maximum(log["peak"], o["hot"]), log["peak"])
         log["vlow"], log["i_max"] = np.where(use, np.fmin(log["vlow"], o["V"]), log["vlow"]), np.where(use, np.maximum(log["i_max"], o["I"]), log["i_max"])
-        why = np.where(why == "", w, why)
-        if (why != "").all():
+        why = np.where(use, w, why)
+        if ((why != "") | (t + dt >= t_end)).all():
             break
     return why, log
 
@@ -162,6 +171,7 @@ def longest(row, dt=2.5, mark_s=10.0):
     Takeoff and cruise are flown once with a checkpoint every mark_s; landings are then tried from the checkpoints.
     """
     n = len(row["p_hover"])
+    row = dict(divert=np.zeros(n, bool), p_divert=np.zeros(n), v_min=np.full(n, V_PACK_MIN), t_air=row["t0"]) | row
     out, why = np.zeros(n), np.full(n, "power", dtype="<U8")
     log = {k: np.full(n, np.nan) for k in ("peak", "vlow", "i_max", "soc_land")}
     act = np.where(row["p_hover"] < 165)[0]  # beyond ~2.4 kW/kg this cell cannot even take off
@@ -169,7 +179,10 @@ def longest(row, dt=2.5, mark_s=10.0):
     fail = np.full(len(act), "", dtype="<U8")
     r_later = b.row["r"]
     b.row["r"] = b.row.get("r_takeoff", r_later)
-    for _ in range(int(np.ceil(TAKEOFF_S / dt))):
+    for k in range(int(np.ceil(TAKEOFF_S / dt))):
+        if k % 10 == 0 and b.row["divert"].any():  # a failure during the takeoff itself, every 25 s
+            w = _land(b.pick(np.arange(len(act))), dt)[0]
+            fail = np.where((fail == "") & b.row["divert"], w, fail)
         w, _o = b.step(b.row["p_hover"], dt)
         fail = np.where(fail == "", w, fail)
     b.row["r"] = r_later
