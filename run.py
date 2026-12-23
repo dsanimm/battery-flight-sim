@@ -1,4 +1,4 @@
-"""python run.py fetch | validate | anchors | size | choices | budget | stress [kg] | finalists     (results go to results/)"""
+"""python run.py fetch | validate | anchors | size | choices | budget | protect | stress [kg] | finalists     (results go to results/)"""
 from __future__ import annotations
 
 import json
@@ -115,10 +115,11 @@ def rows_for(designs, s, cases):
             c = pack.CASES[name] if isinstance(name, str) else name
             key = (id(d), c["rho"])
             p = cache[key] = cache.get(key) or mission.powers(d, s, c["rho"])
+            amb, c_extra = pack.housing_heat(pack.HOUSING, pack.PACKS, d["cells"], s) if pack.HOUSING else (mission.at(pack.AMBIENT, s, "ambient"), 0.0)
             motor = 1.0 if d["layout"] == "helicopter" else mission.motor_out(
                 "tandem" if d["layout"] == "winged" else d["rotors"], 8, d["trim"])[0]
             rows.append(dict(p_hover=p["hover"] / d["cells"], p_cruise=p[d.get("fly_at", "loiter")] / d["cells"],
-                             r_ext=mission.at(pack.R_WIRING, s, "wiring") if "r_ext" not in c else c["r_ext"], coolant_g=d["coolant_g"], amb=mission.at(pack.AMBIENT, s, "ambient"),
+                             r_ext=mission.at(pack.R_WIRING, s, "wiring") if "r_ext" not in c else c["r_ext"], coolant_g=d["coolant_g"], amb=amb, c_extra=c_extra,
                              t0=min(c["t0"], pack.PRECOOL_C), t_air=c["t0"], r=c["r"] * pack.CELL["r"], r_takeoff=c.get("r_takeoff", c["r"]) * pack.CELL["r"], q=c["q"] * pack.CELL["q"], land={"motor": motor, "pack": pack.PACKS / (pack.PACKS - 1)}.get(c["land"], c["land"]),
                              divert=isinstance(c["land"], str), p_divert=p["cruise"] / d["cells"], v_min=max(pack.V_PACK_MIN, pack.V_BUS_MIN / d["series"]),
                              goaround=c["goaround"], t_max=c["t_max"], soc_min=c["soc_min"]))
@@ -134,7 +135,7 @@ def _size(job):
     if len(job) > 3:
         pack.use(*job[3:])
     D = []
-    for d in mission.candidates([gross]):
+    for d in mission.candidates(gross if isinstance(gross, tuple) else [gross]):
         if d["layout"] != layout:
             continue
         m = mission.masses(d, s)
@@ -142,7 +143,7 @@ def _size(job):
             b = pack.build(m["battery"], s, g) if m["battery"] > 5 else None
             if b and np.isfinite(mission.powers(d, s, 1.10)["loiter"]):
                 D.append(d | b | dict(coolant_g=g, battery_kg=m["battery"], masses=m))
-    base = dict(layout=layout, airframe=mission.SCENARIOS[s], gross=gross, designs=len(D))
+    base = dict(layout=layout, airframe=mission.SCENARIOS[s] if isinstance(s, int) else "mixed", gross=gross, designs=len(D))
     if not D:
         return base | dict(minutes=0.0, limit="no room for a battery")
     names = list(pack.CASES)
@@ -277,6 +278,8 @@ CHOICES = {  # each differs from the agreed design in one thing: open multicopte
     "80 kg pilot": dict(pilot=80.0), "land within 1 min": dict(divert=60.0), "land at once": dict(divert=0.0),
     "pack cooled to 25 C before flight": dict(precool=25.0), "eight packs": dict(packs=8), "open winged frame": dict(wing="open"),
     "open winged frame, cooled pack": dict(wing="open", precool=25.0), "eight packs, cooled": dict(packs=8, precool=25.0),
+    **{f"{h}, {n} packs{t}": dict(housing=h, packs=p) | x for h in pack.CONCEPTS for n, p in (("four", 4), ("eight", 8))
+       for t, x in (("", {}), (", cooled", dict(precool=25.0)))},
 }
 
 
@@ -284,7 +287,7 @@ def _set(c):
     """Apply design choices to this process. Only for workers that do one job."""
     c = dict(c)
     pack.OVERHEAD, pack.PACKS, pack.DIVERT_S = pack.OVERHEADS[c.pop("pack", "contained")], c.pop("packs", 4), c.pop("divert", pack.DIVERT_S)
-    pack.PRECOOL_C = c.pop("precool", 99.0)
+    pack.PRECOOL_C, pack.HOUSING = c.pop("precool", 99.0), c.pop("housing", None)
     mission.PILOT_KG = (c.pop("pilot", mission.PILOT_KG[1]),) * 3
     mission.CHOICE.update(c)
 
@@ -332,6 +335,58 @@ def _budget(job):
             if _all_cases(B[k]) >= target:
                 return out | {q: B[k][q] for q in ("housing", "spare_kg", "battery_kg", "cells", "series", "parallel", "D")}
     return out
+
+
+def _protect(job):
+    """One protection concept: best airframe with all housing parts optimistic, nominal or pessimistic. The airframe stays nominal."""
+    concept, packs, name, part_s, precool, change = job
+    _set(dict(housing=concept, packs=packs, precool=precool))
+    pack.SOAK_SHARE = {"half heat soak": 0.5, "no heat soak": 0.0}.get(change, 1.0)
+    if change == "no heat loss to air":
+        pack.H_OUT = (1e-6,) * 3
+    if change == "18 g block":
+        pack.PARTS["aluminium block"] = ((18.0,) * 3, "cell", "block")
+    wear = "harsh" if change == "takeoff wear all flight" else "measured"
+    s = {"overhead": float(part_s), "ambient": float(part_s), "packs": float(part_s)}
+    b = _size(("multicopter", s, (270, 275, 280), name, REF[1], None, wear))  # 280 is a cap: with whole numbers of cells a lighter aircraft can win
+    out = dict(concept=concept, packs=packs, cell=name, parts=mission.SCENARIOS[part_s], precool=precool < 90, change=change, minutes=float(b["minutes"]), limit=b["limit"], gross=b["gross"])
+    if "cells" in b:
+        parts = pack.housing(concept, packs, b["cells"], s)
+        amb, c_extra = pack.housing_heat(concept, packs, b["cells"], s)
+        out |= dict(cells=b["cells"], series=b["series"], parallel=b["parallel"], battery_kg=b["battery_kg"], housing_kg=sum(parts.values()),
+                    ratio=sum(parts.values()) / (b["cells"] * pack.CELL["kg"]), heat_loss=float(amb), c_extra=float(c_extra), parts_kg=parts)
+    return out
+
+
+def neighbour_heat(concept, name, burning=1, start_c=60.0):
+    """Reject-only check: heat that one burning cell, or two adjacent ones, leave in their bodies, shared by the ring of 6 or 8 neighbours (and
+    the block or sleeves around them) with no other loss. A ring average: the hottest neighbour, or a corner with 3 neighbours, gets hotter.
+    41.8 kJ is NASA's 3-sigma body heat of a 5 Ah 21700; scaling it by capacity to our cells is ASSUMED. Ejected gas and flame are NOT included."""
+    q = 41.8e3 * pack.CELLS[name]["q"] * cell.CAPACITY_AH / 5.0
+    n = 4 + 2 * burning
+    part, c_g = pack.SOAK[concept]
+    wall = (n + burning) * c_g * pack.PARTS[part][0][1]
+    return start_c + burning * q / (n * 1e3 * pack.CELLS[name]["kg"] * 1.0 + wall)
+
+
+def protect():
+    """Step 2: can a pack that is built to stop a cell fire still fly 20 or 25 minutes?"""
+    jobs = [(c, p, n, s, t, "") for c in pack.CONCEPTS for p in (4, 8) for n in ("P60B", "P45B")
+            for s, t in ((1, 99.0), (1, 25.0), (0, 25.0), (2, 25.0))]
+    jobs += [(c, 4, "P60B", 1, 25.0, x) for c in pack.CONCEPTS for x in ("half heat soak", "no heat soak", "no heat loss to air", "18 g block",
+             "takeoff wear all flight") if (c, x) != ("sleeve", "18 g block")]
+    with ProcessPoolExecutor(8, max_tasks_per_child=1) as ex:
+        res = list(ex.map(_protect, jobs))
+    heat = {f"{c} {n}, {k} burning": neighbour_heat(c, n, k) for c in pack.CONCEPTS for n in ("P60B", "P45B") for k in (1, 2)}
+    save("protect.json", dict(designs=res, neighbour_c=heat))
+    for x in res:
+        print(f"{x['concept']:7s}{x['packs']} packs {x['cell']} {x['parts']:12s}{'cooled ' if x['precool'] else '       '}{x['change']:24s}{x['minutes']:5.1f} min, " + (
+              f"{x['gross']} kg, housing {x['ratio']:.3f} = {x['housing_kg']:.1f} kg, {x['cells']} cells {x['series']}s{x['parallel']}p, heat loss {x['heat_loss']:.2f}, {x['limit']}"
+              if "cells" in x else x["limit"]))
+    for x in res:
+        if x["parts"] == "nominal" and x["cell"] == "P60B" and not x["precool"] and "cells" in x:
+            print(x["concept"], x["packs"], {k: round(v, 2) for k, v in x["parts_kg"].items()})
+    print("neighbour temperature, no losses, from 60 C:", {k: round(v) for k, v in heat.items()})
 
 
 def _all_cases(d):
@@ -501,5 +556,5 @@ def finalists():
 
 if __name__ == "__main__":
     {"fetch": cell.fetch, "validate": validate, "anchors": anchors, "size": size, "stress": stress, "finalists": finalists,
-     "cellmap": cellmap, "options": options, "choices": choices, "budget": budget, "wear": wear, "wear_fetch": ageing.fetch,
+     "cellmap": cellmap, "options": options, "choices": choices, "budget": budget, "protect": protect, "wear": wear, "wear_fetch": ageing.fetch,
      "loading_fit": loading_fit, "loading_test": loading_test}[sys.argv[1]](*(int(a) if a.isdigit() else a for a in sys.argv[2:]))

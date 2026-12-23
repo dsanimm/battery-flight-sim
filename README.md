@@ -19,6 +19,7 @@ python -m venv .venv
 .venv/Scripts/python run.py size         # best design per layout, weight and airframe scenario
 .venv/Scripts/python run.py choices      # minutes lost or gained by a shell, parachute, lighter pilot, pack type, pack count, landing distance
 .venv/Scripts/python run.py budget       # heaviest battery housing that still flies 20, 25 or 30 min (3 min)
+.venv/Scripts/python run.py protect      # two fire-protection designs, weighed part by part and flown (2 min)
 .venv/Scripts/python run.py stress 280   # 96 random airframes: how often does each layout win?
 .venv/Scripts/python run.py stress 280 96 P45B 90 measured "eight packs"  # other cell, retirement, wear, or any name from choices
 .venv/Scripts/python run.py options      # P45B, P50B, P60B, retired at 80 or 90%, measured and harsh wear
@@ -39,6 +40,7 @@ python -m venv .venv
 - `ageing.py`: wear measured on 22 cells flown to end of life.
 - `electrode.py`: half-cell model, blind loading-transfer test, electrode geometry.
 - `run.py`: commands above. Results land in `results/`.
+- `LAB_TEST_REQUEST.md`: the tests that must decide what simulation cannot, above all whether a pack stops a cell fire.
 
 ## Data (CC BY 4.0, not committed)
 

@@ -194,3 +194,28 @@ def test_every_layout_carries_the_parachute_and_the_decided_pilot():
         if d["trim"] == "power":
             m = mission.masses(d, 1)
             assert m["pilot"] == 95 and m["parachute"] == mission.CHUTE_KG
+
+
+def test_parts_table_matches_the_x57_module():
+    """320 cells of 48 g in a module of 22.7-23.1 kg: 22.9-24.3 g of housing per cell. The 18650 block and its spacing replace the 21700 ones;
+    the fire liner and pilot shield are not part of that module."""
+    old, pitch = dict(pack.PARTS), dict(pack.PITCH_MM)
+    pack.PITCH_MM["block"] = 20.05
+    pack.PARTS.update({"aluminium block": ((9.0, 11.0, 15.7), "cell", "block"), "mica wrap, base pad, glue": ((1.2, 1.8, 2.5), "cell", "block")})
+    g = [sum(v for k, v in pack.housing("block", 1, 320, s).items() if "liner" not in k and "pilot" not in k) / 0.32 for s in range(3)]
+    pack.PARTS.clear(), pack.PARTS.update(old), pack.PITCH_MM.update(pitch)
+    assert g[0] < 22.9 and 24.3 < g[2] and abs(g[1] / 23.6 - 1) < 0.15
+
+
+def test_housing_is_charged_in_full_and_changes_the_heat_path():
+    d = dict(layout="multicopter", gross=280, D=2.0, rotors="coax", n=8, span=0.0, wing_area=0.0, trim="peak")
+    pack.use("P60B", 90)
+    for c in pack.CONCEPTS:
+        pack.HOUSING = c
+        b = run.fits(d, 1)
+        assert b["cells"] * pack.CELL["kg"] + sum(pack.housing(c, 4, b["cells"], 1).values()) <= mission.masses(d, 1)["battery"]
+        row = run.rows_for([b], 1, ["worn hot"])
+        assert np.isclose(row["amb"][0], pack.housing_heat(c, 4, b["cells"], 1)[0]) and np.isclose(row["c_extra"][0], dict(block=13.5, sleeve=6.8)[c])
+        assert not {"aluminium block": "sleeve", "glass-fibre sleeve, glue": "block"}.items() & {k: c for k in pack.housing(c, 4, 800, 1)}.items()
+    pack.HOUSING = None
+    pack.use()

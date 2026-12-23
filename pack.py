@@ -28,6 +28,60 @@ CELL = dict(q=1.0, r=1.0, kg=MASS_KG)   # cell under study relative to the P45B;
 COOLANT_G = (0, 15, 40)                  # g of water-glycol per cell; 0 = no cooling system at all
 PUMP_KG = 1.5                            # ASSUMED pump, hoses, controller
 
+# Step 2: battery housing built part by part. HOUSING = None uses the OVERHEAD ratio above; "block" or "sleeve" uses this table instead.
+# Each part: (optimistic, nominal, pessimistic), unit, concepts. Units: g per cell; kg per pack; kg/m2 of pack surface or of pack footprint;
+# kg per aircraft. Contactors, fuses and plugs are in mission.SYSTEMS_KG and PACK_EXTRA_KG, not here.
+HOUSING = None
+PARTS = {
+    # ordinary pack
+    "current collectors, cell fuses": ((1.2, 2.0, 3.0), "cell", "both"),        # CALCULATED 1.4 g for 0.2 mm copper strip, both ends
+    "cell holders": ((1.5, 2.5, 4.0), "cell", "both"),                          # CALCULATED 1.4-2.8 g for two 2-3 mm glass-fibre plates
+    "monitoring board, sense wires": ((0.4, 0.6, 1.0), "pack", "both"),         # ASSUMED
+    "power cable, mounts": ((0.3, 0.55, 0.9), "pack", "both"),                  # ASSUMED
+    "case": ((1.2, 1.8, 2.6), "surface", "both"),                               # ASSUMED 0.8 mm carbon to 1 mm aluminium
+    # stops one burning cell spreading
+    "aluminium block": ((12.0, 15.0, 20.0), "cell", "block"),                   # CALCULATED 12-16 g for 0.5-1.0 mm webs; NASA 19-cell block 20 g
+    "mica wrap, base pad, glue": ((1.5, 2.2, 3.0), "cell", "block"),            # CALCULATED 1.1 g mica, rest ASSUMED; same build as the X-57 module
+    "glass-fibre sleeve, glue": ((8.3, 8.5, 9.0), "cell", "sleeve"),            # Allen et al. 2025: 8 g on the P45B, no neighbour lost in 4 tests
+    "end shields": ((2.0, 4.0, 6.0), "footprint", "both"),                      # ASSUMED 1 mm mica or glass-fibre at both ends; P45B bottoms rupture in 20% of NASA tests
+    # keeps a multi-cell fire away from everything else for 12 min. NO TEST EVIDENCE that this is enough
+    "vent, flame trap, hose": ((0.2, 0.4, 0.8), "pack", "both"),                # ASSUMED
+    "fire liner, half the surface": ((0.3, 0.55, 1.0), "surface", "both"),      # ASSUMED 3 mm ceramic felt and 0.1 mm steel on faces towards pilot and other packs
+    "shield for pilot and parachute": ((0.5, 0.9, 1.5), "aircraft", "both"),    # ASSUMED 0.6 m2
+}
+CONCEPTS = ("block", "sleeve")
+PITCH_MM = dict(block=22.95, sleeve=23.2)  # cell spacing: bore 22.2 + 0.75 web; sleeve 21.55 cell + 2 x 0.75 wall + fit
+H_OUT = (40.0, 25.0, 15.0)               # W/m2/K outside the case. CALCULATED 24 for a 0.35 m plate in 12 m/s air; range ASSUMED
+LINER_R = 0.1                            # m2K/W, 3 mm ceramic felt
+SOAK = {"block": ("aluminium block", 0.9), "sleeve": ("glass-fibre sleeve, glue", 0.8)}  # part that warms up with the cells, J/g/K
+SOAK_SHARE = 1.0                         # share of that heat capacity the cells can use. ASSUMED: the part follows its cell within about 10 s if it
+                                         # touches through 0.1 mm of air; a loose fit gives less. Only a test of the built module can tell.
+
+
+def _faces(cells, concept):
+    """Footprint and total surface in m2 of one flat pack: one layer of standing cells, 40 mm of vent space above them."""
+    foot = cells * 0.866 * (PITCH_MM[concept] / 1e3) ** 2
+    return foot, 2 * foot + 4 * np.sqrt(foot) * 0.11
+
+
+def housing(concept, packs, cells, s, only=None):
+    """Mass of every part in kg for the whole aircraft."""
+    foot, surf = _faces(cells / packs, concept)
+    size = dict(cell=cells / 1e3, pack=packs, surface=packs * surf, footprint=packs * foot, aircraft=1.0)
+    return {k: at(v, s, "overhead") * size[u] for k, (v, u, c) in PARTS.items() if c in ("both", concept)}
+
+
+def housing_heat(concept, packs, cells, s):
+    """(share of the test module's heat loss to air, extra heat capacity J/K per cell). Block: aluminium carries heat to every face.
+    Sleeve: glass fibre and still air, so only the floor under the cell bases works, plus a little through the air above. Both soak up heat."""
+    part, c_g = SOAK[concept]
+    foot, surf = _faces(cells / packs, concept)
+    h = at(H_OUT, s, "ambient")
+    lined = 1 / (1 / h + LINER_R)
+    ua = surf * (h + lined) / 2 if concept == "block" else foot * h + foot / (1 / 8.0 + 1 / lined)
+    return ua / (cells / packs) / (3 * fitted_heat().th["G_amb"]), SOAK_SHARE * c_g * at(PARTS[part][0], s, "overhead")
+
+
 # Operating cases. A design must pass all six. land = power multiplier after a failure ('motor' and 'pack' are filled per design).
 # Heat limits are on the predicted surface: 60 degC leaves 10 degC for the hot-spot miss seen in validation.
 # Tightened 2026-12-23, agreed with the reviewer before the rerun: emergencies used to start with a new battery at 25 degC during the landing
@@ -82,6 +136,14 @@ def worn(retire, wear="measured"):
 
 def build(battery_kg, s, coolant_g):
     """Largest layout that fits: PACKS x (series x parallel). Returns None if nothing fits."""
+    if HOUSING:
+        if coolant_g:
+            return None
+        # PACK_EXTRA_KG includes monitoring, which the parts table already charges to every pack
+        room = battery_kg - (PACKS - 4) * (at(PACK_EXTRA_KG, s, "packs") - at(PARTS["monitoring board, sense wires"][0], s, "overhead"))
+        fits = [(PACKS * ns * np_, ns, np_) for ns in range(84, 113) for np_ in range(1, 5)
+                if PACKS * ns * np_ * CELL["kg"] + sum(housing(HOUSING, PACKS, PACKS * ns * np_, s).values()) <= room]
+        return dict(zip(("cells", "series", "parallel"), max(fits))) | dict(cooling_kg=0.0) if fits else None
     plate_kg = fitted_heat().th["C_plate"] / 4 / 900 if coolant_g else 0.0  # aluminium, 900 J/kg/K
     per_cell = CELL["kg"] * (1 + at(OVERHEAD, s, "overhead")) + plate_kg + coolant_g / 1000
     n_max = int((battery_kg - (PUMP_KG if coolant_g else 0.0) - (PACKS - 4) * at(PACK_EXTRA_KG, s, "packs")) / per_cell)
@@ -119,7 +181,7 @@ class _Batch:
         """Advance dt at average-cell power P. Returns the limit hit per flight ('' = none) and a log."""
         a, w = _AVERAGE, _WEAKEST
         r, th, T = self.row, fitted_heat().th, self.T
-        c, cp, g_cool = th["C_cell"] / 3, th["C_plate"] / 4, fitted_heat().g_cool(0.1) / 4
+        c, cp, g_cool = (th["C_cell"] + r["c_extra"]) / 3, th["C_plate"] / 4, fitted_heat().g_cool(0.1) / 4
         a.r_scale, a.q_ah = r["r"], CAPACITY_AH * r["q"]
         w.r_scale, w.q_ah = r["r"] * SPREAD["r"], CAPACITY_AH * r["q"] * SPREAD["q"]
         Tm = T[:3].mean(0)
@@ -171,7 +233,7 @@ def longest(row, dt=2.5, mark_s=10.0):
     Takeoff and cruise are flown once with a checkpoint every mark_s; landings are then tried from the checkpoints.
     """
     n = len(row["p_hover"])
-    row = dict(divert=np.zeros(n, bool), p_divert=np.zeros(n), v_min=np.full(n, V_PACK_MIN), t_air=row["t0"]) | row
+    row = dict(divert=np.zeros(n, bool), p_divert=np.zeros(n), v_min=np.full(n, V_PACK_MIN), t_air=row["t0"], c_extra=np.zeros(n)) | row
     out, why = np.zeros(n), np.full(n, "power", dtype="<U8")
     log = {k: np.full(n, np.nan) for k in ("peak", "vlow", "i_max", "soc_land")}
     act = np.where(row["p_hover"] < 165)[0]  # beyond ~2.4 kW/kg this cell cannot even take off

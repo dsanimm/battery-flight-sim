@@ -1,7 +1,8 @@
 # Handoff
 
-Status: step 1 of the fire-protection plan is complete (2026-12-23). Reference design: open multicopter, 95 kg pilot, parachute, fire-contained
-pack, P60B retired at 90%, a landing place always within 3 minutes. It flies about 15-17 min in total. 30 min is dropped as a target.
+Status: steps 1 and 2 of the fire-protection plan are complete (2026-12-23). Reference design: open multicopter, 95 kg pilot, parachute, P60B
+retired at 90%, a landing place always within 3 minutes. With a housing drawn up part by part against fire and the pack cooled before flight it is
+calculated at about 21 min (metal block) or 23 min (glass-fibre sleeves). 25 and 30 min are dropped as targets. LAB_TEST_REQUEST.md is ready to send.
 
 ## Question
 Aircraft layout is a design variable: find what works best. Battery mass may grow; takeoff weight cap 280 kg (user decisions).
@@ -49,6 +50,30 @@ P45B, the only cell with fire data: 20 min needs 0.297 (four packs); 25 min 0.21
 
 Checks: the diversion result matches two separate calculations (17.8 min at 0.51 and 21.8 at 0.40, with the old rotor loss 1.25). The random-draw
 shortlist matches an exhaustive search in 48 of 48 layout draws.
+
+## Step 2: two protected packs, part by part (`run.py protect`, results/protect.json, stress_*four_packs_cooled.json)
+pack.PARTS lists every housing part once: ordinary, against spread from one cell, against a multi-cell fire. P60B, nominal airframe:
+| concept | packs | housing kg | min, not cooled | min, cooled to 25 degC | light - heavy parts | random airframes median (P10-P90) | reach 20 min |
+|---|---|---|---|---|---|---|---|
+| metal block | 4 | 29.9 | 19.7 | 21.0 | 26.2 - 12.5 | 19.5 (14-24) | 44 of 96 |
+| sleeves | 4 | 23.4 | 21.7 | 23.5 | 26.5 - 18.0 | 21.5 (19-24) at 280 kg; 21.3 (18-25) at 275 kg | 76; 66 |
+| metal block | 8 | 35.0 | 17.8 | 18.5 | 26.2 - 5.3 | | |
+| sleeves | 8 | 29.2 | 20.0 | 22.2 | 27.3 - 11.0 | | |
+P45B, four packs, cooled: block 18.3, sleeves 19.2.
+- Gate (fixed before the run): both concepts miss 25 min with nominal parts, so 25 min is dropped. Eight packs do not pay: every pack needs its own
+  case, vent and electronics, and losing a motor binds instead.
+- One change at a time, four packs, cooled (block / sleeves): half the heat soak 20.0 / 22.8; none 19.2 / 22.2; no heat loss to air 20.7 / 23.2;
+  take-off wear all flight 19.8 / 22.2; block at 18 g per cell instead of 15 g 20.2.
+- Sleeves fly longer in every nominal setting. Fire behaviour is NOT ranked: the neighbour heat balance is a ring average, and cannot say which
+  design holds a fire better. Both go to cluster tests; the earlier "block first" preference was withdrawn after review.
+- Corrected after Astra's review: heat soak was credited to the block only (sleeves 22.2 -> 23.5); monitoring was charged twice for packs 5-8 (block 17.2 ->
+  18.5, sleeves 19.3 -> 22.2, including the soak).
+- The sleeves' lead is 10-220 s over the eight nominal pairs, so with eight packs or the P45B it can be within the model's 10 s step. Second review (last
+  round) accepted the sizing and found five faults in the lab request, all corrected: exact load profiles, 5 min of power within 12 min of protection, P45B
+  design listed, wiring loss and 2.8 V check, model error no longer rejects a cell.
+- The designs end an emergency at 59.6-59.9 degC against the 60 degC limit. Heat from the burning pack is NOT in the model and would shorten the flight.
+- Parts-table check: 25.6 g per cell for NASA's X-57 module, 22.9-24.3 g real. Parts marked ASSUMED in pack.PARTS are guesses; the vent, flame
+  trap, liner and shield have no test evidence.
 
 ## Weights (mission.py, `run.py anchors`)
 - Parts from maker data: motors 13-18 N.m/kg at full throttle (T-Motor U15XXL PRO, U15XL PRO, U15XXL; ligpower.com), 20 optimistic;
@@ -118,7 +143,15 @@ Circuit model and geometry only (reference design with the P45B at 90%, re-optim
   failed in 4 of 4 sleeved seven-cell clusters, all failed in 2 of 2 bare ones. New cells, full charge, not connected, no cooling. 0 of 4 still
   allows about a 50% failure rate. A lead, not a design basis.
 - NASA X-57 pack, 0.51 housing: https://ntrs.nasa.gov/api/citations/20210009584/downloads/AIAA_BatteryScaling.pdf . Single-cell containment only.
-- No public abuse data found for the P60B. EASA MOC VTOL.2440 is the benchmark for the lab request (read by the reviewer, not by us).
+- X-57 module weight, 50-51 lb for 320 cells of 48 g; neighbours 93-113 degC in the test:
+  https://ntrs.nasa.gov/api/citations/20180005737/downloads/20180005737.pdf .
+- NASA 21700 scaling study, 19-cell block about 20 g per cell, body heat 41.8 kJ, interface layers matter a lot:
+  https://www.nasa.gov/wp-content/uploads/2024/01/thermanl-analysis-projections-for-scale-up-from-18650-to-21700.pdf .
+- NASA P45B ruptures, one sample: base 20%, unacceptable 13.3% (11.7% at the groove):
+  https://ntrs.nasa.gov/api/citations/20250008706/downloads/Sidewall%20Rupture%20Characterization-%20Thicker%20Can%20F.pdf .
+- No public abuse data found for the P60B.
+- EASA MOC-3 SC-VTOL Issue 2 (21 June 2023), read by the reviewer, not by us (the site blocks our reader): ONE trigger cell for the spread test, 55 degC or
+  hotter, 8 h watch; at least 20% of the cells of the battery system for the multi-cell test. The 2022 draft's cell pair is not in the final test.
 
 ## Phase 2 corrections (do not reintroduce)
 - Phase 1's map (tag phase-1) used mass fractions and a new battery only; superseded.
@@ -155,13 +188,11 @@ Independent review (Astra) found the trim, rotor, heat, spread and helicopter dr
 - Best designs use larger rotors or longer wings than the aircraft and parts behind the weights.
 - Heat loss from cells to air inside a pack is ASSUMED at half the module's value (range 0-1): 13.3 / 16.7 / about 20 min. A sealed fire housing
   could lose it.
+- Step 2 heat soak assumes the block or sleeve follows its cell; a loose fit gives less. Test 1c measures it.
 - The hover climb-out is a stand-in for real climb power; motors are not checked for overheating during the diversion.
 - Cell spread is ASSUMED; pack weight rests on two real packs; wear is measured on a different cell. Only one winged family (tandem, 8 fixed rotors) was searched.
 - Cold day not covered: the cell model is weak below 25 degC, so assume the pack is preheated.
 
 ## Next action
-Step 2: one component mass table for two protection concepts (metal block with vents; sleeves with end protection and vents), each with its own
-heat loss, for four and eight packs. Account for ordinary housing, fire parts and aircraft-level protection separately; no double count of
-contactors and fuses. Reject a concept whose nominal mass exceeds the 25 min budget for that target. If none fits, report the time with protection
-kept. A one-page neighbour heat balance may only reject concepts. Then write the lab test request and stop: burn test (fire levels 1 and 2),
-and P60B single cells on the mission at 25-45 degC, fresh and at 90% capacity (pass: hover resistance growth at most 1.26, voltage within 50 mV).
+The simulation work agreed for fire protection stops here. Only a burn test can show that a pack is safe. User to decide: send LAB_TEST_REQUEST.md to at least
+two laboratories (test 1, 1c and 2 first). When data arrives: replace the ASSUMED values in pack.PARTS, pack.SOAK_SHARE and pack.RETIRE, rerun `protect`.
