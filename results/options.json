@@ -5,9 +5,9 @@
   "retire": 80,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 24.833333333333332,
+  "minutes": 23.0,
   "limit": "heat (worn hot)",
-  "cells": 864
+  "cells": 736
  },
  {
   "layout": "winged",
@@ -15,9 +15,9 @@
   "retire": 90,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 37.333333333333336,
+  "minutes": 35.833333333333336,
   "limit": "heat (worn hot)",
-  "cells": 864
+  "cells": 728
  },
  {
   "layout": "winged",
@@ -25,9 +25,9 @@
   "retire": 80,
   "wear": "measured",
   "r_new": 0.91,
-  "minutes": 27.166666666666668,
+  "minutes": 26.833333333333332,
   "limit": "heat (worn hot)",
-  "cells": 848
+  "cells": 752
  },
  {
   "layout": "winged",
@@ -35,9 +35,9 @@
   "retire": 80,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 23.0,
+  "minutes": 20.666666666666668,
   "limit": "heat (worn hot)",
-  "cells": 848
+  "cells": 760
  },
  {
   "layout": "winged",
@@ -45,9 +45,9 @@
   "retire": 90,
   "wear": "measured",
   "r_new": 0.91,
-  "minutes": 39.166666666666664,
+  "minutes": 38.333333333333336,
   "limit": "heat (worn hot)",
-  "cells": 848
+  "cells": 752
  },
  {
   "layout": "winged",
@@ -55,9 +55,9 @@
   "retire": 90,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 36.333333333333336,
+  "minutes": 35.0,
   "limit": "heat (worn hot)",
-  "cells": 848
+  "cells": 752
  },
  {
   "layout": "winged",
@@ -65,9 +65,9 @@
   "retire": 80,
   "wear": "measured",
   "r_new": 0.853,
-  "minutes": 27.333333333333332,
+  "minutes": 26.333333333333332,
   "limit": "heat (worn hot)",
-  "cells": 760
+  "cells": 688
  },
  {
   "layout": "winged",
@@ -75,9 +75,9 @@
   "retire": 80,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 13.0,
-  "limit": "heat (worn hot)",
-  "cells": 848
+  "minutes": 0.0,
+  "limit": "heat (worn)",
+  "cells": 816
  },
  {
   "layout": "winged",
@@ -85,9 +85,9 @@
   "retire": 90,
   "wear": "measured",
   "r_new": 0.853,
-  "minutes": 39.333333333333336,
+  "minutes": 39.5,
   "limit": "heat (worn hot)",
-  "cells": 760
+  "cells": 680
  },
  {
   "layout": "winged",
@@ -97,7 +97,7 @@
   "r_new": 1.0,
   "minutes": 34.5,
   "limit": "heat (worn hot)",
-  "cells": 760
+  "cells": 680
  },
  {
   "layout": "multicopter",
@@ -105,9 +105,9 @@
   "retire": 80,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 26.5,
+  "minutes": 30.666666666666668,
   "limit": "energy (worn hot)",
-  "cells": 1116
+  "cells": 1272
  },
  {
   "layout": "multicopter",
@@ -115,9 +115,9 @@
   "retire": 90,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 30.333333333333332,
+  "minutes": 35.0,
   "limit": "energy (worn hot)",
-  "cells": 1116
+  "cells": 1272
  },
  {
   "layout": "multicopter",
@@ -125,9 +125,9 @@
   "retire": 80,
   "wear": "measured",
   "r_new": 0.91,
-  "minutes": 28.833333333333332,
+  "minutes": 33.333333333333336,
   "limit": "energy (worn hot)",
-  "cells": 1104
+  "cells": 1260
  },
  {
   "layout": "multicopter",
@@ -135,9 +135,9 @@
   "retire": 80,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 28.666666666666668,
+  "minutes": 33.166666666666664,
   "limit": "energy (worn hot)",
-  "cells": 1104
+  "cells": 1260
  },
  {
   "layout": "multicopter",
@@ -145,9 +145,9 @@
   "retire": 90,
   "wear": "measured",
   "r_new": 0.91,
-  "minutes": 32.833333333333336,
+  "minutes": 38.0,
   "limit": "energy (worn hot)",
-  "cells": 1104
+  "cells": 1260
  },
  {
   "layout": "multicopter",
@@ -155,9 +155,9 @@
   "retire": 90,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 32.833333333333336,
+  "minutes": 37.833333333333336,
   "limit": "energy (worn hot)",
-  "cells": 1104
+  "cells": 1260
  },
  {
   "layout": "multicopter",
@@ -165,9 +165,9 @@
   "retire": 80,
   "wear": "measured",
   "r_new": 0.853,
-  "minutes": 31.333333333333332,
+  "minutes": 36.166666666666664,
   "limit": "energy (worn hot)",
-  "cells": 1044
+  "cells": 1188
  },
  {
   "layout": "multicopter",
@@ -175,9 +175,9 @@
   "retire": 80,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 30.5,
-  "limit": "heat (worn hot)",
-  "cells": 1044
+  "minutes": 36.0,
+  "limit": "energy (worn hot)",
+  "cells": 1188
  },
  {
   "layout": "multicopter",
@@ -185,9 +185,9 @@
   "retire": 90,
   "wear": "measured",
   "r_new": 0.853,
-  "minutes": 35.833333333333336,
+  "minutes": 41.166666666666664,
   "limit": "energy (worn hot)",
-  "cells": 1044
+  "cells": 1188
  },
  {
   "layout": "multicopter",
@@ -195,9 +195,9 @@
   "retire": 90,
   "wear": "measured",
   "r_new": 1.0,
-  "minutes": 35.666666666666664,
+  "minutes": 41.166666666666664,
   "limit": "energy (worn hot)",
-  "cells": 1044
+  "cells": 1188
  },
  {
   "layout": "winged",
@@ -207,7 +207,7 @@
   "r_new": 1.0,
   "minutes": 0.0,
   "limit": "heat (worn)",
-  "cells": 808
+  "cells": 880
  },
  {
   "layout": "winged",
@@ -215,8 +215,18 @@
   "retire": 90,
   "wear": "harsh",
   "r_new": 1.0,
-  "minutes": 34.833333333333336,
+  "minutes": 31.5,
   "limit": "heat (worn hot)",
+  "cells": 736
+ },
+ {
+  "layout": "winged",
+  "cell": "P50B",
+  "retire": 80,
+  "wear": "harsh",
+  "r_new": 0.91,
+  "minutes": 0.0,
+  "limit": "heat (worn)",
   "cells": 864
  },
  {
@@ -224,20 +234,10 @@
   "cell": "P50B",
   "retire": 80,
   "wear": "harsh",
-  "r_new": 0.91,
-  "minutes": 16.166666666666668,
-  "limit": "heat (worn hot)",
-  "cells": 848
- },
- {
-  "layout": "winged",
-  "cell": "P50B",
-  "retire": 80,
-  "wear": "harsh",
   "r_new": 1.0,
   "minutes": 0.0,
   "limit": "heat (worn)",
-  "cells": 800
+  "cells": 864
  },
  {
   "layout": "winged",
@@ -245,9 +245,9 @@
   "retire": 90,
   "wear": "harsh",
   "r_new": 0.91,
-  "minutes": 35.5,
+  "minutes": 34.666666666666664,
   "limit": "heat (worn hot)",
-  "cells": 848
+  "cells": 752
  },
  {
   "layout": "winged",
@@ -255,9 +255,9 @@
   "retire": 90,
   "wear": "harsh",
   "r_new": 1.0,
-  "minutes": 32.166666666666664,
+  "minutes": 31.833333333333332,
   "limit": "heat (worn hot)",
-  "cells": 848
+  "cells": 752
  },
  {
   "layout": "winged",
@@ -265,9 +265,9 @@
   "retire": 80,
   "wear": "harsh",
   "r_new": 0.853,
-  "minutes": 11.333333333333334,
-  "limit": "heat (worn hot)",
-  "cells": 848
+  "minutes": 0.0,
+  "limit": "heat (worn)",
+  "cells": 816
  },
  {
   "layout": "winged",
@@ -277,117 +277,117 @@
   "r_new": 1.0,
   "minutes": 0.0,
   "limit": "heat (worn)",
-  "cells": 760
+  "cells": 816
  },
  {
   "layout": "winged",
-  "cell": "P60B",
-  "retire": 90,
-  "wear": "harsh",
-  "r_new": 0.853,
-  "minutes": 35.666666666666664,
-  "limit": "heat (worn hot)",
-  "cells": 760
- },
- {
-  "layout": "winged",
-  "cell": "P60B",
-  "retire": 90,
-  "wear": "harsh",
-  "r_new": 1.0,
-  "minutes": 30.833333333333332,
-  "limit": "heat (worn hot)",
-  "cells": 760
- },
- {
-  "layout": "multicopter",
-  "cell": "P45B",
-  "retire": 80,
-  "wear": "harsh",
-  "r_new": 1.0,
-  "minutes": 26.333333333333332,
-  "limit": "energy (worn hot)",
-  "cells": 1116
- },
- {
-  "layout": "multicopter",
-  "cell": "P45B",
-  "retire": 90,
-  "wear": "harsh",
-  "r_new": 1.0,
-  "minutes": 30.333333333333332,
-  "limit": "energy (worn hot)",
-  "cells": 1116
- },
- {
-  "layout": "multicopter",
-  "cell": "P50B",
-  "retire": 80,
-  "wear": "harsh",
-  "r_new": 0.91,
-  "minutes": 28.666666666666668,
-  "limit": "energy (worn hot)",
-  "cells": 1104
- },
- {
-  "layout": "multicopter",
-  "cell": "P50B",
-  "retire": 80,
-  "wear": "harsh",
-  "r_new": 1.0,
-  "minutes": 27.833333333333332,
-  "limit": "heat (worn hot)",
-  "cells": 1104
- },
- {
-  "layout": "multicopter",
-  "cell": "P50B",
-  "retire": 90,
-  "wear": "harsh",
-  "r_new": 0.91,
-  "minutes": 32.833333333333336,
-  "limit": "energy (worn hot)",
-  "cells": 1104
- },
- {
-  "layout": "multicopter",
-  "cell": "P50B",
-  "retire": 90,
-  "wear": "harsh",
-  "r_new": 1.0,
-  "minutes": 32.666666666666664,
-  "limit": "energy (worn hot)",
-  "cells": 1104
- },
- {
-  "layout": "multicopter",
-  "cell": "P60B",
-  "retire": 80,
-  "wear": "harsh",
-  "r_new": 0.853,
-  "minutes": 29.833333333333332,
-  "limit": "heat (worn hot)",
-  "cells": 1044
- },
- {
-  "layout": "multicopter",
-  "cell": "P60B",
-  "retire": 80,
-  "wear": "harsh",
-  "r_new": 1.0,
-  "minutes": 27.166666666666668,
-  "limit": "heat (worn hot)",
-  "cells": 1044
- },
- {
-  "layout": "multicopter",
   "cell": "P60B",
   "retire": 90,
   "wear": "harsh",
   "r_new": 0.853,
   "minutes": 35.833333333333336,
+  "limit": "heat (worn hot)",
+  "cells": 680
+ },
+ {
+  "layout": "winged",
+  "cell": "P60B",
+  "retire": 90,
+  "wear": "harsh",
+  "r_new": 1.0,
+  "minutes": 29.833333333333332,
+  "limit": "heat (worn hot)",
+  "cells": 688
+ },
+ {
+  "layout": "multicopter",
+  "cell": "P45B",
+  "retire": 80,
+  "wear": "harsh",
+  "r_new": 1.0,
+  "minutes": 30.5,
   "limit": "energy (worn hot)",
-  "cells": 1044
+  "cells": 1272
+ },
+ {
+  "layout": "multicopter",
+  "cell": "P45B",
+  "retire": 90,
+  "wear": "harsh",
+  "r_new": 1.0,
+  "minutes": 35.0,
+  "limit": "energy (worn hot)",
+  "cells": 1272
+ },
+ {
+  "layout": "multicopter",
+  "cell": "P50B",
+  "retire": 80,
+  "wear": "harsh",
+  "r_new": 0.91,
+  "minutes": 33.166666666666664,
+  "limit": "energy (worn hot)",
+  "cells": 1260
+ },
+ {
+  "layout": "multicopter",
+  "cell": "P50B",
+  "retire": 80,
+  "wear": "harsh",
+  "r_new": 1.0,
+  "minutes": 33.0,
+  "limit": "energy (worn hot)",
+  "cells": 1260
+ },
+ {
+  "layout": "multicopter",
+  "cell": "P50B",
+  "retire": 90,
+  "wear": "harsh",
+  "r_new": 0.91,
+  "minutes": 37.833333333333336,
+  "limit": "energy (worn hot)",
+  "cells": 1260
+ },
+ {
+  "layout": "multicopter",
+  "cell": "P50B",
+  "retire": 90,
+  "wear": "harsh",
+  "r_new": 1.0,
+  "minutes": 37.833333333333336,
+  "limit": "energy (worn hot)",
+  "cells": 1260
+ },
+ {
+  "layout": "multicopter",
+  "cell": "P60B",
+  "retire": 80,
+  "wear": "harsh",
+  "r_new": 0.853,
+  "minutes": 36.0,
+  "limit": "energy (worn hot)",
+  "cells": 1188
+ },
+ {
+  "layout": "multicopter",
+  "cell": "P60B",
+  "retire": 80,
+  "wear": "harsh",
+  "r_new": 1.0,
+  "minutes": 35.166666666666664,
+  "limit": "heat (worn hot)",
+  "cells": 1188
+ },
+ {
+  "layout": "multicopter",
+  "cell": "P60B",
+  "retire": 90,
+  "wear": "harsh",
+  "r_new": 0.853,
+  "minutes": 41.166666666666664,
+  "limit": "energy (worn hot)",
+  "cells": 1188
  },
  {
   "layout": "multicopter",
@@ -395,8 +395,8 @@
   "retire": 90,
   "wear": "harsh",
   "r_new": 1.0,
-  "minutes": 35.5,
-  "limit": "heat (worn hot)",
-  "cells": 1044
+  "minutes": 41.0,
+  "limit": "energy (worn hot)",
+  "cells": 1188
  }
 ]

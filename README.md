@@ -15,8 +15,9 @@ python -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
 .venv/Scripts/python run.py fetch        # public data, checksums enforced
 .venv/Scripts/python run.py validate     # scorecard against measurements; also fits the heat model
-.venv/Scripts/python run.py anchors      # weight model against published aircraft
+.venv/Scripts/python run.py anchors      # weight model against published drive units and aircraft
 .venv/Scripts/python run.py size         # best design per layout, weight and airframe scenario
+.venv/Scripts/python run.py choices      # minutes lost to a shell, cabin, parachute, fire-contained pack or heavier pilot
 .venv/Scripts/python run.py stress 280   # 96 random airframes: how often does each layout win?
 .venv/Scripts/python run.py stress 280 96 P60B 90  # same with another cell and retirement rule
 .venv/Scripts/python run.py options      # P45B, P50B, P60B, retired at 80 or 90%, measured and harsh wear

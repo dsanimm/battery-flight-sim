@@ -78,22 +78,31 @@ def validate():
               f" | rmse {'PASS' if r['pass_rmse'] else 'FAIL'} hot {'PASS' if r['pass_hot'] else 'FAIL'}")
 
 
-ANCHOR_DESIGNS = {  # rotor sizes marked ~ are guesses; the makers do not publish them
-    "Jetson ONE, ~1.2 m rotors": (dict(layout="multicopter", gross=210, D=1.2, rotors="coax", n=8), 55),
-    "LIFT HEXA, ~0.65 m rotors, floats": (dict(layout="multicopter", gross=309, D=0.65, rotors="flat", n=18), 136),
-    "Pivotal Helix": (dict(layout="winged", gross=258, D=0.91, rotors="flat", n=8, span=4.14, wing_area=5.0), 114),
-    "Aquinea Volta, conversion": (dict(layout="helicopter", gross=520, D=7.0, rotors="flat", n=1), 298),
-}
-
-
 def anchors():
+    """Weight model against hardware that set none of its values, then the bodies and the spread it implies."""
     rows = []
-    for name, (d, real) in ANCHOR_DESIGNS.items():
-        d = dict(span=0.0, wing_area=0.0, trim="power") | d
-        est = [sum(v for k, v in mission.masses(d, s).items() if k not in ("pilot", "battery")) for s in range(3)]
-        rows.append(dict(aircraft=name, empty_model=est, empty_published=real,
-                         hover_kw=[mission.powers(d, s)["hover"] / 1e3 for s in range(3)]))
-        print(name, "empty kg model", np.round(est), "published", real, "| hover kW", np.round(rows[-1]["hover_kw"], 1))
+    # Hobbywing drive units: rotors, maximum and recommended thrust per rotor kg, propeller m, induced factor, published kg, propellers included?
+    # Tip speed is 140 m/s at the recommended thrust and grows with the root of thrust, as in the maker's tables and in mission.py.
+    for name, n, T, T0, D, kappa, real, prop in (("P50M 400 V unit, 116 kg thrust, 64 in", 1, 116, 50, 1.626, 1.15, 6.2, True),
+                                                 ("H15MD stacked pair, 145 kg thrust, 63 in", 2, 72.5, 30, 1.60, 1.15 * mission.COAX, 9.8, False)):
+        T, vtip = T * mission.G, 140.0 * np.sqrt(T / T0)
+        shaft = kappa * T**1.5 / np.sqrt(2 * mission.RHO0 * np.pi * D**2 / 4) + T * vtip * 0.015 / (8 * 0.09)
+        est = [n * (1.1 * (shaft / (2 * vtip / D) / mission.TORQUE_NM_KG[s] + max(shaft / mission.ESC_W_KG[s], mission.ESC_MIN_KG[s]))
+                    + prop * mission.PROP_KG[s] * D**2.5) for s in range(3)]
+        rows.append(dict(item=name, model=est, published=real))
+        print(name, "kg: model", np.round(est, 1), "published", real)
+    for lay in mission.LAYOUTS:
+        b = [float(mission.body_kg(lay, 280, s)) for s in range(3)]
+        rows.append(dict(item=lay + " body at 280 kg", model=b))
+        print(lay, "body at 280 kg, no parachute", np.round(b, 1))
+    # EHang 184: 260 kg with 14.4 kWh (150-200 Wh/kg), 360 kg takeoff, 1.6 m rotors, closed cabin. It sets CABIN_EXTRA_KG["cabin"].
+    old = dict(mission.CHOICE)
+    mission.CHOICE.update(cabin="cabin")
+    m = mission.masses(dict(layout="multicopter", gross=360, D=1.6, rotors="coax", n=8, span=0.0, wing_area=0.0, trim="power"), 1)
+    mission.CHOICE.update(old)
+    est = m["body"] + sum(v for k, v in m.items() if k not in ("pilot", "battery", "body"))
+    rows.append(dict(item="EHang 184 without battery", model=[est] * 3, published=[164, 188]))
+    print("EHang 184 without battery (sets the cabin weight): model", round(est), "published 164-188")
     save("anchors.json", rows)
 
 
@@ -254,6 +263,38 @@ def options():
         print(x["wear"], x["layout"], x["cell"], f"retire {x['retire']}% R x{x['r_new']:.2f}: {x['minutes']:.1f} min, {x['limit']}, {x['cells']} cells")
 
 
+CHOICES = {  # what each design decision costs, on top of the lightest one: open frame, parachute, light pack, 80 kg pilot
+    "standard": {}, "no parachute": dict(chute=False), "closed shell": dict(cabin="shell"), "enclosed cabin": dict(cabin="cabin"),
+    "fire-contained pack": dict(pack="contained"), "95 kg pilot": dict(pilot=95.0), "110 kg pilot": dict(pilot=110.0),
+    "closed shell, fire-contained pack": dict(cabin="shell", pack="contained"),
+    "fire-contained pack, 95 kg pilot": dict(pack="contained", pilot=95.0),
+}
+
+
+def _choice(job):
+    lay, tag, name, retire = job
+    c, old, pilot = dict(CHOICES[tag]), dict(mission.CHOICE), mission.PILOT_KG
+    pack.use(name, retire)
+    pack.OVERHEAD = pack.OVERHEADS[c.pop("pack", "light")]
+    mission.PILOT_KG = (c.pop("pilot", pilot[1]),) * 3
+    mission.CHOICE.update(c)
+    b = _size((lay, 1, 280))
+    mission.CHOICE.update(old)
+    mission.PILOT_KG, pack.OVERHEAD = pilot, pack.OVERHEADS["light"]
+    return dict(layout=lay, choice=tag, cell=name, retire=retire, minutes=float(b["minutes"]), limit=b["limit"], battery_kg=b.get("battery_kg", 0.0))
+
+
+def choices(name="P60B", retire=90):
+    """Minutes that each safety or comfort decision costs. Every design is re-optimised for the choice."""
+    jobs = [(lay, tag, name, retire) for tag, c in CHOICES.items() for lay in mission.LAYOUTS
+            if not (("cabin" in c and lay != "multicopter") or ("chute" in c and lay == "helicopter"))]
+    with ProcessPoolExecutor(8) as ex:
+        res = list(ex.map(_choice, jobs))
+    save(f"choices_{name}_{retire}.json", res)
+    for x in res:
+        print(f"{x['choice']:36s}{x['layout']:12s} {x['minutes']:5.1f} min, battery {x['battery_kg']:.0f} kg, {x['limit']}")
+
+
 def fits(d, s, coolant_g=0):
     """Rebuild the largest pack a fixed airframe can carry in scenario s."""
     b = pack.build(mission.masses(d, s)["battery"], s, coolant_g)
@@ -287,6 +328,7 @@ def _uncertain(job):
     pack.use(name, retire, wear=wear)
     keys = ["eta", "torque", "esc", "boom", "wing", "rotor", "drive", "overhead", "wiring", "ambient"]
     keys += [f"{k}:{lay}" for k in ("body", "drag") for lay in mission.LAYOUTS]
+    keys += ["prop", "systems"] + [f"{k}:{lay}" for k in ("empty", "remove") for lay in mission.LAYOUTS]  # appended so that earlier parameters keep the values of earlier runs
     items, tag, worlds = [], [], []
     for n, seed in enumerate(seeds):
         rng = np.random.default_rng(seed)
@@ -334,14 +376,12 @@ def _sensitivity(job):
     elif tag == "best-case wiring (0.5 mohm)":
         s = {"wiring": 0.0}
     elif tag == "body 10 kg heavier":
-        t = mission.LAYOUTS[lay]["body_kg"]
-        mission.LAYOUTS[lay] = mission.LAYOUTS[lay] | dict(body_kg=tuple(x + 10 for x in t))
-    old = pack.TAKEOFF_S, pack.LANDING_S, mission.LAYOUTS[lay]
+        mission.BODY_EXTRA_KG = 10.0
+    old = pack.TAKEOFF_S, pack.LANDING_S
     pack.TAKEOFF_S, pack.LANDING_S = hover
     v = float(_robust(D, s, list(cases.values()))[0])
-    pack.TAKEOFF_S, pack.LANDING_S = old[:2]
-    if tag == "body 10 kg heavier":
-        mission.LAYOUTS[lay] = mission.LAYOUTS[lay] | dict(body_kg=t)
+    pack.TAKEOFF_S, pack.LANDING_S = old
+    mission.BODY_EXTRA_KG = 0.0
     return lay, tag, v
 
 
@@ -401,5 +441,5 @@ def finalists():
 
 if __name__ == "__main__":
     {"fetch": cell.fetch, "validate": validate, "anchors": anchors, "size": size, "stress": stress, "finalists": finalists,
-     "cellmap": cellmap, "options": options, "wear": wear, "wear_fetch": ageing.fetch,
+     "cellmap": cellmap, "options": options, "choices": choices, "wear": wear, "wear_fetch": ageing.fetch,
      "loading_fit": loading_fit, "loading_test": loading_test}[sys.argv[1]](*(int(a) if a.isdigit() else a for a in sys.argv[2:]))

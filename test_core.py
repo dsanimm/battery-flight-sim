@@ -61,7 +61,7 @@ def test_masses_close_and_pack_is_buildable():
     assert np.isclose(sum(m.values()), 280)
     b = pack.build(m["battery"], 1, 0)
     assert b["cells"] == 4 * b["series"] * b["parallel"]
-    assert b["cells"] * cell.MASS_KG * 1.25 <= m["battery"]
+    assert b["cells"] * cell.MASS_KG * (1 + pack.OVERHEAD[1]) <= m["battery"]
 
 
 def test_longest_flight_matches_direct_replay():
@@ -130,3 +130,27 @@ def test_wear_fit_recovers_a_known_multiplier():
     V = m.replay(t, np.full(len(t), 30.0), I=i)["V"]
     a, b, miss = ageing.multipliers(t, i, V, np.full(len(t), 30.0), 0, l, 2.4, ocv)
     assert abs(a / 3.2 - 1) < 0.02 and abs(b / 3.2 - 1) < 0.02 and abs(miss) < 5
+
+
+def test_weight_model_does_not_flatter_real_drive_units():
+    run.anchors()
+    units = [x for x in json.loads((run.OUT / "anchors.json").read_text()) if isinstance(x.get("published"), float)]
+    assert len(units) == 2 and all(x["model"][1] > 0.9 * x["published"] for x in units)
+
+
+def test_part_errors_cancel_at_the_real_aircraft():
+    """A heavier wing guess must not make the Helix heavier than its published weight; it only changes how weight scales."""
+    d = mission.BODY_FROM["winged"]["d"]
+    for w in (0.0, 1.0, 2.0):
+        s = {"wing": w, "boom": 2 - w}
+        p = mission._parts(d, s, 14.5)
+        assert np.isclose(mission.body_kg("winged", 258, s) + sum(p.values()) + 9.5 + 5.0, 118.0)
+
+
+def test_cabin_and_parachute_choices_change_only_their_own_mass():
+    d = dict(layout="multicopter", gross=280, D=1.6, rotors="coax", n=8, span=0.0, wing_area=0.0, trim="power")
+    a = mission.masses(d, 1)
+    mission.CHOICE.update(cabin="shell", chute=False)
+    b = mission.masses(d, 1)
+    mission.CHOICE.update(cabin="standard", chute=True)
+    assert np.isclose(b["body"] - a["body"], 26) and np.isclose(b["battery"], a["battery"] - 26 + mission.CHUTE_KG) and "parachute" not in b

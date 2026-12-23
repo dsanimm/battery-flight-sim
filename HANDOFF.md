@@ -1,36 +1,61 @@
 # Handoff
 
-Status: Phase 3, its rescue round and the wear study are complete (2026-12-23). The electrode model FAILED its blind test. Best route:
-a newer commercial cell, retired at 90% capacity. Wear now comes from measured flight-duty cells, not guesses.
+Status: Phases 1-3, the rescue round, the wear study and the airframe weight study are complete (2026-12-23). The electrode model FAILED its
+blind test. Best route: open multicopter, newer commercial cell, retired at 90% capacity. Weights now come from published hardware.
 
 ## Question
 Aircraft layout is a design variable: find what works best. Battery mass may grow; takeoff weight cap 280 kg (user decisions).
 
-## Current result (sizing, stress_*, options, finalists, cellmap in results/)
-All minutes are TOTAL AIRBORNE time including 3 min of takeoff and landing hover; subtract 3 for cruise.
-Correction 2026-12-23: Phase 2 flew the worn battery and the hot day only separately. Flown together ("worn hot" case) they bind
-for every layout and reverse the ranking at 280 kg, nominal airframe, P45B retired at 80%: multicopter 26.5, winged 24.8, helicopter 24.3. The winged design needs low resistance at end of life.
-The multicopter stays the default because it always flies; at 90% retirement the winged design wins slightly more often but has far worse bad cases.
+## Current result (sizing, choices_*, stress_*, options, finalists, cellmap in results/)
+All minutes are TOTAL AIRBORNE time including 3 min of takeoff and landing hover; subtract 3 for cruise. 80 kg pilot.
+"worn hot" (worn battery on a hot day) is the binding case for almost every design.
 
 Median (P10-P90) over 96 random airframes at 280 kg, all six cases:
-| cell, retire at | winged | multicopter | best layout W/M/H | winged cannot fly |
-|---|---|---|---|---|
-| P45B, 80% | 18.5 (0-34) | 25.7 (21-29) | 27 / 54 / 19% | 33% |
-| P45B, 90% | 31.8 (18-44) | 29.4 (25-33) | 57 / 35 / 7% | 2% |
-| P50B, 80% | 21.8 (0-37) | 27.6 (22-31) | 30 / 51 / 19% | 24% |
-| P50B, 90% | 33.6 (21-48) | 31.7 (27-35) | 59 / 33 / 7% | 2% |
-| P60B, 80% | 20.8 (0-37) | 29.1 (23-34) | 25 / 51 / 24% | 34% |
-| P60B, 90% | 34.7 (20-51) | 33.8 (28-39) | 51 / 35 / 14% | 2% |
-| P45B, 80%, harsh wear | 0 (0-26) | 24.3 (18-29) | 9 / 68 / 23% | 63% |
-| P60B, 90%, harsh wear | 31.6 (12-48) | 33.2 (27-39) | 42 / 40 / 19% | 6% |
-Nominal minutes multicopter / winged: P45B 26.5 / 24.8 at 80%, 30.3 / 37.3 at 90%; P50B 28.8 / 27.2, 32.8 / 39.2; P60B 31.3 / 27.3,
-35.8 / 39.3. Harsh wear: P45B 26.3 / 0 (on the edge: 0 to 10 min depending on rounding), 30.3 / 34.8; P60B 29.8 / 11.3, 35.8 / 35.7.
-P60B at 90% with no credit for its lower resistance: 35.7 / 34.5. At 260 kg (P45B, 80%) the multicopter wins 78%.
-- Resistance growth each layout tolerates (fixed nominal design, worn hot, same multiple all flight): multicopter loses under 1 min up to
-  1.74 (P45B), 2-3 min by then with the P60B, and still flies at 3.0. Winged loses 8-9 min at 1.41 on the P45B at 90% and is grounded by
-  1.74-2.0.
-- Winged: 95 kg pilot or 10 kg extra body cannot fly. Multicopter 19.7 and 23.7. Pessimistic airframe: nothing flies.
+| cell, retire at | winged | multicopter | helicopter | best layout W/M/H | winged cannot fly |
+|---|---|---|---|---|---|
+| P45B, 80% | 18.3 (0-37) | 30.2 (28-33) | 28.2 (24-32) | 22 / 64 / 15% | 39% |
+| P45B, 90% | 33.4 (20-48) | 34.4 (32-38) | 32.0 (28-36) | 46 / 43 / 11% | 3% |
+| P50B, 80% | 23.0 (0-40) | 32.7 (30-36) | 30.2 (26-34) | 20 / 62 / 18% | 28% |
+| P50B, 90% | 35.6 (23-52) | 37.3 (34-40) | 34.4 (30-39) | 45 / 44 / 11% | 1% |
+| P60B, 80% | 22.0 (0-40) | 35.5 (33-39) | 32.9 (28-37) | 17 / 68 / 16% | 36% |
+| P60B, 90% | 36.7 (22-55) | 40.5 (37-44) | 37.4 (33-42) | 39 / 49 / 12% | 4% |
+| P45B, 80%, harsh wear | 0 (0-28) | 30.0 (27-33) | 27.9 (23-32) | 4 / 79 / 17% | 69% |
+| P60B, 90%, harsh wear | 33.5 (4-52) | 40.3 (37-44) | 37.4 (32-42) | 29 / 59 / 11% | 10% |
+Nominal minutes multicopter / helicopter / winged: P60B at 90% 41.2 / 37.8 / 39.5; P45B at 80% 30.7 / 28.7 / 23.0. At 260 kg (P45B, 80%) the
+multicopter wins 89%. Before the weight study (tag wear-measured) P60B at 90% was 33.8 multicopter, 34.7 winged, and winged won 51%.
+- The multicopter is the default: it always flies, and its spread is small. Winged is the gamble (P60B at 90%): more than 10 min ahead in 15 of
+  96 worlds (best +20), more than 10 min behind in 25 (worst -41). Extra body weight of 2 / 5 / 10 kg cuts it from 39.5 to 35 / 31 / 13 min.
+- Nominal weights, kg, P45B at 80% (body / wing / booms / rotors / drive / parachute / battery): multicopter 21 / 0 / 10 / 13 / 33 / 9.5 / 108;
+  winged 52 / 32 / 5 / 5 / 29 / 9.5 / 62; helicopter 46 / 0 / 0 / 35 / 24 / 0 / 91. All add 5 kg systems and an 80 kg pilot.
+- What drives the multicopter now: pack housing weight (rank correlation -0.81), then drag and body (about -0.33 each). Winged: body weight.
 - Liquid cooling still never earns its mass.
+
+### What our own choices cost (`run.py choices`, nominal, P60B at 90%, minutes)
+| choice | multicopter | helicopter | winged |
+|---|---|---|---|
+| open frame, light pack, parachute, 80 kg pilot | 41.2 | 37.8 | 39.5 |
+| no parachute | 45.3 | none carried | 59.3 |
+| closed shell | 30.2 | not modelled | already closed |
+| enclosed cabin | cannot fly | not modelled | not modelled |
+| fire-contained pack | 30.2 | 30.3 | cannot fly |
+| 95 kg pilot | 35.0 | 31.7 | cannot fly |
+| 110 kg pilot | 28.5 | 22.3 | cannot fly |
+| fire-contained pack and 95 kg pilot | 26.2 | 21.7 | cannot fly |
+| closed shell and fire-contained pack | 20.3 | not modelled | cannot fly |
+
+## Weights (mission.py, `run.py anchors`)
+- Parts from maker data: motors 13-18 N.m/kg at full throttle (T-Motor U15XXL PRO, U15XL PRO, U15XXL; ligpower.com), 20 optimistic;
+  Hobbywing 400 V controllers 1.2 kg for about 27 kW; propellers 0.92 kg (62 in) to 1.72 kg (78 in); Galaxy GRS parachute 8.8-10.2 kg.
+  Booms calculated from strength and stiffness. Wings: mean of the Nicolai and Raymer light-aircraft equations (tandem use unvalidated).
+- Pack weight added to the cells: light 10/21/34%, fire-contained 40/51/65%. Light is anchored by OpenPPG paramotor packs, contained by
+  NASA X-57 (225 to 149 Wh/kg). A light pack is NOT shown to contain a burning cell.
+- Body = published weight without batteries of a real aircraft minus our modelled parts, redone for every random draw, scaled by weight^0.7:
+  Jetson ONE (55 kg), Pivotal Helix (158 kg with 8 kWh), Mosquito Air (115 kg). So part errors cancel at the size of the real aircraft, and
+  lighter parts imply a heavier body. Do not go back to independent body and part errors: Astra found 42 of 96 impossible Helix weights.
+- Check on drive units that set none of the values: H15MD stacked pair 9.9 kg modelled, 9.8 published. P50M 8.9 modelled, 6.2 published: partly
+  because the model asks for 94 N.m where the maker measured 77. A heavy part is not automatically a cautious one: it also makes the body
+  lighter (pessimistic controllers alone give the multicopter +0.5 min). Both numbers were seen before the check's tip speed and the
+  optimistic motor value were corrected, so this is a sanity check, not a blind test. The test only fails if the model is too LIGHT.
 
 ## Wear (ageing.py, results/ageing.json, `run.py wear`)
 Source: CMU eVTOL dataset, 22 Sony VTC6 18650 cells flown through takeoff, cruise and landing to end of life; 20 used (07 and 23 were never
@@ -77,10 +102,9 @@ Question: does a thicker or thinner electrode in the same can lengthen the fligh
 - Contacts do not explain it: groups 11, 12, 14, 15, 17, 18 have about the same pulse resistance as their thin pairs and lose
   29-49 points. Groups 10, 13, 16 (porous) do have worse contacts. A lithium counter-electrode limit cannot be excluded.
 - Agreed rule applied: no loading ranking, no DFN-derived electrode design. Do not tune to 3.0 and call the gate passed.
-Still valid (circuit model and geometry only; airframe re-optimised at every point, nominal airframe, 280 kg, six cases):
-- Ceiling with NO resistance penalty, winged / multicopter: 1.15x 25.8 / 27.3; 1.3x 26.7 / 28.0; 1.5x 27.5 / 28.7 (stock 24.8 / 26.5).
-- Specific energy at 70 g with R x Ah constant: 300 Wh/kg cell 45 / 35 min; 400: 66 / 48; 500: 86 / 61; 625: 110 / 77.
-- +25% resistance: winged cannot fly, multicopter 26.3.
+Still valid (circuit model and geometry only; airframe re-optimised at every point, nominal airframe, P45B at 80%, 280 kg, six cases):
+- Ceiling with NO resistance penalty, winged / multicopter: 1.15x 24.0 / 31.7; 1.3x 24.8 / 32.3; 1.5x 25.8 / 33.5 (stock 23.0 / 30.7).
+- Specific energy at 70 g with R x Ah constant: 300 Wh/kg cell 45 / 41 min; 400: 72 / 55; 500: 95 / 70; 625: 124 / 88.
 
 ## Phase 2 corrections (do not reintroduce)
 - Phase 1's map (tag phase-1) used mass fractions and a new battery only; superseded.
@@ -107,12 +131,20 @@ Independent review (Astra) found the trim, rotor, heat, spread and helicopter dr
 - D3 Winged drag was tuned to BlackFly's published range, so BlackFly is calibration, not an independent check.
 
 ## Weak points
-- Airframe mass is the main driver and is ASSUMED, bracketed by Jetson ONE, HEXA and Helix. Body mass matters most.
-- Heat loss from cells to air inside a pack is ASSUMED at half the module's value (range 0-1); none gives winged 14.3 min.
-- Cell spread and pack overhead are ASSUMED; wear is measured on a different cell. Only one winged family (tandem, 8 fixed rotors) was searched.
+- One real aircraft per layout sets the body. Jetson ONE has a parachute but its 55 kg may or may not include it; ASSUMED not. If it does, the
+  multicopter gains 5 min (46.2 at P60B, 90%).
+- The optimistic / nominal / pessimistic scenarios are illustrations, not limits. The optimistic 20 N.m/kg motor goes beyond the 18.0 on sale;
+  using 18 leaves nominal unchanged and moves win shares by about 1 point (Astra's rerun).
+- ASSUMED: Jetson ONE rotor size, Helix float weight, Mosquito gears and belts, the 0.85-1.25
+  transfer factor, the smallest 400 V controller, avionics weight, helicopter rotor and drive weights, stacked-rotor loss 1.25.
+- Best designs use larger rotors or longer wings than the aircraft and parts behind the weights.
+- Heat loss from cells to air inside a pack is ASSUMED at half the module's value (range 0-1); none gives winged 7.0 min, others unchanged.
+- Cell spread is ASSUMED; pack weight rests on two real packs; wear is measured on a different cell. Only one winged family (tandem, 8 fixed rotors) was searched.
 - Cold day not covered: the cell model is weak below 25 degC, so assume the pack is preheated.
 
 ## Next action
+User decisions first: open frame or shell, fire-contained pack or not, parachute, pilot weight. Together they move the result more than any
+remaining uncertainty. In simulation the next unknown is pack housing: design the lightest housing that stops a cell fire spreading.
 Bench test, which simulation cannot replace: P60B (or P50B) single cells on the multicopter mission at 25-45 degC, fresh and aged to 90%
 capacity, logging voltage and temperature at hover current. Pass if hover resistance growth at 90% is at most 1.26 and the fresh voltage
-matches the datasheet-based model within 50 mV. If only simulation is wanted: narrow airframe mass, now the largest unknown.
+matches the datasheet-based model within 50 mV.

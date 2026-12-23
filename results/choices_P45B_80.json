@@ -1,0 +1,182 @@
+[
+ {
+  "layout": "multicopter",
+  "choice": "standard",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 30.666666666666668,
+  "limit": "energy (worn hot)",
+  "battery_kg": 108.45035714001432
+ },
+ {
+  "layout": "helicopter",
+  "choice": "standard",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 28.666666666666668,
+  "limit": "energy (worn hot)",
+  "battery_kg": 91.00009033448592
+ },
+ {
+  "layout": "winged",
+  "choice": "standard",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 23.0,
+  "limit": "heat (worn hot)",
+  "battery_kg": 62.510011639391024
+ },
+ {
+  "layout": "multicopter",
+  "choice": "no parachute",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 33.833333333333336,
+  "limit": "energy (worn hot)",
+  "battery_kg": 117.95035714001432
+ },
+ {
+  "layout": "winged",
+  "choice": "no parachute",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 40.333333333333336,
+  "limit": "heat (worn hot)",
+  "battery_kg": 71.3050363310432
+ },
+ {
+  "layout": "multicopter",
+  "choice": "closed shell",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 21.166666666666668,
+  "limit": "heat (worn hot)",
+  "battery_kg": 87.13343115471596
+ },
+ {
+  "layout": "multicopter",
+  "choice": "enclosed cabin",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 0.0,
+  "limit": "heat (new)",
+  "battery_kg": 52.25627023818885
+ },
+ {
+  "layout": "multicopter",
+  "choice": "fire-contained pack",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 24.0,
+  "limit": "energy (worn hot)",
+  "battery_kg": 108.45035714001432
+ },
+ {
+  "layout": "helicopter",
+  "choice": "fire-contained pack",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 22.333333333333332,
+  "limit": "energy (worn hot)",
+  "battery_kg": 91.00009033448592
+ },
+ {
+  "layout": "winged",
+  "choice": "fire-contained pack",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 0.0,
+  "limit": "heat (worn)",
+  "battery_kg": 74.62305910286602
+ },
+ {
+  "layout": "multicopter",
+  "choice": "95 kg pilot",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 25.833333333333332,
+  "limit": "energy (worn hot)",
+  "battery_kg": 93.45035714001426
+ },
+ {
+  "layout": "helicopter",
+  "choice": "95 kg pilot",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 23.5,
+  "limit": "energy (worn hot)",
+  "battery_kg": 76.00009033448592
+ },
+ {
+  "layout": "winged",
+  "choice": "95 kg pilot",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 0.0,
+  "limit": "heat (new)",
+  "battery_kg": 59.62305910286602
+ },
+ {
+  "layout": "multicopter",
+  "choice": "110 kg pilot",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 19.666666666666668,
+  "limit": "heat (worn hot)",
+  "battery_kg": 78.45035714001426
+ },
+ {
+  "layout": "helicopter",
+  "choice": "110 kg pilot",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 16.0,
+  "limit": "heat (worn hot)",
+  "battery_kg": 64.58687452824338
+ },
+ {
+  "layout": "winged",
+  "choice": "110 kg pilot",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 0.0,
+  "limit": "heat (new)",
+  "battery_kg": 44.62305910286602
+ },
+ {
+  "layout": "multicopter",
+  "choice": "closed shell, fire-contained pack",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 13.833333333333334,
+  "limit": "heat (worn hot)",
+  "battery_kg": 82.45035714001426
+ },
+ {
+  "layout": "multicopter",
+  "choice": "fire-contained pack, 95 kg pilot",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 19.0,
+  "limit": "heat (worn hot)",
+  "battery_kg": 93.45035714001426
+ },
+ {
+  "layout": "helicopter",
+  "choice": "fire-contained pack, 95 kg pilot",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 15.666666666666666,
+  "limit": "heat (worn hot)",
+  "battery_kg": 79.58687452824338
+ },
+ {
+  "layout": "winged",
+  "choice": "fire-contained pack, 95 kg pilot",
+  "cell": "P45B",
+  "retire": 80,
+  "minutes": 0.0,
+  "limit": "heat (new)",
+  "battery_kg": 59.62305910286602
+ }
+]

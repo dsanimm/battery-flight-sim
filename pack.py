@@ -8,7 +8,11 @@ from cell import CAPACITY_AH, ECM, MASS_KG, fitted_heat
 
 TAKEOFF_S, LANDING_S, GOAROUND_S = 75.0, 105.0, 60.0  # hover power; first two match the measured eVTOL cycle
 V_PACK_MIN, V_CELL_MIN, I_MAX = 2.8, 2.5, 45.0        # per series cell after wiring; weakest cell; weakest cell A
-OVERHEAD = (0.20, 0.25, 0.35)            # ASSUMED case, busbars, BMS, fire barriers per kg of cells
+# Case, busbars, BMS per kg of cells. "light": OpenPPG paramotor packs (4.8 kWh 22.5 kg, older 4 kWh 20.5 kg) with 231-262 Wh/kg cells give
+# 0.08-0.34. "contained": NASA X-57 pack, built to stop one burning cell spreading (225 Wh/kg cells, 149 Wh/kg pack = 0.51).
+# The light packs have NOT been shown to contain a cell fire.
+OVERHEADS = dict(light=(0.10, 0.21, 0.34), contained=(0.40, 0.51, 0.65))
+OVERHEAD = OVERHEADS["light"]
 R_WIRING = (0.5e-3, 2.0e-3, 6.8e-3)      # ohm per cell; ASSUMED except the last = measured module
 # ASSUMED weakest series group: all its cells are 10% more resistive and 2% smaller, and it carries the full string
 # current. (A single odd cell inside a parallel group sheds current to its neighbours, so this is the harder case.)
