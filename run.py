@@ -87,7 +87,7 @@ def anchors():
     for name, n, T, T0, D, kappa, real, prop in (("P50M 400 V unit, 116 kg thrust, 64 in", 1, 116, 50, 1.626, 1.15, 6.2, True),
                                                  ("H15MD stacked pair, 145 kg thrust, 63 in", 2, 72.5, 30, 1.60, 1.15 * mission.COAX[1], 9.8, False)):
         T, vtip = T * mission.G, 140.0 * np.sqrt(T / T0)
-        shaft = kappa * T**1.5 / np.sqrt(2 * mission.RHO0 * np.pi * D**2 / 4) + T * vtip * 0.015 / (8 * 0.09)
+        shaft = kappa * T**1.5 / np.sqrt(2 * mission.RHO0 * np.pi * D**2 / 4) + T * vtip * mission.ROTOR_CD0[1] / (8 * 0.09)
         est = [n * (1.1 * (shaft / (2 * vtip / D) / mission.TORQUE_NM_KG[s] + max(shaft / mission.ESC_W_KG[s], mission.ESC_MIN_KG[s]))
                     + prop * mission.PROP_KG[s] * D**2.5) for s in range(3)]
         rows.append(dict(item=name, model=est, published=real))
@@ -116,8 +116,7 @@ def rows_for(designs, s, cases):
             key = (id(d), c["rho"])
             p = cache[key] = cache.get(key) or mission.powers(d, s, c["rho"])
             amb, c_extra = pack.housing_heat(pack.HOUSING, pack.PACKS, d["cells"], s) if pack.HOUSING else (mission.at(pack.AMBIENT, s, "ambient"), 0.0)
-            motor = 1.0 if d["layout"] == "helicopter" else mission.motor_out(
-                "tandem" if d["layout"] == "winged" else d["rotors"], 8, d["trim"])[0]
+            motor = mission.failure_factor(d, s)
             rows.append(dict(p_hover=p["hover"] / d["cells"], p_cruise=p[d.get("fly_at", "loiter")] / d["cells"],
                              r_ext=mission.at(pack.R_WIRING, s, "wiring") if "r_ext" not in c else c["r_ext"], coolant_g=d["coolant_g"], amb=amb, c_extra=c_extra,
                              t0=min(c["t0"], pack.PRECOOL_C), t_air=c["t0"], r=c["r"] * pack.CELL["r"], r_takeoff=c.get("r_takeoff", c["r"]) * pack.CELL["r"], q=c["q"] * pack.CELL["q"], land={"motor": motor, "pack": pack.PACKS / (pack.PACKS - 1)}.get(c["land"], c["land"]),
@@ -143,7 +142,8 @@ def _size(job):
             b = pack.build(m["battery"], s, g) if m["battery"] > 5 else None
             if b and np.isfinite(mission.powers(d, s, 1.10)["loiter"]):
                 D.append(d | b | dict(coolant_g=g, battery_kg=m["battery"], masses=m))
-    base = dict(layout=layout, airframe=mission.SCENARIOS[s] if isinstance(s, int) else "mixed", gross=gross, designs=len(D))
+    n_all, D = len(D), mission.undominated(D, s) if D else D
+    base = dict(layout=layout, airframe=mission.SCENARIOS[s] if isinstance(s, int) else "mixed", gross=gross, designs=n_all)
     if not D:
         return base | dict(minutes=0.0, limit="no room for a battery")
     names = list(pack.CASES)
@@ -279,7 +279,7 @@ CHOICES = {  # each differs from the agreed design in one thing: open multicopte
     "pack cooled to 25 C before flight": dict(precool=25.0), "eight packs": dict(packs=8), "open winged frame": dict(wing="open"),
     "open winged frame, cooled pack": dict(wing="open", precool=25.0), "eight packs, cooled": dict(packs=8, precool=25.0),
     **{f"{h}, {n} packs{t}": dict(housing=h, packs=p) | x for h in pack.CONCEPTS for n, p in (("four", 4), ("eight", 8))
-       for t, x in (("", {}), (", cooled", dict(precool=25.0)))},
+       for t, x in (("", {}), (", cooled", dict(precool=25.0)), (", cooled, geared", dict(precool=25.0, gears=(5.0, 6.0))))},
 }
 
 
@@ -288,6 +288,7 @@ def _set(c):
     c = dict(c)
     pack.OVERHEAD, pack.PACKS, pack.DIVERT_S = pack.OVERHEADS[c.pop("pack", "contained")], c.pop("packs", 4), c.pop("divert", pack.DIVERT_S)
     pack.PRECOOL_C, pack.HOUSING = c.pop("precool", 99.0), c.pop("housing", None)
+    mission.GEARS = c.pop("gears", (1.0,))
     mission.PILOT_KG = (c.pop("pilot", mission.PILOT_KG[1]),) * 3
     mission.CHOICE.update(c)
 
@@ -410,7 +411,7 @@ def fits(d, s, coolant_g=0):
     return None if b is None else d | b | dict(coolant_g=coolant_g)
 
 
-AIR = ("layout", "gross", "D", "rotors", "n", "span", "wing_area", "trim")
+AIR = ("layout", "gross", "D", "rotors", "n", "span", "wing_area", "trim", "vtip", "motor", "gear")
 
 
 def _robust(designs, s, cases=None):
@@ -438,7 +439,7 @@ def _uncertain(job):
     pack.use(name, retire, wear=wear)
     keys = ["eta", "torque", "esc", "boom", "wing", "rotor", "drive", "overhead", "wiring", "ambient"]
     keys += [f"{k}:{lay}" for k in ("body", "drag") for lay in mission.LAYOUTS]
-    keys += ["prop", "systems"] + [f"{k}:{lay}" for k in ("empty", "remove") for lay in mission.LAYOUTS] + ["coax", "open_wing", "packs"]  # appended so that earlier parameters keep the values of earlier runs
+    keys += ["prop", "systems"] + [f"{k}:{lay}" for k in ("empty", "remove") for lay in mission.LAYOUTS] + ["coax", "open_wing", "packs", "rotor_cd0", "copper", "iron", "gear_kg", "gear_loss"]  # appended so that earlier parameters keep the values of earlier runs
     items, tag, worlds = [], [], []
     for n, seed in enumerate(seeds):
         rng = np.random.default_rng(seed)
@@ -449,6 +450,7 @@ def _uncertain(job):
             # shortlist by mission energy per cell and by hover load per cell (heat)
             if not built:
                 continue
+            built = mission.undominated(built, s)
             p = [mission.powers(b, s) for b in built]
             e = [(q["hover"] * 180 + q["loiter"] * 1200) / b["cells"] for q, b in zip(p, built)]
             h = [q["hover"] / b["cells"] for q, b in zip(p, built)]
@@ -470,7 +472,7 @@ def _sensitivity(job):
     r = next(r for r in json.loads((OUT / "sizing.json").read_text())
              if r["layout"] == lay and r["gross"] == 280 and r["airframe"] == "nominal")
     pack.use(*REF)
-    D, s, pilot = [{k: r[k] for k in AIR}], 1, mission.PILOT_KG
+    D, s, pilot = [{k: r[k] for k in AIR if k in r}], 1, mission.PILOT_KG
     cases = {k: dict(v) for k, v in pack.CASES.items()}
     hover = (pack.TAKEOFF_S, pack.LANDING_S)
     if tag == "pilot 80 kg":
@@ -521,8 +523,8 @@ def _dfn(lay):
 
 def stress(gross=280, worlds=96, name=REF[0], retire=REF[1], wear="measured", choice="agreed design"):
     t0 = time.perf_counter()
-    with ProcessPoolExecutor(4, max_tasks_per_child=1) as ex:
-        w = [ex.submit(_uncertain, (range(i, i + 12), gross, name, retire, wear, CHOICES[choice])) for i in range(0, worlds, 12)]
+    with ProcessPoolExecutor(12, max_tasks_per_child=1) as ex:
+        w = [ex.submit(_uncertain, (range(i, i + 8), gross, name, retire, wear, CHOICES[choice])) for i in range(0, worlds, 8)]
         w = [x for j in w for x in j.result()]
     M = np.array([[x["minutes"][lay] for lay in mission.LAYOUTS] for x in w])
     names = list(mission.LAYOUTS)

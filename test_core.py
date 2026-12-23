@@ -42,15 +42,15 @@ def test_heat_network_conserves_energy_when_insulated():
 def test_edgewise_rotor_power_reduces_to_hover():
     L = mission.LAYOUTS["multicopter"]
     a = mission.rotor_shaft_w(L, 200, 4, 0.0, 1.225, 0.0)
-    b = L["kappa"] * mission.ideal_hover_w(200, 4) + 200 * 9.81 * L["vtip"] * L["cd0"] / (8 * L["ct_sigma"])
+    b = L["kappa"] * mission.ideal_hover_w(200, 4) + 200 * 9.81 * L["vtip"] * L["cd0"][1] / (8 * L["ct_sigma"])
     assert np.isclose(a, b)
 
 
 def test_motor_out_trim_is_balanced_and_costs_power():
     for kind in ("flat", "coax", "tandem"):
-        total, peak = mission.motor_out(kind)
+        total, peak, _ = mission.motor_out(kind)
         assert 1.0 < total < 1.3 and 8 / 7 < peak < 2.0
-        t2, p2 = mission.motor_out(kind, trim="peak")
+        t2, p2, _ = mission.motor_out(kind, trim="peak")
         assert p2 <= peak + 1e-3 and t2 >= total - 1e-3
 
 
@@ -168,10 +168,10 @@ def test_pack_loss_can_happen_at_any_moment():
     assert t > 300 and np.isclose(row["land"][0], 4 / 3)
 
     def fly(cruise_s):
-        x, dt = pack._Batch(row | {"r": row["r_takeoff"]}), 1.0
+        x, dt = pack._Batch(row | {"r": row["r_takeoff"]}), 2.5  # the step of pack.longest
         hov, k = row["p_hover"], 4 / 3
         for power, secs in ((hov, 75), (row["p_cruise"], cruise_s), (hov * k, 15), (row["p_divert"] * k, 180), (hov * k, 105)):
-            for _ in range(int(secs)):
+            for _ in range(round(secs / dt)):
                 why, _o = x.step(power, dt)
                 if why[0]:
                     return why[0]

@@ -141,9 +141,10 @@ def build(battery_kg, s, coolant_g):
             return None
         # PACK_EXTRA_KG includes monitoring, which the parts table already charges to every pack
         room = battery_kg - (PACKS - 4) * (at(PACK_EXTRA_KG, s, "packs") - at(PARTS["monitoring board, sense wires"][0], s, "overhead"))
-        fits = [(PACKS * ns * np_, ns, np_) for ns in range(84, 113) for np_ in range(1, 5)
-                if PACKS * ns * np_ * CELL["kg"] + sum(housing(HOUSING, PACKS, PACKS * ns * np_, s).values()) <= room]
-        return dict(zip(("cells", "series", "parallel"), max(fits))) | dict(cooling_kg=0.0) if fits else None
+        for n, ns, np_ in sorted(((PACKS * ns * np_, ns, np_) for ns in range(84, 113) for np_ in range(1, 5)), reverse=True):
+            if n * CELL["kg"] < room and n * CELL["kg"] + sum(housing(HOUSING, PACKS, n, s).values()) <= room:
+                return dict(cells=n, series=ns, parallel=np_, cooling_kg=0.0)
+        return None
     plate_kg = fitted_heat().th["C_plate"] / 4 / 900 if coolant_g else 0.0  # aluminium, 900 J/kg/K
     per_cell = CELL["kg"] * (1 + at(OVERHEAD, s, "overhead")) + plate_kg + coolant_g / 1000
     n_max = int((battery_kg - (PUMP_KG if coolant_g else 0.0) - (PACKS - 4) * at(PACK_EXTRA_KG, s, "packs")) / per_cell)
