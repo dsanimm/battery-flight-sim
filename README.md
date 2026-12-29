@@ -21,6 +21,7 @@ python -m venv .venv
 .venv/Scripts/python run.py choices      # minutes lost or gained by a shell, parachute, lighter pilot, pack type, pack count, landing distance, rotor position
 .venv/Scripts/python run.py budget       # heaviest battery housing that still flies 20, 25 or 30 min (3 min)
 .venv/Scripts/python run.py protect      # fire-protection designs, weighed part by part and flown (4 min; `protect stack` redoes only the SA88 housing, 1 min)
+.venv/Scripts/python run.py loads        # load per cell for the lab request (20 s)
 .venv/Scripts/python run.py stress 280   # 96 random airframes: how often does each layout win?
 .venv/Scripts/python run.py stress 280 96 P45B 90 measured "eight packs"  # other cell, retirement, wear, or any name from choices
 WORKERS=3 .venv/Scripts/python run.py stress 280 96 SA88 90 measured "stack, six packs, cooled, corner first"  # best design; WORKERS = processes, default 6

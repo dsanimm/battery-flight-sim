@@ -325,12 +325,13 @@ def test_stack_heat_check_ranks_the_sandia_stacks():
     """Warmest stack that did not spread < coolest that did, with the limit between them."""
     r = firecheck.sandia()
     none, spread = [t for t, seen in r.values() if seen == "none"], [t for t, seen in r.values() if seen in ("all", "one more")]
-    assert max(none) <= firecheck.LIMIT_C + 0.5 < min(spread)
+    assert firecheck.LIMIT_C < max(none) < min(spread)
+    assert np.isclose(max(none), 189, atol=1) and np.isclose(min(spread), 204, atol=1)
     assert max(t for t, seen in r.values() if seen == "one more") < min(t for t, seen in r.values() if seen == "all")
 
 
 def test_stack_housing_passes_its_own_heat_check_and_insulation_alone_does_not():
-    assert all(firecheck.sa88(end=e, melted=m) < firecheck.LIMIT_C for e in (False, True) for m in (False, True))
+    assert firecheck.worst()[0] < firecheck.LIMIT_C           # every place the fire can start, not only the middle and the ends
     assert firecheck.sa88(fins=False) > firecheck.LIMIT_C
 
 
@@ -359,3 +360,21 @@ def test_stack_housing_fits_only_the_pouch_cell_and_agrees_with_the_ratio():
     finally:
         pack.HOUSING, pack.PACKS = None, old
         pack.use("P45B")
+
+
+def test_voltage_limit_holds_at_touchdown():
+    """The last loaded voltage of the landing counts, not the one a step earlier."""
+    pack.use("P60B", 90)
+    d = dict(layout="multicopter", gross=280, D=1.8, rotors="coax", n=8, span=0.0, wing_area=0.0, trim="peak", cells=888, series=111, parallel=2, coolant_g=0)
+    row = {k: v for k, v in run.rows_for([d], 1, ["pack out"]).items()}
+    row["t_max"] = np.array([99.0])  # so that voltage ends the flight
+    t, why, log = pack.longest(row)
+    fine = pack.longest(row, dt=0.5)
+    assert why[0] == "voltage" and log["vlow"][0] >= row["v_min"][0] and abs(fine[0][0] - t[0]) <= 10
+    pack.use("P45B")
+
+
+def test_stack_size_follows_the_parts():
+    assert pack._faces(102, "stack", 2)[1] > pack._faces(102, "stack", 1)[1] > pack._faces(102, "stack", 0)[1]
+    g = firecheck.stack_grams()
+    assert np.isclose(g["walls"][1], 2700e3 * 2 * .125 * .00125 * firecheck.stack_length(35, .3e-3, 2.5e-3, .1) / 35)

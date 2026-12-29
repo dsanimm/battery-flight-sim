@@ -1,4 +1,4 @@
-"""python run.py fetch | validate | anchors | newcell | size | choices | budget | protect | stress [kg] | finalists     (results go to results/)"""
+"""python run.py fetch | validate | anchors | newcell | size | choices | budget | protect | loads | stress [kg] | finalists     (results go to results/)"""
 from __future__ import annotations
 
 import json
@@ -312,6 +312,8 @@ def _set(c):
     c = dict(c)
     pack.OVERHEAD, pack.PACKS, pack.DIVERT_S = pack.OVERHEADS[c.pop("pack", "contained")], c.pop("packs", 4), c.pop("divert", pack.DIVERT_S)
     pack.PRECOOL_C, pack.HOUSING = c.pop("precool", 99.0), c.pop("housing", None)
+    if c.pop("heavy", False):
+        pack.heavy_stack()
     mission.GEARS = c.pop("gears", (1.0,))
     mission.HEADING, mission.REAR_UP, mission.SPACING = c.pop("heading", "edge"), c.pop("rear_up", 0.0), c.pop("spacing", 1.05)
     mission.COAX_GAP = c.pop("gap", 0.25)
@@ -367,7 +369,7 @@ def _budget(job):
 def _protect(job):
     """One protection concept: best airframe with all housing parts optimistic, nominal or pessimistic. The airframe stays nominal."""
     concept, packs, name, part_s, precool, change = job
-    _set(dict(housing=concept, packs=packs, precool=precool, heading="corner" if concept == "stack" and change != "two pairs in front" else "edge"))
+    _set(dict(housing=concept, packs=packs, precool=precool, heading="corner" if concept == "stack" and change != "two pairs in front" else "edge", heavy=change == "heavy stack"))
     pack.SOAK_SHARE = {"half heat soak": 0.5, "no heat soak": 0.0}.get(change, 1.0)
     if change == "no heat loss to air":
         pack.H_OUT = (1e-6,) * 3
@@ -403,6 +405,7 @@ def protect(only=""):
     jobs += [(c, 4, "P60B", 1, 25.0, x) for c in pack.CONCEPTS for x in ("half heat soak", "no heat soak", "no heat loss to air", "18 g block",
              "takeoff wear all flight") if (c, x) != ("sleeve", "18 g block")]
     jobs += [("stack", p, "SA88", s, 25.0, "") for p in (5, 6, 7) for s in (1, 0, 2)] + [("stack", 6, "SA88", 1, 99.0, "")]
+    jobs += [("stack", p, "SA88", 1, 25.0, "heavy stack") for p in (5, 6)]
     jobs += [("stack", 6, "SA88", 1, 25.0, x) for x in ("two pairs in front", "half heat soak", "no heat soak", "no heat loss to air", "takeoff wear all flight")]
     jobs = [j for j in jobs if only in ("", j[0])]
     with ProcessPoolExecutor(WORKERS, max_tasks_per_child=1) as ex:
@@ -411,7 +414,9 @@ def protect(only=""):
         kept = [x for x in json.loads((OUT / "protect.json").read_text())["designs"] if x["concept"] != only]
         res = sorted(kept + res, key=lambda x: ("block", "sleeve", "stack").index(x["concept"]))
     heat = {f"{c} {n}, {k} burning": neighbour_heat(c, n, k) for c in pack.CONCEPTS for n in ("P60B", "P45B") for k in (1, 2)}
-    stack = {f"{mission.SCENARIOS[p]} parts, {mission.SCENARIOS[h]} heat, {e}": firecheck.sa88(p, h, end=e == "end cell") for p in range(3) for h in range(3) for e in ("middle cell", "end cell")}
+    with ProcessPoolExecutor(WORKERS) as ex:
+        keys = [(p, h) for p in range(3) for h in range(3)]
+        stack = {f"{mission.SCENARIOS[p]} parts, {mission.SCENARIOS[h]} heat": x for (p, h), x in zip(keys, ex.map(firecheck.worst, *zip(*keys)))}  # degC, burning cell from 0, its fin melted
     save("protect.json", dict(designs=res, neighbour_c=heat, stack_c=stack, stack_limit_c=firecheck.LIMIT_C, sandia_c=firecheck.sandia()))
     for x in res:
         print(f"{x['concept']:7s}{x['packs']} packs {x['cell']} {x['parts']:12s}{'cooled ' if x['precool'] else '       '}{x['change']:24s}{x['minutes']:5.1f} min, " + (
@@ -421,7 +426,45 @@ def protect(only=""):
         if x["parts"] == "nominal" and x["cell"] != "P45B" and not x["precool"] and "cells" in x:
             print(x["concept"], x["packs"], {k: round(v, 2) for k, v in x["parts_kg"].items()})
     print("neighbour temperature, no losses, from 60 C:", {k: round(v) for k, v in heat.items()})
-    print(f"stack, hottest neighbour, limit {firecheck.LIMIT_C:.0f}:", {k: round(v) for k, v in stack.items()})
+    print(f"stack, hottest neighbour, limit {firecheck.LIMIT_C:.0f}:", {k: (round(v[0]), *v[1:]) for k, v in stack.items()})
+
+
+LAB = {"A": ("one pair in front", dict(packs=6, heading="corner")), "B": ("two pairs in front, rear rotors raised", dict(packs=6, rear_up=0.3)),
+       "H": ("heavy stack, one pair in front", dict(packs=5, heading="corner", heavy=True))}
+
+
+def _loads(tag):
+    """Load per cell for the laboratory, and what the model expects an aged cell to do under it."""
+    _set(dict(housing="stack", precool=25.0) | LAB[tag][1])
+    b, k = _size(("multicopter", 1, (270, 275, 280), "SA88", REF[1])), list(pack.CASES)
+    row = rows_for([b], 1, k)
+    hot, out = k.index("worn hot"), k.index("pack out")
+    cruise, dt = b["minutes"] * 60 - pack.TAKEOFF_S - pack.LANDING_S, 2.5
+    r = dict(v_min=np.full(1, max(pack.V_PACK_MIN, pack.V_BUS_MIN / b["series"]))) | {q: v[[out]] for q, v in row.items()}
+    f, r_later = pack._Batch(r), r["r"]
+    r["r"] = r["r_takeoff"]
+    for _ in range(int(pack.TAKEOFF_S / dt)):
+        f.step(r["p_hover"], dt)
+    r["r"] = r_later
+    for _ in range(int(round(cruise / dt))):
+        f.step(r["p_cruise"], dt)
+    soc, soc_weak, temp = f.xa["soc"][0], f.xw["soc"][0], f.T[:3].max()
+    why, end = pack._land(f, dt)
+    parts = pack.housing("stack", pack.PACKS, b["cells"], 1)
+    shield = parts.pop("shield for pilot and parachute")
+    return dict(design=tag, what=LAB[tag][0], minutes=b["minutes"], gross=b["gross"], packs=pack.PACKS, series=b["series"], cells=b["cells"], housing_kg=sum(parts.values()), shield_kg=shield,
+                hover_w=row["p_hover"][hot], cruise_w=row["p_cruise"][hot], cruise_s=cruise, wiring_mohm=1e3 * row["r_ext"][hot],
+                emergency_hover_w=row["p_hover"][out] * row["land"][out], emergency_cruise_w=row["p_divert"][out] * row["land"][out],
+                soc_average=soc, soc_weakest=soc_weak, temp_c=temp, ends=str(why[0]), v_touchdown=end["vlow"][0], i_max=end["i_max"][0], peak_c=end["peak"][0], soc_end=end["soc_land"][0])
+
+
+def loads():
+    """The load tables of LAB_TEST_REQUEST.md (about 40 s)."""
+    with ProcessPoolExecutor(min(WORKERS, 3), max_tasks_per_child=1) as ex:
+        res = list(ex.map(_loads, LAB))
+    save("loads.json", res)
+    for k in res[0]:
+        print(f"{k:20s}", *(f"{x[k]:>12.3f}" if isinstance(x[k], float) else f"{x[k]!s:>12.40s}" for x in res))
 
 
 def _all_cases(d):
@@ -594,5 +637,5 @@ def finalists():
 
 if __name__ == "__main__":
     {"fetch": cell.fetch, "validate": validate, "anchors": anchors, "size": size, "stress": stress, "finalists": finalists,
-     "cellmap": cellmap, "newcell": newcell, "options": options, "choices": choices, "budget": budget, "protect": protect, "wear": wear, "wear_fetch": ageing.fetch,
+     "cellmap": cellmap, "newcell": newcell, "options": options, "choices": choices, "budget": budget, "protect": protect, "loads": loads, "wear": wear, "wear_fetch": ageing.fetch,
      "loading_fit": loading_fit, "loading_test": loading_test}[sys.argv[1]](*(int(a) if a.isdigit() else a for a in sys.argv[2:]))

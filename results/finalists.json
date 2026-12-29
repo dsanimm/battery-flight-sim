@@ -8,7 +8,7 @@
   [
    "multicopter",
    "pilot 80 kg",
-   11.166666666666666
+   11.0
   ],
   [
    "multicopter",
@@ -98,7 +98,7 @@
   [
    "helicopter",
    "hot-spot fault fixed (70 C limit)",
-   5.0
+   4.833333333333333
   ],
   [
    "helicopter",

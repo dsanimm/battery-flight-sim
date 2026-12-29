@@ -42,8 +42,8 @@ PARTS = {
     "monitoring board, sense wires": ((0.4, 0.6, 1.0), "pack", ALL),            # ASSUMED
     "power cable, mounts": ((0.3, 0.55, 0.9), "pack", ALL),                     # ASSUMED
     "case": ((1.2, 1.8, 2.6), "surface", ALL),                                  # ASSUMED 0.8 mm carbon to 1 mm aluminium
-    # clamps the pouch cells at 0.21 MPa. CALCULATED: 1560 N on a stack; the side walls carry it at 5 MPa. 100 g = 4 mm aluminium plate, 1.5 mm bending
-    # allowance goes into the foam. Independent check: 2.8-11% of cell weight for stacks of 20 at 0.36 MPa (battery-energy-density, g6_pressure_mass)
+    # clamps the pouch cells at 0.21 MPa. CALCULATED: 1560 N on a stack; the side walls carry it at 5 MPa. 100 g = 4.9 mm aluminium plate, bends
+    # 0.05 mm. Independent check: 2.8-11% of cell weight for stacks of 20 at 0.36 MPa (battery-energy-density, g6_pressure_mass)
     "two end plates, foam": (tuple(2 * x + 0.01 for x in firecheck.STACK["plate"]), "stack", "stack"),
     # stops one burning cell spreading
     "aluminium block": ((12.0, 15.0, 20.0), "cell", "block"),                   # CALCULATED 12-16 g for 0.5-1.0 mm webs; NASA 19-cell block 20 g
@@ -69,17 +69,26 @@ SOAK_SHARE = 1.0                         # share of that heat capacity the cells
                                          # touches through 0.1 mm of air; a loose fit gives less. Only a test of the built module can tell.
 
 
+def heavy_stack():
+    """Switch this process to the fallback stack; every other part keeps its three values."""
+    firecheck.STACK.update(firecheck.HEAVY)
+    g = firecheck.stack_grams()
+    for part, k in (("aluminium fins", "fins"), ("aluminium side walls", "walls"), ("aerogel, mica paper", "insulation")):
+        PARTS[part] = (tuple(g[k]), "cell", "stack")
+    PARTS["two end plates, foam"] = (tuple(2 * x + 0.01 for x in firecheck.STACK["plate"]), "stack", "stack")
+
+
 def _stacks(cells):
     """Clamped stacks in one pack."""
     return np.ceil(cells / firecheck.STACK_CELLS - 1e-9)
 
 
-def _faces(cells, concept):
+def _faces(cells, concept, s=1):
     """Footprint and total surface in m2 of one flat pack: one layer of standing cells, 40 mm of vent space above them. Stacks stand side by side."""
     if concept == "stack":
-        n, st = _stacks(cells), firecheck.STACK
-        long = cells / n * (firecheck.CELL_PITCH + st["fin"][1] + st["gap"][1]) + 0.012
-        wide = n * (0.0603 + 2 * st["wall"][1] + 0.003)
+        n, st = _stacks(cells), {k: at(v, s, "overhead") for k, v in firecheck.STACK.items()}
+        long = firecheck.stack_length(np.ceil(cells / n), st["fin"], st["gap"], st["plate"]) + 0.002
+        wide = n * (0.0603 + 2 * st["wall"] + 0.003)
         return long * wide, 2 * long * wide + 2 * (long + wide) * 0.185  # 145 mm cell with tabs
     foot = cells * 0.866 * (PITCH_MM[concept] / 1e3) ** 2
     return foot, 2 * foot + 4 * np.sqrt(foot) * 0.11
@@ -87,7 +96,7 @@ def _faces(cells, concept):
 
 def housing(concept, packs, cells, s):
     """Mass of every part in kg for the whole aircraft."""
-    foot, surf = _faces(cells / packs, concept)
+    foot, surf = _faces(cells / packs, concept, s)
     size = dict(cell=cells / 1e3, pack=packs, stack=packs * _stacks(cells / packs), surface=packs * surf, footprint=packs * foot, aircraft=1.0)
     return {k: at(v, s, "overhead") * size[u] for k, (v, u, c) in PARTS.items() if concept in c.split()}
 
@@ -97,7 +106,7 @@ def housing_heat(concept, packs, cells, s):
     Sleeve: glass fibre and still air, so only the floor under the cell bases works, plus a little through the air above.
     Stack: fins and walls carry heat to the floor and the sides, half of the sides lined; nothing through the tab end. Metal and sleeves soak up heat."""
     parts, c_g = SOAK[concept]
-    foot, surf = _faces(cells / packs, concept)
+    foot, surf = _faces(cells / packs, concept, s)
     h = at(H_OUT, s, "ambient")
     lined = 1 / (1 / h + LINER_R)
     ua = {"block": surf * (h + lined) / 2, "sleeve": foot * h + foot / (1 / 8.0 + 1 / lined), "stack": foot * h + (surf - 2 * foot) * (h + lined) / 2}[concept]
@@ -243,16 +252,17 @@ def _land(b, dt):
     t_div, t_end = DETECT_S + DIVERT_S, np.where(e, DETECT_S + DIVERT_S + LANDING_S, np.where(r["goaround"], 2 * LANDING_S + GOAROUND_S, LANDING_S))
     why = np.full(n, "", dtype="<U8")
     log = dict(peak=b.T[:3].max(0), vlow=np.full(n, 9.0), i_max=np.zeros(n), soc_land=np.zeros(n))
-    for k in range(int(np.ceil(t_end.max() / dt))):
+    for k in range(int(np.ceil(t_end.max() / dt)) + 1):  # one step more than the flight: the voltage a step reports is the one at its start, so this gives touchdown
         t = k * dt
         r["soc_min"] = np.where(~e & (t >= LANDING_S), RESERVE_LAST, reserve)
         w, o = b.step(np.where(e & (t >= DETECT_S) & (t < t_div), r["p_divert"], r["p_hover"]) * r["land"], dt)
         use = (why == "") & (t < t_end)
+        down = (why == "") & (t >= t_end) & (t < t_end + dt)
         log["soc_land"] = np.where(e & use | (t < LANDING_S), o["soc"], log["soc_land"])
         log["peak"] = np.where(use, np.maximum(log["peak"], o["hot"]), log["peak"])
-        log["vlow"], log["i_max"] = np.where(use, np.fmin(log["vlow"], o["V"]), log["vlow"]), np.where(use, np.maximum(log["i_max"], o["I"]), log["i_max"])
-        why = np.where(use, w, why)
-        if ((why != "") | (t + dt >= t_end)).all():
+        log["vlow"], log["i_max"] = np.where(use | down, np.fmin(log["vlow"], o["V"]), log["vlow"]), np.where(use, np.maximum(log["i_max"], o["I"]), log["i_max"])
+        why = np.where(use | (down & (w == "voltage")), w, why)
+        if ((why != "") | (t >= t_end)).all():
             break
     return why, log
 

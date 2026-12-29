@@ -2,8 +2,8 @@
 
 Status: 2026-12-30, branch `perf/flight-time`, not merged. User chose the Amprius SA88 cell on 2026-12-30, on condition that it passes a fire test before anyone flies on it. Its clamped, fire-protected
 housing is drawn part by part (`pack.PARTS`, concept "stack") and LAB_TEST_REQUEST.md is rewritten for it. Reference requirements unchanged: open multicopter, 95 kg pilot, parachute, landing
-place always within 3 minutes, retired at 90%, fire housing. Best calculated design: **31.2 min** nominal, 28.0 (19-35) over random airframes: six packs, four stacked rotor pairs, one pair in front.
-With two pairs in front and raised rear rotors 28.3; 24.7 (18-31).
+place always within 3 minutes, retired at 90%, fire housing. Best calculated design: **30.2 min** nominal, 27.2 (18-34) over random airframes: six packs, four stacked rotor pairs, one pair in front.
+With two pairs in front and raised rear rotors 26.7; 23.6 (17-31).
 
 ## Question
 Aircraft layout is a design variable: find what works best. Battery mass may grow; takeoff weight cap 280 kg (user decisions).
@@ -30,7 +30,7 @@ model without the wakes of the other rotors and is too optimistic: do not compar
 | SA88, six packs | 25.8 | 24.6 (20-28) | 43 |
 | SA88, rear rotors raised 0.6 m | 28.3 | 26.0 (21-31) | 59 |
 | **SA88, one pair in front** | **32.2** | 29.7 (24-34) | 83 |
-| same with 6:1 gears (no such drive found on sale) | 38.3 | 35.7 (32-40) | 96 |
+| same with 6:1 gears (no such drive found on sale) | 38.2 | 35.7 (32-40) | 96 |
 | SA88, open winged frame, four packs | 32.0 | 29.5 (19-39) | 70 |
 | same with gears | 37.0 | 33.1 (22-42) | 81 |
 Best design in numbers: 630 cells (105 in series, six packs of one string), battery 96 kg with housing, eight 2.01 m rotors, 44.2 kW hover, 25.2 kW at 18 m/s. Heat during the landing
@@ -42,25 +42,26 @@ Price of our own rules (nothing was changed): no parachute 36.5 | retired at 95%
 P60B reference without cooling or raised rotors: 8.5 | light pack without fire protection 20.3 | no parachute 12.0 | 80 kg pilot 14.7 | landing within 1 min 13.3.
 P60B housing budget (`run.py budget`): four packs, 20 min needs a housing of at most 0.217 at nominal heat loss to air (0.146 with none, 0.243 with the module's full loss); 25 min 0.114 (impossible, 0.157); 30 min impossible.
 
-## SA88 housing: clamped stacks (`run.py protect stack`, firecheck.py, results/protect.json)
-One pack = 102 cells in series, three clamped stacks of 34. Every cell: 0.3 mm aluminium fin, 2 mm aerogel, mica paper. Two 1.25 mm side walls carry the clamping force (1560 N) and spread the heat; two 100 g end plates.
-Nominal housing 34.1 kg for 60.3 kg of cells = 0.57 (light 0.36, heavy 0.93). Independent check: X-57 ratio 0.51 + 0.06 for the clamp. Largest parts: fins 5.1 kg, aerogel and mica 4.2, side walls 4.0, end plates 3.8,
-monitoring 3.6, cables 3.3, case 3.1, vents 2.4.
+## SA88 housing: clamped stacks (`run.py protect stack`, `run.py loads`, firecheck.py; results/protect.json, loads.json)
+One pack = 100 cells in series, three clamped stacks of 33-34. Every cell: 0.3 mm aluminium fin, 2.5 mm aerogel, 0.2 mm mica paper; the two outermost at each end 0.5 and 3 mm. Two 1.25 mm side walls carry the
+clamping force (1580 N) and spread the heat; two 100 g end plates. Nominal housing 35.3 kg for 59.1 kg of cells = 0.60 (light 0.36, heavy 0.97). Independent check: X-57 ratio 0.51 + 0.06 for the clamp.
+Largest parts: fins 5.0 kg, aerogel and mica 4.6, side walls 4.5, end plates 3.8, monitoring 3.6, case 3.3, cables 3.3, vents 2.4.
 | SA88, cooled, one pair in front | light parts | nominal | heavy parts |
 |---|---|---|---|
-| five packs | 31.7 | 29.2 | 23.3 |
-| **six packs** | 37.2 | **31.2** | 14.7 |
-| seven packs | 38.2 | 23.5 | no room |
-- Random airframes (96), six packs: 28.0 (19-35), 65 reach 25 min, 85 reach 20. Raised rear rotors: 24.7 (18-31), 45 and 81. Housing weight is now the main driver (rank correlation -0.81). The range is wider than with the
-  0.40-0.65 ratio because all parts are heavy or light together. If the drawing comes out heavy, go to five packs.
-- One change at a time: not cooled 31.0 | no heat soak 30.8 | no heat loss to air 31.2 | two pairs in front, not raised 26.5 | 0.1 V more voltage margin 29.3, 0.2 V 26.8 | worn resistance 1.5 times larger 28.7, with 0.2 V 24.8 |
-  pilot 105 kg 23.2 | 6:1 gears 36.8. The voltage of the worn cell after losing a pack now ends the flight (2.80 V, 57 degC), not heat.
-- Heat check (firecheck.py), REJECT-ONLY: one cell burns, the others only warm up. It is not a fire-spread simulator and proves nothing about safety. It ranks all ten Sandia stacks (3 Ah LCO pouches with and without metal plates)
-  in three groups as seen: no spread up to 184 degC, one more cell 200-215, all from 227. Limit used: 184. The 80% case, seen both ways, gives 214.
-- SA88 neighbours with nominal parts: 150 degC in the middle, 174 at the end of a stack, 179 with the burning cell's fin melted. Insulation without fins: 259 to 369, rejected. Metal plates alone, scaled by
-  Sandia's energy per heat capacity, would weigh about twice the cell.
-- NOT known, decisive: (1) the heat left in the body. Assumed 64% of the stored energy on Sandia's scale, from the peak temperature of ANOTHER Amprius cell under overcharge. If all of it stays (201-246 degC) the nominal housing
-  fails; one that passes (0.5 mm fins, 4 mm aerogel, 2 mm walls, 350 g plates) flies 23.5 min with five packs. (2) The start temperature: NASA's overcharged cells began at 52 and 86 degC. Test 2 measures both.
+| five packs | 31.5 | 28.8 | 21.8 |
+| **six packs** | 36.7 | **30.2** | 12.8 |
+| seven packs | 37.5 | 21.5 | no room |
+- Random airframes (96), six packs: 27.2 (18-34), 58 reach 25 min, 81 reach 20. Raised rear rotors: 23.6 (17-31), 44 and 76. Housing weight is now the main driver. If the drawing comes out heavy, go to five packs.
+- One change at a time: not cooled 30.2 | no heat soak 30.0 | no heat loss to air 30.3 | two pairs in front, not raised 25.8 | 0.1 V more voltage margin 28.3, 0.2 V 26.0 | worn resistance 1.5 times larger 27.8, with 0.2 V 23.8 |
+  pilot 105 kg 21.8 | 6:1 gears 36.3. The voltage of the worn cell at touchdown after losing a pack now ends the flight (2.81 V, 57 degC), not heat.
+- Heat check (firecheck.py), REJECT-ONLY: one cell burns, the others only warm up. It is not a fire-spread simulator and proves nothing about safety. It puts all ten Sandia stacks (3 Ah LCO pouches with and without metal
+  plates) in the groups seen: no spread up to 189 degC, spread from 204. Limit used: 184, fixed with an earlier version; NOT raised when the corrected version gave 189. The limit does not carry over to another chemistry.
+- SA88 neighbours, worst of all places for the fire to start, nominal parts: 178 degC (end cell). Insulation 2 mm gave 186 with the fire in the third cell: the earlier check looked only at the middle and the ends. At 0.07 W/m/K
+  instead of 0.045 in the hot aerogel 194: fails. Insulation without fins fails by far. Metal plates alone, scaled by Sandia's energy per heat capacity, would weigh about twice the cell.
+- NOT known, decisive: (1) heat left in the body, ASSUMED 81 kJ of 127. If all of it stays (245 degC) the nominal stack fails; the heavy one (`firecheck.HEAVY`: 0.5 mm fins, 4 mm aerogel, 2 mm walls, 350 g plates; 181 degC then)
+  flies 23.0 min with five packs. (2) The start temperature: NASA's overcharged cells began at 52 and 86 degC. Test 2 measures both.
+- Astra, review round 1 of this step: six findings, all confirmed and fixed: third-cell trigger; lab request could pass a pack above 60 degC or on another design's loads; voltage at touchdown checked one step early (all tables
+  rerun, at most -0.2 min); heavy parts used nominal sizes; Sandia inputs (45 kJ, larger plates); overlapping lab decisions.
 
 ## Step 2: two protected packs, part by part (`run.py protect`, results/protect.json)
 pack.PARTS lists every housing part once: ordinary, against spread from one cell, against a multi-cell fire. P60B, nominal airframe, corrected model:
@@ -91,7 +92,7 @@ P45B, four packs, cooled: block 11.7, sleeves 15.3.
 ## Relay: perf flight-time
 Status: COMPLETE (2026-12-30)
 Goal: most minutes in the air under the requirements above. "Correct" = no requirement, limit or own rule loosened, no rosier input without evidence. Win = 2% more nominal minutes.
-Model: claude-opus-5-6, one thread (R1), T3 thread of this project. Oracle: `pytest` (34 tests) plus `run.py stress`. The model is deterministic with a 10 s time step, so there is no timing noise.
+Model: claude-opus-5-6, one thread (R1), T3 thread of this project. Oracle: `pytest` (40 tests) plus `run.py stress`. The model is deterministic with a 10 s time step, so there is no timing noise.
 
 | step | class | multicopter, nominal min | note |
 |---|---|---|---|
@@ -129,7 +130,7 @@ Near-misses, each blocked by missing evidence, not by the model:
 - Hubs 1.2 D apart instead of 1.05: 34.0 min, but over gaps of 0.15-0.4 D inside the pairs 31.5-34.0 against 32.0-32.8 (mean +1.6%, below the 2% bar). NOT counted. A test of stacked pairs decides it.
 - Gears 6:1 (38.3): no geared drive with published weight and power found. Dead if it loses 8% of peak power.
 - Open winged frame (32.0; 37.0 geared): passes the old promotion gate, but 10 kg more frame gives 20.3 and 1.4 times heavier wings 18.5. No real aircraft behind its frame weight; up to 8 m wide.
-- Lighter pouch housing (0.36: 36.5): drawn since; light parts give 37.2, but fail the heat check at the stack ends. Tenpower 60XG: no data.
+- Lighter pouch housing (0.36: 36.5): drawn since; light parts give 36.7, but fail the heat check. Tenpower 60XG: no data.
 Stop checklist: P1 ladder used up, no new testable idea; P2 near-misses above retested on the final model; E2 non-wins since the last win: 10 (hubs 1.2, 1.4 and 1.55 D apart, 12 rotors, five and seven packs, raised
 rear rotors, taller stack, in-between headings, less drag). What limits the flight: heat of the worn, hot pack in the landing after a pack is lost
 and 3 min flown (48 degC after the 3 min, 59.9 at touchdown, limit 60).
@@ -241,8 +242,8 @@ Independent review (Astra) found the trim, rotor, heat, spread and helicopter dr
 - Rotor wakes: idealised thin sheets, checked on single rotors only. Stacked pairs and forward-flight control after a motor loss are untested. The random airframes keep the gap inside the pairs fixed.
 - SA88: maker's curves only; fire, wear and temperature behaviour ASSUMED. The housing exists on paper only.
 - Worn-cell voltage: the BattLab flight study (other machine; local copy ~/.t3/tools/agni-simulators/batlib/docs/flight/README.md) replayed VTC6 cells its model had not seen. Landing voltage was off by 97 and
-  197 mV rms on two old cells, and the limit came later in the model than in the test. Our own miss (-57 to +26 mV) is a fit residual at 90% capacity, so it does not refute this. Best design with
-  0.1 V more voltage margin 30.3 min, 0.2 V 27.8; 0.2 V and 1.5 times larger worn resistance 26.3. The voltage limit then ends the flight, not heat.
+  197 mV rms on two old cells, and the limit came later in the model than in the test. Our own miss (-57 to +26 mV) is a fit residual at 90% capacity, so it does not refute this. Effect on the
+  design: see the SA88 housing section.
 - Clamping: now in pack.PARTS, 6% of cell weight, inside the 2.8-11% that two designs give for stacks of 20 at 0.36 MPa (github.com/dsanimm/battery-energy-density, study/ideas100/measured/g6_pressure_mass/out.txt).
 - One real aircraft per layout sets the body. Jetson ONE has a parachute but its 55 kg may or may not include it; ASSUMED not. If it does, the multicopter flies longer.
 - The optimistic / nominal / pessimistic scenarios are illustrations, not limits. The optimistic 20 N.m/kg motor goes beyond the 18.0 on sale;
@@ -259,6 +260,6 @@ Independent review (Astra) found the trim, rotor, heat, spread and helicopter dr
 - Cold day not covered: the cell model is weak below 25 degC, so assume the pack is preheated.
 
 ## Next action
-User to decide: accept a rotor pair straight ahead of the pilot, or fall back to raised rear rotors (28.3 min). Both load profiles are in the lab request.
+User to decide: accept a rotor pair straight ahead of the pilot, or fall back to raised rear rotors (26.7 min). Both load profiles are in the lab request.
 Then: a dimensioned drawing of one pack with weights; ask Amprius the four questions in the lab request; send it to two laboratories. Cheapest decisive tests: test 2 (heat left in the body and start temperature of single
 clamped cells) and 1b (one aged SA88 on the emergency load); a small bench test of four stacked rotor pairs with one and two pairs in front.
