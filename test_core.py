@@ -235,3 +235,16 @@ def test_new_cell_brings_its_own_limits_and_leaves_no_trace():
     assert pack.CELL["i_max"] == 102.0 and pack.CELL["heat"] > 1.3 and pack.CELL["copper"] < 0.6
     pack.use("P45B")
     assert pack.CELL == dict(q=1.0, r=1.0, kg=cell.MASS_KG, i_max=45.0, heat=1.0, copper=1.0)
+
+
+def test_fixed_pitch_rotor_slows_down_as_nasa_measured():
+    """3DR SOLO rotor, 0.825 lb hover thrust at 5700 rpm: NASA measured 1.0 lb at the same speed in 6.1 m/s of wind."""
+    vtip, area = 5700 * np.pi / 30 * 0.127, np.pi * 0.127**2
+    for loading in (0.07, 0.09, 0.11):
+        extra = 1.0
+        for _ in range(60):  # hover speed at which this rotor would carry the larger thrust; slowing() then brings it back to 5700 rpm
+            up = vtip * extra**0.5
+            extra *= (vtip / (up * mission.slowing(up, loading, extra * 0.825 * 4.448 / (2 * 1.2 * area), 6.1, 0.0))) ** 1.0
+        assert 1.14 < extra < 1.26
+    m = mission.LAYOUTS["multicopter"]
+    assert mission.slowing(140.0, m["ct_sigma"], 45.0, 0.0, 0.0) == pytest.approx(1.0, abs=1e-6)

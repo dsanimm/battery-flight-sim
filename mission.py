@@ -29,6 +29,9 @@ GEAR_LOSS = (0.02, 0.03, 0.045)
 # nominal value here gives 74%, the pessimistic one is the old guess and gives 69%. Blind check: a real stacked pair (H15MD, set none of these)
 # uses 7-22% LESS than nominal and about what optimistic says. Bench tables flatter an installed rotor, so nominal was NOT moved to them.
 ROTOR_CD0 = (0.008, 0.010, 0.015)
+# Rotor wash pushing on arms and seat, share of thrust. NASA measured 5% on a quadcopter with thin arms and up to 15% with thick ones
+# (https://ntrs.nasa.gov/api/citations/20160007399/downloads/20160007399.pdf). Was 0 until 2026-12-29.
+DOWNLOAD = (0.02, 0.05, 0.08)
 CT_MAX = 0.0136                      # highest thrust coefficient among those propellers; it limits how slowly a rotor may turn
 # Weights below were grounded on 2026-12-23; sources and the aircraft check are in HANDOFF.md and `run.py anchors`.
 TORQUE_NM_KG = (20.0, 15.5, 13.0)    # bench tables at full throttle: T-Motor U15XXL PRO 18.0 / 15.5, U15XL PRO 15.1, U15XXL 15.0
@@ -136,14 +139,32 @@ def ideal_hover_w(m, area, rho=RHO0):
     return (m * G) ** 1.5 / np.sqrt(2 * rho * area)
 
 
-def rotor_shaft_w(L, m, area, v, rho, drag_n, kappa=None, vtip=None, cd0=None):
-    """Edgewise rotor: induced (Glauert) + profile + parasite. v=0 is hover."""
-    vtip, cd0 = vtip or L["vtip"], cd0 or L["cd0"][1]
-    T = np.hypot(m * G * (1 + L["download"]), drag_n)
+def rotor_shaft_w(L, m, area, v, rho, drag_n, kappa=None, vtip=None, cd0=None, download=None, slow=1.0):
+    """Edgewise rotor: induced (Glauert) + profile + parasite. v=0 is hover. slow = tip speed over hover tip speed at the same thrust."""
+    vtip, cd0 = (vtip or L["vtip"]) * slow, (cd0 or L["cd0"][1]) * _drag(L["ct_sigma"] / slow**2) / _drag(L["ct_sigma"])
+    T = np.hypot(m * G * (1 + (L["download"] if download is None else download)), drag_n)
     vh2 = T / (2 * rho * area)
     vi = np.sqrt(np.sqrt(v**4 / 4 + vh2**2) - v**2 / 2)
-    p0 = T * vtip * cd0 / (8 * L["ct_sigma"])
+    p0 = T * vtip * cd0 / (8 * L["ct_sigma"] / slow**2)
     return ((kappa or L["kappa"]) * T * vi + p0 * (1 + 4.65 * (v / vtip) ** 2) + drag_n * v) * (1 + L["tail"])
+
+
+def _drag(x):
+    """Blade drag at blade loading x over drag at 0.09: the usual helicopter polar 0.0087 - 0.0216 a + 0.4 a^2 at the mean blade angle a."""
+    f = lambda a: 0.0087 - 0.0216 * a + 0.4 * a * a
+    return f(6 * x / 5.7) / f(6 * 0.09 / 5.7)
+
+
+def slowing(vtip, loading, vh2, v, sin_a):
+    """Tip speed of a FIXED-PITCH rotor in forward flight over its hover tip speed, at the same thrust. Air coming from ahead meets less of the
+    rotor's own downwash, so the blades carry more and the rotor turns slower. Blade-element theory; it gives 17-22% more lift at
+    equal speed for the 3DR SOLO rotor at 6.1 m/s, NASA measured 21% (same report as DOWNLOAD)."""
+    v, half_a = np.asarray(v, float), 5.7 / 2
+    pitch = loading / half_a + np.sqrt(vh2) / vtip / 2
+    inflow = np.sqrt(np.sqrt(v**4 / 4 + vh2**2) - v**2 / 2) + v * sin_a
+    # loading / r^2 = half_a * (pitch * (1 + 1.5 v^2 / (r vtip)^2) - inflow / (2 r vtip)), a quadratic in r
+    a, b, c = half_a * pitch, half_a * inflow / vtip / 2, 1.5 * half_a * pitch * (v / vtip) ** 2 - loading
+    return (b + np.sqrt(b * b - 4 * a * c)) / (2 * a)
 
 
 def _geometry(d):
@@ -158,10 +179,18 @@ def _geometry(d):
     return area, ring, 2 * ring + D
 
 
-def _shaft(d, s, v, rho, drag_n):
+def _shaft(d, s, v, rho, drag_n, slow=1.0):
     L = LAYOUTS[d["layout"]]
     return rotor_shaft_w(L, d["gross"], _geometry(d)[0], v, rho, drag_n, L["kappa"] * (at(COAX, s, "coax") if d["rotors"] == "coax" else 1.0),
-                         d.get("vtip"), at(L["cd0"], s, "rotor_cd0"))
+                         d.get("vtip"), at(L["cd0"], s, "rotor_cd0"), at(DOWNLOAD, s, "download") if d["layout"] == "multicopter" else None, slow)
+
+
+def _slowing(d, s, v, rho, drag_n):
+    """The same for a whole multicopter; helicopters hold their rotor speed and the winged layout cruises on its wings."""
+    if d["layout"] != "multicopter":
+        return 1.0
+    W = d["gross"] * G * (1 + at(DOWNLOAD, s, "download"))
+    return slowing(d.get("vtip", LAYOUTS["multicopter"]["vtip"]), LAYOUTS["multicopter"]["ct_sigma"], W / (2 * rho * _geometry(d)[0]), v, drag_n / W)
 
 
 def _kind(d):
@@ -182,11 +211,12 @@ def _motor(d, s):
     return kg, max(p1 / at(ESC_W_KG, s, "esc"), at(ESC_MIN_KG, s, "esc")), omega, peak, box, p1
 
 
-def _losses(d, s, shaft):
+def _losses(d, s, shaft, slow=1.0):
     """Losses of all direct or geared motors, W: the part that grows with torque squared, and the part that only depends on speed."""
     kg, _, omega, _, _, p1 = _motor(d, s)
+    omega = omega * slow
     g = d.get("gear", 1.0)
-    turning = at(IRON, s, "iron") * kg * g * omega + (at(GEAR_LOSS, s, "gear_loss") * p1 if g > 1 else 0.0)
+    turning = at(IRON, s, "iron") * kg * g * omega + (at(GEAR_LOSS, s, "gear_loss") * p1 * slow if g > 1 else 0.0)
     return d["n"] * at(COPPER, s, "copper") * kg ** (-5 / 3) * (shaft / d["n"] / omega / g) ** 2, d["n"] * turning
 
 
@@ -203,7 +233,7 @@ def failure_factor(d, s):
 def powers(d, s, rho=RHO0):
     """Electrical W for hover, best loiter and best range of design d."""
     L, eta, m = LAYOUTS[d["layout"]], at(ETA_ELEC, s, "eta"), d["gross"]
-    elec = (lambda P: P / eta) if d["layout"] == "helicopter" else (lambda P: P + sum(_losses(d, s, P)))
+    elec = (lambda P, slow=1.0: P / eta) if d["layout"] == "helicopter" else (lambda P, slow=1.0: P + sum(_losses(d, s, P, slow)))
     hover = elec(_shaft(d, s, 0.0, rho, 0.0))
     v = np.arange(6.0, 45.0, 1.0)
     q = 0.5 * rho * v**2
@@ -213,7 +243,9 @@ def powers(d, s, rho=RHO0):
         drag = q * (at(area_m2, s, "drag:" + d["layout"]) + S * WING["cd0"]) + W**2 / (q * np.pi * d["span"] ** 2 * WING["oswald"])
         p = np.where(W / (q * S) <= WING["cl_max"], drag * v / WING["eta_prop"] / eta, np.inf)
     else:
-        p = elec(_shaft(d, s, v, rho, q * at(L["drag_area"], s, "drag:" + d["layout"])))
+        drag = q * at(L["drag_area"], s, "drag:" + d["layout"])
+        slow = _slowing(d, s, v, rho, drag)
+        p = elec(_shaft(d, s, v, rho, drag, slow), slow)
     i, j = int(np.argmin(p)), int(np.argmin(p / v))
     return dict(hover=hover, loiter=p[i], v_loiter=v[i], cruise=p[j], v_cruise=v[j], v=v, p=p)
 

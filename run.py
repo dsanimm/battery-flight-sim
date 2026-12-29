@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -286,6 +287,8 @@ CHOICES = {  # each differs from the agreed design in one thing: open multicopte
     "80 kg pilot": dict(pilot=80.0), "land within 1 min": dict(divert=60.0), "land at once": dict(divert=0.0),
     "pack cooled to 25 C before flight": dict(precool=25.0), "eight packs": dict(packs=8), "open winged frame": dict(wing="open"),
     **{f"{n} packs, cooled{t}": dict(packs=p, precool=25.0) | x for n, p in (("five", 5), ("six", 6), ("seven", 7)) for t, x in (("", {}), (", geared", dict(gears=(5.0, 6.0))))},
+    **{f"open winged frame, {n} packs, cooled{t}": dict(wing="open", packs=p, precool=25.0) | x for n, p in (("four", 4), ("five", 5))
+       for t, x in (("", {}), (", geared", dict(gears=(5.0, 6.0))))},
     "open winged frame, cooled pack": dict(wing="open", precool=25.0), "eight packs, cooled": dict(packs=8, precool=25.0),
     **{f"{h}, {n} packs{t}": dict(housing=h, packs=p) | x for h in pack.CONCEPTS for n, p in (("four", 4), ("eight", 8))
        for t, x in (("", {}), (", cooled", dict(precool=25.0)), (", cooled, geared", dict(precool=25.0, gears=(5.0, 6.0))))},
@@ -448,7 +451,7 @@ def _uncertain(job):
     pack.use(name, retire, wear=wear)
     keys = ["eta", "torque", "esc", "boom", "wing", "rotor", "drive", "overhead", "wiring", "ambient"]
     keys += [f"{k}:{lay}" for k in ("body", "drag") for lay in mission.LAYOUTS]
-    keys += ["prop", "systems"] + [f"{k}:{lay}" for k in ("empty", "remove") for lay in mission.LAYOUTS] + ["coax", "open_wing", "packs", "rotor_cd0", "copper", "iron", "gear_kg", "gear_loss"]  # appended so that earlier parameters keep the values of earlier runs
+    keys += ["prop", "systems"] + [f"{k}:{lay}" for k in ("empty", "remove") for lay in mission.LAYOUTS] + ["coax", "open_wing", "packs", "rotor_cd0", "copper", "iron", "gear_kg", "gear_loss", "download"]  # appended so that earlier parameters keep the values of earlier runs
     items, tag, worlds = [], [], []
     for n, seed in enumerate(seeds):
         rng = np.random.default_rng(seed)
@@ -532,7 +535,7 @@ def _dfn(lay):
 
 def stress(gross=280, worlds=96, name=REF[0], retire=REF[1], wear="measured", choice="agreed design"):
     t0 = time.perf_counter()
-    with ProcessPoolExecutor(12, max_tasks_per_child=1) as ex:
+    with ProcessPoolExecutor(int(os.environ.get("WORKERS", 6)), max_tasks_per_child=1) as ex:
         w = [ex.submit(_uncertain, (range(i, i + 8), gross, name, retire, wear, CHOICES[choice])) for i in range(0, worlds, 8)]
         w = [x for j in w for x in j.result()]
     M = np.array([[x["minutes"][lay] for lay in mission.LAYOUTS] for x in w])
