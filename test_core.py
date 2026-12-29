@@ -292,3 +292,14 @@ def test_filter_keeps_a_cooled_design_beside_an_equal_uncooled_one():
 def test_a_gearbox_costs_power_in_winged_cruise_too():
     d = dict(layout="winged", gross=280, D=1.5, rotors="flat", n=8, span=8.0, wing_area=14.0, trim="peak", vtip=120.0, motor=1.0)
     assert mission.powers(d | dict(gear=6.0), 1)["loiter"] > mission.powers(d | dict(gear=1.0), 1)["loiter"] + 1000
+
+
+def test_wakes_agree_with_dlr_wind_tunnel():
+    """Signs only: DLR quadrotor thrust, rotor planes tilted 10 deg forward, induced over free-stream speed about 0.23 (elib.dlr.de/207785 and /223961)."""
+    def factor(heading, spacing, up=0.0):
+        slope, table = mission._wake_table(4, False, heading, up, 0.25, spacing)
+        return float(np.interp(1.5 * 0.23 + np.tan(np.radians(10)), slope, table))
+    assert factor("corner", 1.2) < 1.0 < factor("edge", 1.2)                       # one arm in front gains, two lose
+    assert factor("edge", 1.2, 0.38) < factor("edge", 1.2)                         # raised rear rotors help two in front
+    assert factor("corner", 1.2, 0.38) > factor("corner", 1.2)                     # and hurt one in front
+    assert factor("corner", 1.2) < factor("corner", 1.05) < factor("corner", 0.96)  # wider is better up to 1.2 D (DLR: worse again beyond; the theory misses that)

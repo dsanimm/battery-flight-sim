@@ -166,13 +166,19 @@ def _drag(x):
 # battery) then flies 19 min in the model; its maker says about 20 and flew 17.7 km at 60 km/h. DJI drones publish a cruise-to-hover power ratio of 0.86-1.00
 # where the theory gives 0.68-0.78 (stacked cargo drones FlyCart 30 and 100 are the worst), hence the long upper end.
 CRUISE_EXTRA = (1.0, 1.10, 1.30)
-HEADING = "edge"                     # which way a multicopter flies: "edge" = two arms in front (every one on sale), "corner" = one arm in front
+# Which way a multicopter flies: "edge" = two arms in front (every one on sale), "corner" = one arm in front. DLR wind tunnel, four single rotors
+# (elib.dlr.de/207785, /223961), never used to set anything here: one arm in front makes up to 5% MORE thrust than four rotors alone, best at a hub spacing of
+# 1.2 D; two in front lose thrust at every spacing; raising the rear rotors helps two in front and hurts one in front. This wake theory gives the same signs,
+# with smaller gains for one arm in front (1% against 5% at 1.2 D). It misses two things: DLR's loss for two arms in front at 0.96 D, and the decline
+# of one arm in front beyond 1.2 D.
+HEADING = "edge"
 REAR_UP = 0.0                        # height of the rearmost rotors above the front ones over rotor diameter, so that they miss the front wake
+SPACING = 1.05                       # distance between neighbouring rotor hubs over rotor diameter; the outside width stays inside MAX_WIDTH_M
 COAX_GAP = 0.25                      # vertical distance inside a stacked pair over rotor diameter; ASSUMED
 
 
 @lru_cache(maxsize=None)
-def _wake_table(arms, stacked, heading, rear_up=0.0, gap=0.25):
+def _wake_table(arms, stacked, heading, rear_up=0.0, gap=0.25, spacing=1.05):
     """Cruise induced power over that of the same rotors flying alone, against the slope at which the wake sinks (0 to 1.5).
 
     Far-wake wing theory (Munk): fore-and-aft distance does not matter, only sideways and vertical distance to the other wakes. Elliptic loading."""
@@ -183,7 +189,7 @@ def _wake_table(arms, stacked, heading, rear_up=0.0, gap=0.25):
         Z = (u + y) + 1j * (abs(z) + 1e-9)
         return float((w * np.real(1 - Z / (np.sqrt(Z - 0.5) * np.sqrt(Z + 0.5)))).sum())
 
-    ring = 1.05 / (2 * np.sin(np.pi / arms))
+    ring = spacing / (2 * np.sin(np.pi / arms))
     a = 2 * np.pi * np.arange(arms) / arms + (np.pi / arms if heading == "edge" else 0.0)
     front = np.cos(a).max()
     at_ = [(ring * np.cos(x), ring * np.sin(x), k * gap + rear_up * (1 - np.cos(x) / front) / 2) for x in a for k in range(2 if stacked else 1)]
@@ -197,7 +203,7 @@ def wake_factor(d, v, vh2, lean, hover):
         return hover
     v = np.asarray(v, float)
     vi = np.sqrt(np.sqrt(v**4 / 4 + vh2**2) - v**2 / 2)
-    slope, table = _wake_table(d["n"] // 2 if d["rotors"] == "coax" else d["n"], d["rotors"] == "coax", HEADING, REAR_UP, COAX_GAP)
+    slope, table = _wake_table(d["n"] // 2 if d["rotors"] == "coax" else d["n"], d["rotors"] == "coax", HEADING, REAR_UP, COAX_GAP, SPACING)
     flat = v**2 / (v**2 + vi**2)
     return hover + flat * (np.interp(1.5 * vi / np.maximum(v, 1.0) + lean, slope, table) - hover)
 
@@ -222,7 +228,7 @@ def _geometry(d):
     if d["layout"] == "helicopter":
         return area, 0.0, D
     m = n // 2 if d["rotors"] == "coax" else n
-    ring = 1.05 * D / (2 * np.sin(np.pi / m))
+    ring = SPACING * D / (2 * np.sin(np.pi / m))
     return area, ring, 2 * ring + D
 
 
@@ -371,7 +377,7 @@ def candidates(gross_list):
     out = []
     for g in gross_list:
         for r, n in ((r, n) for r in ("flat", "coax") for n in ROTORS):
-            ring = 1.05 / np.sin(np.pi / (n // 2 if r == "coax" else n))
+            ring = SPACING / np.sin(np.pi / (n // 2 if r == "coax" else n))
             top = MAX_WIDTH_M["multicopter"] / (1 + ring)          # largest rotor inside the width limit
             for D in top * np.array([1.0, 0.95, 0.9, 0.85, 0.8, 0.7, 0.6]):
                 for trim in TRIMS:

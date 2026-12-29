@@ -288,8 +288,13 @@ CHOICES = {  # each differs from the agreed design in one thing: open multicopte
     "pack cooled to 25 C before flight": dict(precool=25.0), "eight packs": dict(packs=8), "open winged frame": dict(wing="open"),
     **{f"{n} packs, cooled{t}": dict(packs=p, precool=25.0) | x for n, p in (("five", 5), ("six", 6), ("seven", 7))
        for t, x in (("", {}), (", rear rotors raised", dict(rear_up=0.3)), (", corner first", dict(heading="corner")),
+                    (", corner first, geared", dict(heading="corner", gears=(5.0, 6.0))),
                     (", geared", dict(gears=(5.0, 6.0))), (", rear rotors raised, geared", dict(rear_up=0.3, gears=(5.0, 6.0))))},
     "sleeve, four packs, cooled, rear rotors raised": dict(housing="sleeve", packs=4, precool=25.0, rear_up=0.3),
+    "sleeve, four packs, cooled, corner first": dict(housing="sleeve", packs=4, precool=25.0, heading="corner"),
+    # 1.2 instead of 1.05 rotor diameters between hubs, and the ASSUMED gap inside a stacked pair: the gain from wider spacing does not survive other gaps
+    **{f"six packs, cooled, corner first, {sp} apart, gap {g}": dict(packs=6, precool=25.0, heading="corner", spacing=sp, gap=g)
+       for sp in (1.05, 1.2) for g in (0.15, 0.2, 0.25, 0.3, 0.4)},
     **{f"open winged frame, {n} packs, cooled{t}": dict(wing="open", packs=p, precool=25.0) | x for n, p in (("four", 4), ("five", 5))
        for t, x in (("", {}), (", geared", dict(gears=(5.0, 6.0))))},
     "open winged frame, cooled pack": dict(wing="open", precool=25.0), "eight packs, cooled": dict(packs=8, precool=25.0),
@@ -304,7 +309,8 @@ def _set(c):
     pack.OVERHEAD, pack.PACKS, pack.DIVERT_S = pack.OVERHEADS[c.pop("pack", "contained")], c.pop("packs", 4), c.pop("divert", pack.DIVERT_S)
     pack.PRECOOL_C, pack.HOUSING = c.pop("precool", 99.0), c.pop("housing", None)
     mission.GEARS = c.pop("gears", (1.0,))
-    mission.HEADING, mission.REAR_UP = c.pop("heading", "edge"), c.pop("rear_up", 0.0)
+    mission.HEADING, mission.REAR_UP, mission.SPACING = c.pop("heading", "edge"), c.pop("rear_up", 0.0), c.pop("spacing", 1.05)
+    mission.COAX_GAP = c.pop("gap", 0.25)
     mission.PILOT_KG = (c.pop("pilot", mission.PILOT_KG[1]),) * 3
     mission.CHOICE.update(c)
 
