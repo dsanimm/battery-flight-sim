@@ -62,7 +62,7 @@ BODY_FROM = {
     # Jetson ONE: 55 kg without batteries, 210 kg takeoff, open aluminium frame; 1.2 m rotors are a guess.
     # It has a parachute, but whether the 55 kg includes it is not published; ASSUMED not (if it does, +5 min nominal at P60B, 90%)
     "multicopter": dict(empty=(53.0, 55.0, 60.0), remove=dict(), parts=("systems", "rotor", "drive", "booms"),
-                        d=dict(layout="multicopter", gross=210, D=1.2, rotors="coax", n=8, span=0.0, wing_area=0.0, trim="power")),
+                        d=dict(layout="multicopter", gross=210, D=1.2, rotors="coax", n=8, span=0.0, wing_area=0.0, trim="power", spacing=1.05)),
     # Pivotal Helix: 158 kg with an 8 kWh battery (180-215 Wh/kg), 258 kg takeoff, closed carbon shell, parachute, emergency floats on the
     # wings (mass ASSUMED), motors reported at about 4 lb each
     "winged": dict(empty=(114.0, 118.0, 121.0), remove=dict(parachute=(9.5,) * 3, floats=(10.0, 5.0, 0.0)), motors_kg=14.5,
@@ -168,9 +168,9 @@ def _drag(x):
 CRUISE_EXTRA = (1.0, 1.10, 1.30)
 # Which way a multicopter flies: "edge" = two arms in front (every one on sale), "corner" = one arm in front. DLR wind tunnel, four single rotors
 # (elib.dlr.de/207785, /223961), never used to set anything here: one arm in front makes up to 5% MORE thrust than four rotors alone, best at a hub spacing of
-# 1.2 D; two in front lose thrust at every spacing; raising the rear rotors helps two in front and hurts one in front. This wake theory gives the same signs,
-# with smaller gains for one arm in front (1% against 5% at 1.2 D). It misses two things: DLR's loss for two arms in front at 0.96 D, and the decline
-# of one arm in front beyond 1.2 D.
+# 1.2 D; two in front lose thrust at every spacing; raising the rear rotors helps two in front, raising the last one hurts one in front. In DLR's
+# conditions this theory agrees at 1.2 D (gain 1% against 5%) but NOT at 0.96-1.05 D, where it favours two in front. So DLR supports the choice, not the size
+# of our gain, which is theory for stacked pairs.
 HEADING = "edge"
 REAR_UP = 0.0                        # height of the rearmost rotors above the front ones over rotor diameter, so that they miss the front wake
 SPACING = 1.05                       # distance between neighbouring rotor hubs over rotor diameter; the outside width stays inside MAX_WIDTH_M
@@ -185,16 +185,16 @@ def _wake_table(arms, stacked, heading, rear_up=0.0, gap=0.25, spacing=1.05):
     t = (np.arange(200) + 0.5) / 200 * np.pi
     u, w = 0.5 * np.cos(t), np.sin(t) ** 2 / (np.sin(t) ** 2).sum()
 
-    def felt(y, z):  # share of a rotor's own downwash that an equal rotor y sideways and z above or below its wake feels
-        Z = (u + y) + 1j * (abs(z) + 1e-9)
-        return float((w * np.real(1 - Z / (np.sqrt(Z - 0.5) * np.sqrt(Z + 0.5)))).sum())
+    def felt(y, z):  # share of a rotor's own downwash that an equal rotor y sideways and z above or below its wake feels, one value per z
+        Z = (u + y) + 1j * (np.abs(z)[:, None] + 1e-9)
+        return np.real(1 - Z / (np.sqrt(Z - 0.5) * np.sqrt(Z + 0.5))) @ w
 
     ring = spacing / (2 * np.sin(np.pi / arms))
     a = 2 * np.pi * np.arange(arms) / arms + (np.pi / arms if heading == "edge" else 0.0)
     front = np.cos(a).max()
     at_ = [(ring * np.cos(x), ring * np.sin(x), k * gap + rear_up * (1 - np.cos(x) / front) / 2) for x in a for k in range(2 if stacked else 1)]
-    slopes = np.linspace(0, 1.5, 31)
-    return slopes, np.array([sum(1.0 if p is q else felt(p[1] - q[1], p[2] - q[2] + (q[0] - p[0]) * g) for p in at_ for q in at_) / len(at_) for g in slopes])
+    slopes = np.linspace(0, 1.5, 601)  # 31 points cut the corners of the curve and gave the best design 20 s too much
+    return slopes, 1 + sum(felt(p[1] - q[1], p[2] - q[2] + (q[0] - p[0]) * slopes) for p in at_ for q in at_ if p is not q) / len(at_)
 
 
 def wake_factor(d, v, vh2, lean, hover):
@@ -228,7 +228,7 @@ def _geometry(d):
     if d["layout"] == "helicopter":
         return area, 0.0, D
     m = n // 2 if d["rotors"] == "coax" else n
-    ring = SPACING * D / (2 * np.sin(np.pi / m))
+    ring = d.get("spacing", SPACING) * D / (2 * np.sin(np.pi / m))
     return area, ring, 2 * ring + D
 
 
@@ -299,7 +299,7 @@ def powers(d, s, rho=RHO0):
         gear = d["n"] * at(GEAR_LOSS, s, "gear_loss") * _motor(d, s)[5] * WING_CRUISE_RPM if d.get("gear", 1.0) > 1 else 0.0
         p = np.where(W / (q * S) <= at(CL_FLIGHT, s, "cl_flight"), (drag * v / WING["eta_prop"] + gear) / eta, np.inf)
     else:
-        drag = q * (at(L["drag_area"], s, "drag:" + d["layout"]) + RAISED_DRAG * REAR_UP * d["D"])
+        drag = q * (at(L["drag_area"], s, "drag:" + d["layout"]) + (RAISED_DRAG * REAR_UP * d["D"] if d["layout"] == "multicopter" else 0.0))
         slow = _slowing(d, s, v, rho, drag)
         p = elec(_shaft(d, s, v, rho, drag, slow) * (at(CRUISE_EXTRA, s, "cruise_extra") if d["layout"] == "multicopter" else 1.0), slow)
     i, j = int(np.argmin(p)), int(np.argmin(p / v))

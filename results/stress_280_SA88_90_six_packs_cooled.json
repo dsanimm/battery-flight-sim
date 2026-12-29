@@ -14,7 +14,7 @@
   "minutes": {
    "multicopter": {
     "p10": 20.166666666666668,
-    "p50": 24.5,
+    "p50": 24.583333333333336,
     "p90": 27.833333333333332
    },
    "helicopter": {
@@ -38,19 +38,19 @@
   "multicopter": [
    [
     "cruise_extra",
-    -0.5189229517091698
+    -0.5139446554530657
    ],
    [
     "drag:multicopter",
-    -0.4450623982637005
+    -0.44872490504612045
    ],
    [
     "rotor_cd0",
-    -0.43471242539338034
+    -0.4398128052088985
    ],
    [
     "overhead",
-    -0.39909115572436243
+    -0.3980873575691807
    ]
   ],
   "helicopter": [
@@ -224,7 +224,7 @@
     "cruise_extra": 0.9017121466139141
    },
    "minutes": {
-    "multicopter": 26.5,
+    "multicopter": 26.333333333333332,
     "helicopter": 24.333333333333332,
     "winged": 0.0
    }
@@ -1236,7 +1236,7 @@
     "cruise_extra": 1.2602317090759172
    },
    "minutes": {
-    "multicopter": 27.666666666666668,
+    "multicopter": 27.833333333333332,
     "helicopter": 0.0,
     "winged": 0.0
    }
@@ -2018,7 +2018,7 @@
     "cruise_extra": 1.0690230964156013
    },
    "minutes": {
-    "multicopter": 22.5,
+    "multicopter": 22.333333333333332,
     "helicopter": 0.0,
     "winged": 0.0
    }
@@ -3352,7 +3352,7 @@
     "cruise_extra": 1.7683003350464108
    },
    "minutes": {
-    "multicopter": 24.5,
+    "multicopter": 24.666666666666668,
     "helicopter": 28.5,
     "winged": 0.0
    }
@@ -3536,7 +3536,7 @@
     "cruise_extra": 1.80486170058853
    },
    "minutes": {
-    "multicopter": 16.666666666666668,
+    "multicopter": 16.5,
     "helicopter": 0.0,
     "winged": 0.0
    }

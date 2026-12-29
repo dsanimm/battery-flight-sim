@@ -33,7 +33,7 @@
   [
    "multicopter",
    "half the hover time",
-   11.833333333333334
+   11.666666666666666
   ],
   [
    "multicopter",
@@ -169,10 +169,10 @@
  "dfn": {
   "multicopter": {
    "completed": 1.0,
-   "rms_mV": 7.765031761286421,
-   "vmin_ecm": 3.316663359931341,
-   "vmin_dfn": 3.30637307910871,
-   "ce_min": 649.2401602192826
+   "rms_mV": 7.765636244070329,
+   "vmin_ecm": 3.3166424234268765,
+   "vmin_dfn": 3.3063436380037863,
+   "ce_min": 649.2443706142179
   },
   "helicopter": {
    "completed": 1.0,

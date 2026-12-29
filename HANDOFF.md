@@ -1,9 +1,9 @@
 # Handoff
 
-Status: flight-time campaign (branch `perf/flight-time`) complete, 2026-12-29; not merged. Reference requirements unchanged: open multicopter, 95 kg pilot, parachute, landing
-place always within 3 minutes, retired at 90%, fire housing. Best calculated design: **32.5 min** nominal, 29.7 (24-34) over random airframes: Amprius SA88 cells in six packs, four stacked rotor
+Status: flight-time campaign (branch `perf/flight-time`) complete, 2026-12-30; not merged. Reference requirements unchanged: open multicopter, 95 kg pilot, parachute, landing
+place always within 3 minutes, retired at 90%, fire housing. Best calculated design: **32.2 min** nominal, 29.7 (24-34) over random airframes: Amprius SA88 cells in six packs, four stacked rotor
 pairs, flown with one pair in front instead of two. The step 2 design (P60B, sleeves, two pairs in front) is 15.3 min on the corrected model, not 23.5.
-LAB_TEST_REQUEST.md is ON HOLD: it describes the old design and loads.
+Not in that figure: clamping the pouch cells (30.3-30.8 min with 3-6% of cell weight, see Weak points). LAB_TEST_REQUEST.md is ON HOLD: it describes the old design and loads.
 
 ## Question
 Aircraft layout is a design variable: find what works best. Battery mass may grow; takeoff weight cap 280 kg (user decisions).
@@ -26,21 +26,21 @@ model without the wakes of the other rotors and is too optimistic: do not compar
 | design | nominal | random airframes | reach 25 min |
 |---|---|---|---|
 | P60B, four sleeve packs (step 2) | 15.3 | 14.2 (10-18) | 0 of 96 |
-| same, one pair in front | 20.5 | 18.3 (14-22) | 0 |
-| SA88, six packs | 25.8 | 24.5 (20-28) | 43 |
+| same, one pair in front | 20.2 | 18.3 (14-22) | 0 |
+| SA88, six packs | 25.8 | 24.6 (20-28) | 43 |
 | SA88, rear rotors raised 0.6 m | 28.3 | 26.0 (21-31) | 59 |
-| **SA88, one pair in front** | **32.5** | 29.7 (24-34) | 83 |
+| **SA88, one pair in front** | **32.2** | 29.7 (24-34) | 83 |
 | same with 6:1 gears (no such drive found on sale) | 38.3 | 35.7 (32-40) | 96 |
 | SA88, open winged frame, four packs | 32.0 | 29.5 (19-39) | 70 |
 | same with gears | 37.0 | 33.1 (22-42) | 81 |
-Best design in numbers: 630 cells (105 in series, six packs of one string), battery 96 kg with housing, eight 2.01 m rotors, 44.2 kW hover, 25.2 kW at 18 m/s. Heat after losing a pack ends the
-flight. The helicopter cannot fly in 54% of airframes with SA88, the closed winged design in 100%.
+Best design in numbers: 630 cells (105 in series, six packs of one string), battery 96 kg with housing, eight 2.01 m rotors, 44.2 kW hover, 25.2 kW at 18 m/s. Heat during the landing
+after losing a pack ends the flight. The helicopter cannot fly in 54% of airframes with SA88, the closed winged design in 100%.
 
-Best design, one change at a time (nominal): housing 0.36 instead of 0.51 kg per kg 36.7, 0.65 26.8, 0.80 (five packs) 23.5 | cruise power +0%
-instead of +10% 36.5, +30% 25.5 | worn resistance growth 1.5 times larger 28.5 | not cooled before flight 31.2 | pilot 105 kg 24.5 | gap inside the stacked pairs 0.15-0.4 instead of 0.25 rotor diameters 32.0-32.8.
-Price of our own rules (nothing was changed): no parachute 36.5 | retired at 95% 35.0 | 60 s instead of 120 s of landing hover 33.6 | 6 m wide instead of 5 m 33.0.
+Best design, one change at a time (nominal): housing 0.36 instead of 0.51 kg per kg 36.5, 0.65 26.8, 0.80 (five packs) 23.3 | cruise power +0%
+instead of +10% 36.5, +30% 25.5 | worn resistance growth 1.5 times larger 28.2 | not cooled before flight 31.0 | pilot 105 kg 24.5 | gap inside the stacked pairs 0.15-0.4 instead of 0.25 rotor diameters 32.0-32.8.
+Price of our own rules (nothing was changed): no parachute 36.5 | retired at 95% 34.7 | 60 s instead of 120 s of landing hover 33.4 | 6 m wide instead of 5 m 33.0.
 P60B reference without cooling or raised rotors: 8.5 | light pack without fire protection 20.3 | no parachute 12.0 | 80 kg pilot 14.7 | landing within 1 min 13.3.
-P60B housing budget (`run.py budget`): 20 min needs a housing of at most 0.22 with four packs (13.5-21 kg); 25 min only 0.11-0.16; 30 min impossible.
+P60B housing budget (`run.py budget`): four packs, 20 min needs a housing of at most 0.217 at nominal heat loss to air (0.146 with none, 0.243 with the module's full loss); 25 min 0.114 (impossible, 0.157); 30 min impossible.
 
 ## Step 2: two protected packs, part by part (`run.py protect`, results/protect.json)
 pack.PARTS lists every housing part once: ordinary, against spread from one cell, against a multi-cell fire. P60B, nominal airframe, corrected model:
@@ -52,11 +52,11 @@ pack.PARTS lists every housing part once: ordinary, against spread from one cell
 | sleeves | 8 | 30.5 | 12.8 | 15.5 | 18.3 - 9.2 |
 P45B, four packs, cooled: block 11.7, sleeves 15.3.
 - These housings are for round cells. No housing for a flat pouch cell has been drawn up; the SA88 figures use the overhead ratio 0.40/0.51/0.65 of a real contained pack.
-- The bullets below were found on the old cruise model; their minutes are outdated, the ranking of the two concepts is not.
+- Minutes in the bullets below come from the old cruise model unless marked; the ranking of the two concepts still holds.
 - Gate (fixed before the run): both concepts miss 25 min with nominal parts, so 25 min is dropped. Eight packs do not pay: every pack needs its own
   case, vent and electronics, and losing a motor binds instead.
-- One change at a time, four packs, cooled (block / sleeves): half the heat soak 20.0 / 22.8; none 19.2 / 22.2; no heat loss to air 20.7 / 23.2;
-  take-off wear all flight 19.8 / 22.2; block at 18 g per cell instead of 15 g 20.2.
+- One change at a time, four packs, cooled (block / sleeves), corrected model: half the heat soak 13.2 / 14.7; none 11.7 / 14.0; no heat loss to air 13.8 / 15.0;
+  take-off wear all flight 12.7 / 13.7; block at 18 g per cell instead of 15 g 14.0.
 - Sleeves fly longer in every nominal setting. Fire behaviour is NOT ranked: the neighbour heat balance is a ring average, and cannot say which
   design holds a fire better. Both go to cluster tests; the earlier "block first" preference was withdrawn after review.
 - Corrected after Astra's review: heat soak was credited to the block only (sleeves 22.2 -> 23.5); monitoring was charged twice for packs 5-8 (block 17.2 ->
@@ -69,9 +69,9 @@ P45B, four packs, cooled: block 11.7, sleeves 15.3.
   trap, liner and shield have no test evidence.
 
 ## Relay: perf flight-time
-Status: @@STATUS
+Status: COMPLETE (2026-12-30)
 Goal: most minutes in the air under the requirements above. "Correct" = no requirement, limit or own rule loosened, no rosier input without evidence. Win = 2% more nominal minutes.
-Model: claude-opus-5-6, one thread (R1), T3 thread of this project. Oracle: `pytest` (32 tests) plus `run.py stress`. The model is deterministic with a 10 s time step, so there is no timing noise.
+Model: claude-opus-5-6, one thread (R1), T3 thread of this project. Oracle: `pytest` (34 tests) plus `run.py stress`. The model is deterministic with a 10 s time step, so there is no timing noise.
 
 | step | class | multicopter, nominal min | note |
 |---|---|---|---|
@@ -81,35 +81,38 @@ Model: claude-opus-5-6, one thread (R1), T3 thread of this project. Oracle: `pyt
 | wakes of the other rotors; cruise allowance; review fixes | correction | 15.3 | Munk far-wake theory; Jetson ONE then flies 19 min, maker says about 20 |
 | **Amprius SA88 cells, six packs** | design | 25.8 | +69% |
 | rear rotors raised | design | 28.3 | +10%; fallback if one pair in front is refused |
-| **one pair in front** | design | **32.5** | +26% on 25.8, +15% on raised rotors; 32.0-32.8 for any gap inside the pairs |
+| **one pair in front** | design | **32.2** | +25% on 25.8, +14% on raised rotors. For gaps of 0.15-0.4 D inside the pairs: 32.0-32.8 against 25.8-28.3 and 26.8-28.7 |
 
-Checks on the wake theory not used to build it: DLR wind tunnel, four single rotors (https://elib.dlr.de/207785/1/s9.pdf , https://elib.dlr.de/223961/1/ELIB-Eintrag-2025-KostekA-223961-PaperPublished.pdf ):
-one arm in front makes up to 5% more thrust than isolated rotors, best at 1.2 D; two in front lose at every spacing; raising the rear rotors helps two in front (+5%) and hurts one in front. Same
-signs in the model (test_core), sizes about half. Not reproduced: the loss of two in front at 0.96 D and the decline of one in front beyond 1.2 D. NOT covered by any test: STACKED pairs, our size.
+Outside evidence for one pair in front, not used to build the model: DLR wind tunnel, four SINGLE rotors (https://elib.dlr.de/207785/1/s9.pdf ,
+https://elib.dlr.de/223961/1/ELIB-Eintrag-2025-KostekA-223961-PaperPublished.pdf ). One rotor in front makes up to 5% more thrust than isolated rotors, best at 1.2 D; two in front lose at every
+spacing; raising the rear rotors helps two in front (up to +5%); raising the last rotor hurts one in front. In DLR's conditions our theory agrees at 1.2 D (gain 1%) but NOT at 0.96-1.05 D, where
+it favours two in front. So DLR supports the direction of the choice; the SIZE of the gain is theory for stacked pairs (our loiter condition differs from DLR's). Astra integrated the stacked-pair
+wakes separately and got the same factor. If one pair in front cost 21% cruise power allowance instead of 10%, the gain over raised rotors would be gone. NOT tested by anyone we found: STACKED pairs, our size.
 DLR also cites 30% less pitch and roll authority with one arm in front. The motor-out trim is the hover trim and does not depend on heading; forward-flight control after a motor loss is NOT modelled.
 One pair in front means rotors straight ahead of the pilot; hub distance and clearance to the pilot are the same as with two in front. No aircraft on sale is flown that way.
 
 SA88 facts (results/maker_curves.json, traced from the maker's catalog p.11, https://amprius.com/documents/Amprius_Product_Catalog.pdf ): 10.2 Ah, 98.5 g maximum, 365 Wh/kg, 10C, 30 PSI clamping,
-200 cycles to 80%. Fitted on 1C, 2C, 4C; held-out 6C, 8C, 10C missed by 20-48 mV; the worst emergency needs about 5C. NOT known: any independent test, any fire test, wear, temperature dependence
+200 cycles to 80%. Fitted on 1C, 2C, 4C; held-out 6C, 8C, 10C missed by 20-48 mV; the best design's worst emergency peaks at 31 A per cell (3.1C; 3.4C on worn capacity). NOT known: any independent test, any fire test, wear, temperature dependence
 (ASSUMED like the P45B/VTC6). A similar 410 Wh/kg Amprius cell peaked at 535-734 degC after overcharge
 (https://ntrs.nasa.gov/api/citations/20230001656/downloads/NASA%20Glenn_IAPG%20Safety%20Panel_Feb2023_final.pdf). A pouch has two large neighbours, so a burning cell heats them more.
 
 Ledger (all R1; tokens UNRECORDED):
-- KILLED: tip speed alone; 12 rotors (28.5); flat rotors; other pack counts (5: 28.5, 7: 26.2); hubs 1.4 / 1.55 D apart (31.8 / 26.7); in-between headings (theory table: at most 0.4%
-  better, 45 deg is the worst); one pair in front with raised rear rotors (32.8 at 0.15 D, 31.2 at 0.3 D); taller stacks (0.4 D: 32.5); streamlining (even 20% less drag for free gives only 33.5); wiring; cooling below 25 degC; P50B; SA08;
+- KILLED: tip speed alone; 12 rotors (28.5); flat rotors; other pack counts (5: 28.5, 7: 26.2); hubs 1.4 / 1.55 D apart (30.5 / 25.8); in-between headings (theory table: at most 0.4%
+  better, 45 deg is the worst); one pair in front with raised rear rotors (33.0 at 0.15 D, but DLR measured a loss; 31.2 at 0.3 D); taller stacks (0.4 D: 32.5); streamlining (even 20% less drag for free gives only 33.5); wiring; cooling below 25 degC; P50B; SA08;
   water or phase-change cooling; heavier steps in takeoff weight; helicopter; wing plus stacked rotors; overlapping rotors; dropping a burning pack; trapezoid layouts; 400 Wh/kg SA03 (1C only).
 - Astra, oracle A: rotors slow down in forward flight, ACCEPTED; "full 3 min diversion just before touchdown" REJECTED (the landing place is below). Fable, oracle B: wakes of the other rotors, ACCEPTED;
   400 Wh/kg cell REJECTED (datasheet: 1C). Third oracle skipped (Neon only through a paid provider).
 - Astra, review round 1 (given no ranking, so also the ranking-blind audit): seven findings, all fixed.
-@@REVIEW
+- Astra, review round 2 (last): six findings, all fixed and everything rerun: wake table too coarse (-20 s on the best design); DLR agreement overstated; wider spacing changed the body weight inferred from
+  the Jetson ONE; helicopters charged for raised rotors; crash on a pouch cell in a cylinder housing; three statements here. It confirmed wake factor, width, emergencies, and that one pair in front wins.
 Near-misses, each blocked by missing evidence, not by the model:
-- Hubs 1.2 D apart instead of 1.05: 34.2 min, but over gaps of 0.15-0.4 D inside the pairs 32.0-34.2 against 32.0-32.8, so the gain is -1% to +5% (mean +2.5%). NOT counted. DLR measured the best
-  spacing at 1.2 D for single rotors. A test of stacked pairs decides it.
+- Hubs 1.2 D apart instead of 1.05: 34.0 min, but over gaps of 0.15-0.4 D inside the pairs 31.5-34.0 against 32.0-32.8 (mean +1.6%, below the 2% bar). NOT counted. A test of stacked pairs decides it.
 - Gears 6:1 (38.3): no geared drive with published weight and power found. Dead if it loses 8% of peak power.
 - Open winged frame (32.0; 37.0 geared): passes the old promotion gate, but 10 kg more frame gives 20.3 and 1.4 times heavier wings 18.5. No real aircraft behind its frame weight; up to 8 m wide.
-- Lighter pouch housing (0.36: 36.7): needs a pouch housing design and a fire test. Tenpower 60XG: no data.
+- Lighter pouch housing (0.36: 36.5): needs a pouch housing design and a fire test. Tenpower 60XG: no data.
 Stop checklist: P1 ladder used up, no new testable idea; P2 near-misses above retested on the final model; E2 non-wins since the last win: 10 (hubs 1.2, 1.4 and 1.55 D apart, 12 rotors, five and seven packs, raised
-rear rotors, taller stack, in-between headings, less drag). What limits the flight: heat of the worn, hot pack while flying 3 min after a pack is lost.
+rear rotors, taller stack, in-between headings, less drag). What limits the flight: heat of the worn, hot pack in the landing after a pack is lost
+and 3 min flown (48 degC after the 3 min, 59.9 at touchdown, limit 60).
 Reopen when: a fire or load test of the SA88 exists; a geared drive with data appears; a wind-tunnel test of stacked pairs contradicts the wake factor; the user changes a rule.
 
 ## Weights (mission.py, `run.py anchors`)
@@ -217,6 +220,12 @@ Independent review (Astra) found the trim, rotor, heat, spread and helicopter dr
 ## Weak points
 - Rotor wakes: idealised thin sheets, checked on single rotors only. Stacked pairs and forward-flight control after a motor loss are untested. The random airframes keep the gap inside the pairs fixed.
 - SA88: maker's curves only; fire, wear and temperature behaviour ASSUMED. No pouch housing exists yet.
+- Worn-cell voltage: the BattLab flight study (other machine; local copy ~/.t3/tools/agni-simulators/batlib/docs/flight/README.md) replayed VTC6 cells its model had not seen. Landing voltage was off by 97 and
+  197 mV rms on two old cells, and the limit came later in the model than in the test. Our own miss (-57 to +26 mV) is a fit residual at 90% capacity, so it does not refute this. Best design with
+  0.1 V more voltage margin 30.3 min, 0.2 V 27.8; 0.2 V and 1.5 times larger worn resistance 26.3. The voltage limit then ends the flight, not heat.
+- Clamping the SA88 (30 PSI = 0.21 MPa) is NOT in the 0.51 housing ratio, which comes from a pack of round cells. The battery-energy-density study (github.com/dsanimm/battery-energy-density,
+  study/ideas100/measured/g6_pressure_mass/out.txt) calculates 1.6-5.3% of cell weight at 0.36 MPa for stacks of 10-20 cells, and 11-22% with plain aluminium plates. Best design with
+  3% 30.8 min, 6% 30.3. Put it in pack.PARTS when the pouch housing is drawn.
 - One real aircraft per layout sets the body. Jetson ONE has a parachute but its 55 kg may or may not include it; ASSUMED not. If it does, the multicopter flies longer.
 - The optimistic / nominal / pessimistic scenarios are illustrations, not limits. The optimistic 20 N.m/kg motor goes beyond the 18.0 on sale;
   using 18 leaves nominal unchanged and moves win shares by about 1 point (Astra's rerun).

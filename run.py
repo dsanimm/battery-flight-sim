@@ -17,6 +17,7 @@ import mission
 import pack
 
 OUT = Path(__file__).parent / "results"
+WORKERS = int(os.environ.get("WORKERS", 6))   # processes per command
 WH_PER_KG = 3.6 * cell.CAPACITY_AH / cell.MASS_KG  # P45B, nominal
 GATES = dict(rmse_mV=50.0, vmin_err_mV=100.0, energy_err_pct=3.0, temp_rmse_C=3.0, hot_under_C=3.0)
 EVTOL = ("025degC_eVTOL", "040degC_eVTOL", "060degC_eVTOL")
@@ -65,7 +66,7 @@ def validate():
             pass_hot=bool(d["cells"].max() - m["cells"].max() <= GATES["hot_under_C"])))
     jobs = [(m, t, dr) for m in ("ECM", "DFN") for t in EVTOL for dr in ("power", "current")]
     jobs += [(m, t, "current") for m in ("ECM", "DFN") for t in CC]
-    with ProcessPoolExecutor(4) as ex:
+    with ProcessPoolExecutor(WORKERS) as ex:
         elec = list(ex.map(electrical_job, jobs))
     save("scorecard.json", {"gates": GATES, "electrical": elec, "thermal": thermal})
     print("heat fit", {k: round(float(v), 4) for k, v in zip(cell.Heat.NAMES, th)})
@@ -169,7 +170,7 @@ def _size(job):
 def size(name=REF[0], retire=REF[1]):
     t0 = time.perf_counter()
     jobs = [(lay, s, g, name, retire) for s in (1, 0, 2) for g in (280, 260, 240, 220) for lay in ("winged", "multicopter", "helicopter")]
-    with ProcessPoolExecutor(8) as ex:
+    with ProcessPoolExecutor(WORKERS) as ex:
         res = list(ex.map(_size, jobs))
     save("sizing.json", res)
     print(f"{time.perf_counter()-t0:.0f} s")
@@ -183,13 +184,13 @@ def size(name=REF[0], retire=REF[1]):
 
 def loading_fit():
     """Fit both half-cell models on thin electrodes only (about 5 min)."""
-    with ProcessPoolExecutor(10) as ex:
+    with ProcessPoolExecutor(WORKERS) as ex:
         save("loading_fit.json", {m: electrode.fit(m, ex) for m in ("SPM", "DFN")})
 
 
 def loading_test():
     """Blind prediction of the thick electrodes with the frozen fit, scored against electrode.GATE."""
-    with ProcessPoolExecutor(12) as ex:
+    with ProcessPoolExecutor(WORKERS) as ex:
         res = electrode.blind_test(json.loads((OUT / "loading_fit.json").read_text()), ex)
     save("loading_test.json", res)
     print(json.dumps({k: res[k] for k in ("mean_abs_contrast", "mae", "pooled", "checks", "passed")}, indent=1))
@@ -243,7 +244,7 @@ def cellmap():
     ceiling = [(lay, *electrode.geometry(f)[:1], 1.0, electrode.geometry(f)[2]) for lay in lays for f in (*electrode.LOADINGS, 1e6)]
     # specific energy at 70 g and the same voltage: capacity scales up, resistance falls so that R x Ah is unchanged
     future = [(lay, e / WH_PER_KG, WH_PER_KG / e, kg) for lay in lays for e in (WH_PER_KG, 300, 400, 500, 625)]
-    with ProcessPoolExecutor(8) as ex:
+    with ProcessPoolExecutor(WORKERS) as ex:
         res = list(ex.map(_cell_point, grid + ceiling + future))
     a, b = len(grid), len(grid) + len(ceiling)
     out = dict(grid=res[:a], no_penalty=[[f, *x] for f, x in zip((*electrode.LOADINGS, 1e6) * 2, res[a:b])],
@@ -275,7 +276,7 @@ def options():
     """Which cell and which retirement rule? Nominal airframes re-optimised for each choice; newer cells also with no resistance credit."""
     jobs = [(lay, n, k, r, w) for w in ("measured", "harsh") for lay in ("winged", "multicopter") for n in pack.CELLS for k in pack.RETIRE
             for r in ((None,) if n == "P45B" else (None, 1.0))]
-    with ProcessPoolExecutor(8) as ex:
+    with ProcessPoolExecutor(WORKERS) as ex:
         res = list(ex.map(_option, jobs))
     save("options.json", res)
     for x in res:
@@ -327,7 +328,7 @@ def choices(name=REF[0], retire=REF[1]):
     """What each decision costs or gains in minutes. Every design is re-optimised for the choice."""
     jobs = [(lay, tag, name, retire) for tag, c in CHOICES.items() for lay in mission.LAYOUTS
             if not (("housing" in c and pack.CELLS[name].get("pouch")) or ("cabin" in c and lay != "multicopter") or ("wing" in c and lay != "winged"))]
-    with ProcessPoolExecutor(8, max_tasks_per_child=1) as ex:
+    with ProcessPoolExecutor(WORKERS, max_tasks_per_child=1) as ex:
         res = list(ex.map(_choice, jobs))
     save(f"choices_{name}_{retire}.json", res)
     for x in res:
@@ -398,7 +399,7 @@ def protect():
             for s, t in ((1, 99.0), (1, 25.0), (0, 25.0), (2, 25.0))]
     jobs += [(c, 4, "P60B", 1, 25.0, x) for c in pack.CONCEPTS for x in ("half heat soak", "no heat soak", "no heat loss to air", "18 g block",
              "takeoff wear all flight") if (c, x) != ("sleeve", "18 g block")]
-    with ProcessPoolExecutor(8, max_tasks_per_child=1) as ex:
+    with ProcessPoolExecutor(WORKERS, max_tasks_per_child=1) as ex:
         res = list(ex.map(_protect, jobs))
     heat = {f"{c} {n}, {k} burning": neighbour_heat(c, n, k) for c in pack.CONCEPTS for n in ("P60B", "P45B") for k in (1, 2)}
     save("protect.json", dict(designs=res, neighbour_c=heat))
@@ -419,7 +420,7 @@ def _all_cases(d):
 def budget():
     """Phase 1 gate: how heavy may the battery housing be for 20, 25 and 30 minutes, and how much heat must it still lose to the air?"""
     jobs = [(c, p, a, t) for c in ("P60B", "P45B") for p in (4, 8) for a in (0.0, 0.5, 1.0) for t in (20, 25, 30)]
-    with ProcessPoolExecutor(8, max_tasks_per_child=1) as ex:
+    with ProcessPoolExecutor(WORKERS, max_tasks_per_child=1) as ex:
         res = list(ex.map(_budget, jobs))
     save("budget.json", res)
     for x in res:
@@ -459,6 +460,8 @@ def _uncertain(job):
     seeds, gross, name, retire, wear, choice = job
     _set(choice)
     pack.use(name, retire, wear=wear)
+    if pack.HOUSING and pack.CELL["pouch"]:
+        raise ValueError(f"{name} is a pouch cell; the {pack.HOUSING} housing is drawn for cylinders")
     keys = ["eta", "torque", "esc", "boom", "wing", "rotor", "drive", "overhead", "wiring", "ambient"]
     keys += [f"{k}:{lay}" for k in ("body", "drag") for lay in mission.LAYOUTS]
     keys += ["prop", "systems"] + [f"{k}:{lay}" for k in ("empty", "remove") for lay in mission.LAYOUTS] + ["coax", "open_wing", "packs", "rotor_cd0", "copper", "iron", "gear_kg", "gear_loss", "download", "oswald", "cl_flight", "cruise_extra"]  # appended so that earlier parameters keep the values of earlier runs
@@ -545,7 +548,7 @@ def _dfn(lay):
 
 def stress(gross=280, worlds=96, name=REF[0], retire=REF[1], wear="measured", choice="agreed design"):
     t0 = time.perf_counter()
-    with ProcessPoolExecutor(int(os.environ.get("WORKERS", 6)), max_tasks_per_child=1) as ex:
+    with ProcessPoolExecutor(WORKERS, max_tasks_per_child=1) as ex:
         w = [ex.submit(_uncertain, (range(i, min(i + 8, worlds)), gross, name, retire, wear, CHOICES[choice])) for i in range(0, worlds, 8)]
         w = [x for j in w for x in j.result()]
     M = np.array([[x["minutes"][lay] for lay in mission.LAYOUTS] for x in w])
@@ -567,7 +570,7 @@ def stress(gross=280, worlds=96, name=REF[0], retire=REF[1], wear="measured", ch
 
 def finalists():
     """One-at-a-time sensitivities and a DFN cross-check of the nominal 280 kg winners."""
-    with ProcessPoolExecutor(4) as ex:
+    with ProcessPoolExecutor(WORKERS) as ex:
         dfn = [ex.submit(_dfn, lay) for lay in mission.LAYOUTS]
         sens = list(ex.map(_sensitivity, [(lay, tag) for lay in mission.LAYOUTS for tag in TAGS]))
         dfn = dict(j.result() for j in dfn)
