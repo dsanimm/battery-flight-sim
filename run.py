@@ -320,7 +320,7 @@ def _choice(job):
 def choices(name=REF[0], retire=REF[1]):
     """What each decision costs or gains in minutes. Every design is re-optimised for the choice."""
     jobs = [(lay, tag, name, retire) for tag, c in CHOICES.items() for lay in mission.LAYOUTS
-            if not (("cabin" in c and lay != "multicopter") or ("wing" in c and lay != "winged"))]
+            if not (("housing" in c and pack.CELLS[name].get("pouch")) or ("cabin" in c and lay != "multicopter") or ("wing" in c and lay != "winged"))]
     with ProcessPoolExecutor(8, max_tasks_per_child=1) as ex:
         res = list(ex.map(_choice, jobs))
     save(f"choices_{name}_{retire}.json", res)
@@ -540,7 +540,7 @@ def _dfn(lay):
 def stress(gross=280, worlds=96, name=REF[0], retire=REF[1], wear="measured", choice="agreed design"):
     t0 = time.perf_counter()
     with ProcessPoolExecutor(int(os.environ.get("WORKERS", 6)), max_tasks_per_child=1) as ex:
-        w = [ex.submit(_uncertain, (range(i, i + 8), gross, name, retire, wear, CHOICES[choice])) for i in range(0, worlds, 8)]
+        w = [ex.submit(_uncertain, (range(i, min(i + 8, worlds)), gross, name, retire, wear, CHOICES[choice])) for i in range(0, worlds, 8)]
         w = [x for j in w for x in j.result()]
     M = np.array([[x["minutes"][lay] for lay in mission.LAYOUTS] for x in w])
     names = list(mission.LAYOUTS)

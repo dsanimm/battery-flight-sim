@@ -234,7 +234,7 @@ def test_new_cell_brings_its_own_limits_and_leaves_no_trace():
     pack.use("SA88", 90)
     assert pack.CELL["i_max"] == 102.0 and pack.CELL["heat"] > 1.3 and pack.CELL["copper"] < 0.6
     pack.use("P45B")
-    assert pack.CELL == dict(q=1.0, r=1.0, kg=cell.MASS_KG, i_max=45.0, heat=1.0, copper=1.0)
+    assert pack.CELL == dict(q=1.0, r=1.0, kg=cell.MASS_KG, i_max=45.0, heat=1.0, copper=1.0, pouch=False)
 
 
 def test_fixed_pitch_rotor_slows_down_as_nasa_measured():
@@ -268,3 +268,27 @@ def test_model_flies_the_two_real_aircraft_about_as_far_as_their_makers_say():
     p = mission.powers(base | dict(layout="winged", gross=258, D=0.91, rotors="flat", span=4.14, wing_area=5.0, vtip=150.0), 1, 1.225)
     mission.CL_FLIGHT = old
     assert 25 < (6.4 - p["hover"] / 3e4) / (p["p"][22] / 1e3) * 28 * 3.6 < 36  # km on 80% of 8 kWh; maker: 32
+
+
+def test_pouch_cell_is_refused_by_the_housing_for_cylinders():
+    pack.use("SA88", 90)
+    pack.HOUSING = "sleeve"
+    try:
+        assert pack.build(90.0, 1, 0) is None
+        pack.HOUSING = None
+        assert pack.build(90.0, 1, 0)["cells"] > 300
+    finally:
+        pack.HOUSING = None
+        pack.use("P45B")
+
+
+def test_filter_keeps_a_cooled_design_beside_an_equal_uncooled_one():
+    d = dict(layout="multicopter", gross=280, D=1.8, rotors="coax", n=8, span=0.0, wing_area=0.0, trim="peak", vtip=95.0, motor=1.0, gear=1.0,
+             cells=448, series=112, parallel=1)
+    assert len(mission.undominated([d | dict(coolant_g=0), d | dict(coolant_g=15)], 1)) == 2
+    assert len(mission.undominated([d | dict(coolant_g=0), d | dict(coolant_g=0, cells=440)], 1)) == 1
+
+
+def test_a_gearbox_costs_power_in_winged_cruise_too():
+    d = dict(layout="winged", gross=280, D=1.5, rotors="flat", n=8, span=8.0, wing_area=14.0, trim="peak", vtip=120.0, motor=1.0)
+    assert mission.powers(d | dict(gear=6.0), 1)["loiter"] > mission.powers(d | dict(gear=1.0), 1)["loiter"] + 1000

@@ -1,5 +1,8 @@
 # Test request: battery pack for a one-person electric multicopter
 
+> **ON HOLD, 2026-12-29. Do not send.** The flight model was corrected against two real aircraft: cruise takes more power than the load tables below assume, and a
+> different cell (Amprius SA88 pouch) now flies much longer. Loads, cell counts and flight times below are out of date until the cell is chosen.
+
 Purpose: find out whether a light pack can stop a cell fire from spreading, and whether the cells deliver the flight we calculate.
 Our simulations set the weight targets below. They say nothing about whether a pack is safe. Tests run cheapest first; each has a stop rule.
 Cell fires release toxic, flammable gas. All fire tests belong in a battery abuse laboratory, under its own safety rules.

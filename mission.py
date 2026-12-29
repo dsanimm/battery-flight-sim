@@ -25,6 +25,8 @@ SMALL_KG = 3.0                       # below this, torque per kg falls with kg^(
 # The copper and iron formula overstates the loss of two real small motors at 4-5 kW (U12 II, U13 II) by about 30%.
 GEAR_KG = (0.7, 1.0, 1.4)
 GEAR_LOSS = (0.02, 0.03, 0.045)
+WING_CRUISE_RPM = 0.75               # winged layout: propeller speed in cruise over hover, for the gear loss; ASSUMED (0.5-1 moves the geared wing by about 4 min)
+RAISED_DRAG = 0.10                   # m2 of extra drag area per m by which the rear rotors are raised: two 50 mm masts; ASSUMED
 # Blade drag at blade loading 0.09. The same tables (seven propellers, 52-73 in, thrust coefficient 0.0072-0.0136) hover at 77-84% of ideal; the
 # nominal value here gives 74%, the pessimistic one is the old guess and gives 69%. Blind check: a real stacked pair (H15MD, set none of these)
 # uses 7-22% LESS than nominal and about what optimistic says. Bench tables flatter an installed rotor, so nominal was NOT moved to them.
@@ -288,9 +290,10 @@ def powers(d, s, rho=RHO0):
         S, W = d["wing_area"], m * G
         area_m2 = OPEN_WING_DRAG if CHOICE["wing"] == "open" else L["drag_area"]
         drag = q * (at(area_m2, s, "drag:" + d["layout"]) + S * WING["cd0"]) + W**2 / (q * np.pi * d["span"] ** 2 * at(OSWALD, s, "oswald"))
-        p = np.where(W / (q * S) <= at(CL_FLIGHT, s, "cl_flight"), drag * v / WING["eta_prop"] / eta, np.inf)
+        gear = d["n"] * at(GEAR_LOSS, s, "gear_loss") * _motor(d, s)[5] * WING_CRUISE_RPM if d.get("gear", 1.0) > 1 else 0.0
+        p = np.where(W / (q * S) <= at(CL_FLIGHT, s, "cl_flight"), (drag * v / WING["eta_prop"] + gear) / eta, np.inf)
     else:
-        drag = q * at(L["drag_area"], s, "drag:" + d["layout"])
+        drag = q * (at(L["drag_area"], s, "drag:" + d["layout"]) + RAISED_DRAG * REAR_UP * d["D"])
         slow = _slowing(d, s, v, rho, drag)
         p = elec(_shaft(d, s, v, rho, drag, slow) * (at(CRUISE_EXTRA, s, "cruise_extra") if d["layout"] == "multicopter" else 1.0), slow)
     i, j = int(np.argmin(p)), int(np.argmin(p / v))
@@ -358,9 +361,9 @@ GEARS = (1.0,)                       # direct drive. (5.0, 6.0) = geared; a choi
 
 def _tuned(d):
     """d with every tip speed that a measured propeller could turn at this load, every motor weight and gear."""
-    area, wing = _geometry(d)[0], d["layout"] == "winged"
-    return [d | dict(vtip=v, motor=k, gear=g) for v in VTIP[::2 if wing else 1] for k in MOTOR[::2 if wing else 1] for g in GEARS
-            if d["gross"] * G / (RHO0 * area * v * v) <= CT_MAX]
+    area = _geometry(d)[0]
+    return [d | dict(vtip=v, motor=k, gear=g) for v in VTIP for k in MOTOR for g in GEARS
+            if d["gross"] * G * (1 + DOWNLOAD[1]) / (RHO0 * area * v * v) <= CT_MAX]
 
 
 def candidates(gross_list):
@@ -385,10 +388,15 @@ def candidates(gross_list):
 
 
 def undominated(designs, s, rho=1.10):
-    """Drop designs that load each cell harder than some other design in hover, loiter, dash and after a motor failure. They cannot win."""
-    p = [powers(d, s, rho) for d in designs]
-    X = np.array([[q["hover"], q["loiter"], q["cruise"], q["hover"] * failure_factor(d, s)] for q, d in zip(p, designs)])
-    X = np.c_[X / np.array([[d["cells"]] for d in designs]), [max(280.0 / d["series"], 2.8) for d in designs]]
+    """Drop designs that load each cell harder than some other design in hover, loiter, dash and after a motor failure, in thin and normal air,
+    with the same cooling. They cannot win."""
+    X = []
+    for d in designs:
+        f, cool = failure_factor(d, s), d.get("coolant_g", 0)  # designs with different cooling are never compared
+        p = [powers(d, s, r) for r in (rho, RHO0)]
+        X.append([x / d["cells"] for q in p for x in (q["hover"], q["loiter"], q["cruise"], q["hover"] * f, q["cruise"] * f)]
+                 + [max(280.0 / d["series"], 2.8), cool, -cool])
+    X = np.array(X)
     keep, order = [], np.argsort(X[:, 0] + X[:, 1])
     for i in order:
         if not any((X[k] <= X[i] + 1e-9).all() for k in keep):

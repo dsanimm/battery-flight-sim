@@ -24,7 +24,7 @@ AMBIENT = (1.0, 0.5, 0.0)                # share of the module's measured heat l
 PRECOOL_C = 99.0                         # pack temperature at lift-off if it is cooled on the ground below the air temperature; 99 = not cooled
 PACKS = 4                                # independent packs; every motor can draw from all that are left
 PACK_EXTRA_KG = (0.8, 1.2, 1.8)          # ASSUMED contactors, fuse, monitoring and plugs for each pack beyond four (four are in mission.SYSTEMS_KG)
-CELL = dict(q=1.0, r=1.0, kg=MASS_KG, i_max=I_MAX, heat=1.0, copper=1.0)   # cell under study relative to the P45B; Phase 3 changes this per job
+CELL = dict(q=1.0, r=1.0, kg=MASS_KG, i_max=I_MAX, heat=1.0, copper=1.0, pouch=False)   # cell under study relative to the P45B; Phase 3 changes this per job
 COOLANT_G = (0, 15, 40)                  # g of water-glycol per cell; 0 = no cooling system at all
 PUMP_KG = 1.5                            # ASSUMED pump, hoses, controller
 
@@ -110,9 +110,9 @@ CELLS = {
     # Amprius SA88 silicon-anode pouch cell, 365 Wh/kg, 10C (datasheet AMP-TDS-SA88-R3). q, r and dv FITTED to the maker's 1C, 2C and 4C curves
     # (`run.py newcell`); the 6C and 8C curves, not used in the fit, come back within 30 mV rms. heat: J/K as a P45B of the same weight, ASSUMED.
     # copper: joint and wiring ohm per cell; the same copper per Ah as with the P60B. Temperature dependence and wear are ASSUMED as for the others.
-    # It needs 30 PSI of clamping and has NO public fire test. The maker gives 200 cycles (1C up, 3C down) to 80%.
-    "SA88": dict(q=10.19 / 4.5, r=0.301, kg=0.0965, dv=(-0.195, -0.212, -0.264, -0.265, -0.202, -0.132, -0.137, -0.092),
-                 i_max=102.0, heat=0.0965 / 0.070, copper=5.8 / 10.19),
+    # kg is the datasheet maximum (96.5 + 2 g), as for the others. It needs 30 PSI of clamping and has NO public fire test. The maker gives 200 cycles (1C up, 3C down) to 80%.
+    "SA88": dict(q=10.19 / 4.5, r=0.301, kg=0.0985, dv=(-0.195, -0.212, -0.264, -0.265, -0.202, -0.132, -0.137, -0.092),
+                 i_max=102.0, heat=0.0965 / 0.070, copper=5.8 / 10.19, pouch=True),
 }
 # Capacity left at retirement and the resistance growth that goes with it: medians MEASURED on 20 Sony VTC6 cells flown to end of life
 # (ageing.py, results/ageing.json). Growth is larger for the takeoff hover (cool cell) than for the landing hover (warm cell).
@@ -128,7 +128,7 @@ def use(name="P45B", retire=80, r_new=None, wear="measured"):
     wear="harsh" keeps the larger takeoff growth for the whole flight."""
     c = CELLS[name]
     CELL.update(q=c["q"], r=c["r"] if r_new is None else r_new, kg=c["kg"],
-                i_max=c.get("i_max", I_MAX), heat=c.get("heat", 1.0), copper=c.get("copper", 1.0))
+                i_max=c.get("i_max", I_MAX), heat=c.get("heat", 1.0), copper=c.get("copper", 1.0), pouch=c.get("pouch", False))
     for m in (_AVERAGE, _WEAKEST):
         m.tab = ECM().tab
         m.tab[:, :, :2] += np.interp(m.soc, SOC_DV, c["dv"])[None, :, None]
@@ -144,7 +144,7 @@ def worn(retire, wear="measured"):
 def build(battery_kg, s, coolant_g):
     """Largest layout that fits: PACKS x (series x parallel). Returns None if nothing fits."""
     if HOUSING:
-        if coolant_g:
+        if coolant_g or CELL["pouch"]:  # the parts table is for cylinders; a pouch pack uses the OVERHEAD ratio until its own parts are drawn
             return None
         # PACK_EXTRA_KG includes monitoring, which the parts table already charges to every pack
         room = battery_kg - (PACKS - 4) * (at(PACK_EXTRA_KG, s, "packs") - at(PARTS["monitoring board, sense wires"][0], s, "overhead"))
