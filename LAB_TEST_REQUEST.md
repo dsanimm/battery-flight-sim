@@ -23,7 +23,7 @@ the cells, flame trap, hose overboard, fire liner on the faces towards the pilot
 | End plate, weight each | 0.10 kg | 0.35 kg |
 | Fins, walls, insulation, per cell | 22 g | 37 g |
 | Aircraft | 6 packs, 612 cells | 5 packs, 510 cells |
-| Housing, all packs together, at most | 33.2 kg | 43 kg, to be drawn |
+| Housing, all packs together, at most | 33.2 kg | 43.8 kg, to be drawn |
 | Shield for pilot and parachute, on the aircraft | 0.9 kg | 0.9 kg |
 | Calculated flight, cells at 25 degC in 35 degC air | 31.2 min | 23.5 min |
 Full voltage of a pack: 428 V. First step, no testing: a dimensioned drawing of pack N with weights. Our weights for electronics, cables, case, vent and liner are estimates;
