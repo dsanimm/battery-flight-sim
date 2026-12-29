@@ -20,10 +20,10 @@ python -m venv .venv
 .venv/Scripts/python run.py size         # best design per layout, weight and airframe scenario
 .venv/Scripts/python run.py choices      # minutes lost or gained by a shell, parachute, lighter pilot, pack type, pack count, landing distance, rotor position
 .venv/Scripts/python run.py budget       # heaviest battery housing that still flies 20, 25 or 30 min (3 min)
-.venv/Scripts/python run.py protect      # two fire-protection designs, weighed part by part and flown (2 min)
+.venv/Scripts/python run.py protect      # fire-protection designs, weighed part by part and flown (4 min; `protect stack` redoes only the SA88 housing, 1 min)
 .venv/Scripts/python run.py stress 280   # 96 random airframes: how often does each layout win?
 .venv/Scripts/python run.py stress 280 96 P45B 90 measured "eight packs"  # other cell, retirement, wear, or any name from choices
-WORKERS=3 .venv/Scripts/python run.py stress 280 96 SA88 90 measured "six packs, cooled, corner first"  # best design; WORKERS = processes, default 6
+WORKERS=3 .venv/Scripts/python run.py stress 280 96 SA88 90 measured "stack, six packs, cooled, corner first"  # best design; WORKERS = processes, default 6
 .venv/Scripts/python run.py options      # P45B, P50B, P60B, retired at 80 or 90%, measured and harsh wear
 .venv/Scripts/python run.py wear_fetch   # flight-duty ageing data, 1.5 GB
 .venv/Scripts/python run.py wear         # resistance growth against capacity left, measured (35 s)
@@ -38,11 +38,12 @@ WORKERS=3 .venv/Scripts/python run.py stress 280 96 SA88 90 measured "six packs,
 
 - `cell.py`: published circuit model (ECM), PyBaMM DFN reference, axial heat network, data loaders.
 - `pack.py`: cell layout, cooling mass, operating cases, longest-safe-flight search.
+- `firecheck.py`: reject-only heat check of the clamped SA88 stack, ranked against Sandia's tests; its dimensions set the housing weight.
 - `mission.py`: component weights, hover and forward-flight power, motor-failure trim, design candidates.
 - `ageing.py`: wear measured on 22 cells flown to end of life.
 - `electrode.py`: half-cell model, blind loading-transfer test, electrode geometry.
 - `run.py`: commands above. Results land in `results/`.
-- `LAB_TEST_REQUEST.md`: the tests that must decide what simulation cannot, above all whether a pack stops a cell fire. On hold until the cell is chosen.
+- `LAB_TEST_REQUEST.md`: the tests that must decide what simulation cannot, above all whether a pack stops a cell fire. Written for the Amprius SA88.
 - `HANDOFF.md`: results, evidence, decisions and open questions.
 
 ## Data (CC BY 4.0, not committed)

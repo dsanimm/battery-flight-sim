@@ -13,6 +13,7 @@ import numpy as np
 import ageing
 import cell
 import electrode
+import firecheck
 import mission
 import pack
 
@@ -292,6 +293,8 @@ CHOICES = {  # each differs from the agreed design in one thing: open multicopte
                     (", corner first, geared", dict(heading="corner", gears=(5.0, 6.0))),
                     (", geared", dict(gears=(5.0, 6.0))), (", rear rotors raised, geared", dict(rear_up=0.3, gears=(5.0, 6.0))))},
     "sleeve, four packs, cooled, rear rotors raised": dict(housing="sleeve", packs=4, precool=25.0, rear_up=0.3),
+    **{f"stack, six packs, cooled{t}": dict(housing="stack", packs=6, precool=25.0) | x for t, x in
+       (("", {}), (", corner first", dict(heading="corner")), (", rear rotors raised", dict(rear_up=0.3)), (", corner first, geared", dict(heading="corner", gears=(5.0, 6.0))))},
     "sleeve, four packs, cooled, corner first": dict(housing="sleeve", packs=4, precool=25.0, heading="corner"),
     # 1.2 instead of 1.05 rotor diameters between hubs, and the ASSUMED gap inside a stacked pair: the gain from wider spacing does not survive other gaps
     **{f"six packs, cooled, corner first, {sp} apart, gap {g}": dict(packs=6, precool=25.0, heading="corner", spacing=sp, gap=g)
@@ -327,7 +330,7 @@ def _choice(job):
 def choices(name=REF[0], retire=REF[1]):
     """What each decision costs or gains in minutes. Every design is re-optimised for the choice."""
     jobs = [(lay, tag, name, retire) for tag, c in CHOICES.items() for lay in mission.LAYOUTS
-            if not (("housing" in c and pack.CELLS[name].get("pouch")) or ("cabin" in c and lay != "multicopter") or ("wing" in c and lay != "winged"))]
+            if not (("housing" in c and pack.CELLS[name].get("pouch", False) != (c["housing"] == "stack")) or ("cabin" in c and lay != "multicopter") or ("wing" in c and lay != "winged"))]
     with ProcessPoolExecutor(WORKERS, max_tasks_per_child=1) as ex:
         res = list(ex.map(_choice, jobs))
     save(f"choices_{name}_{retire}.json", res)
@@ -364,7 +367,7 @@ def _budget(job):
 def _protect(job):
     """One protection concept: best airframe with all housing parts optimistic, nominal or pessimistic. The airframe stays nominal."""
     concept, packs, name, part_s, precool, change = job
-    _set(dict(housing=concept, packs=packs, precool=precool))
+    _set(dict(housing=concept, packs=packs, precool=precool, heading="corner" if concept == "stack" and change != "two pairs in front" else "edge"))
     pack.SOAK_SHARE = {"half heat soak": 0.5, "no heat soak": 0.0}.get(change, 1.0)
     if change == "no heat loss to air":
         pack.H_OUT = (1e-6,) * 3
@@ -388,29 +391,37 @@ def neighbour_heat(concept, name, burning=1, start_c=60.0):
     41.8 kJ is NASA's 3-sigma body heat of a 5 Ah 21700; scaling it by capacity to our cells is ASSUMED. Ejected gas and flame are NOT included."""
     q = 41.8e3 * pack.CELLS[name]["q"] * cell.CAPACITY_AH / 5.0
     n = 4 + 2 * burning
-    part, c_g = pack.SOAK[concept]
-    wall = (n + burning) * c_g * pack.PARTS[part][0][1]
+    parts, c_g = pack.SOAK[concept]
+    wall = (n + burning) * c_g * sum(pack.PARTS[p][0][1] for p in parts)
     return start_c + burning * q / (n * 1e3 * pack.CELLS[name]["kg"] * 1.0 + wall)
 
 
-def protect():
-    """Step 2: can a pack that is built to stop a cell fire still fly 20 or 25 minutes?"""
+def protect(only=""):
+    """Can a pack that is built to stop a cell fire still fly 20 or 25 minutes? `protect stack` redoes one housing and keeps the stored rest."""
     jobs = [(c, p, n, s, t, "") for c in pack.CONCEPTS for p in (4, 8) for n in ("P60B", "P45B")
             for s, t in ((1, 99.0), (1, 25.0), (0, 25.0), (2, 25.0))]
     jobs += [(c, 4, "P60B", 1, 25.0, x) for c in pack.CONCEPTS for x in ("half heat soak", "no heat soak", "no heat loss to air", "18 g block",
              "takeoff wear all flight") if (c, x) != ("sleeve", "18 g block")]
+    jobs += [("stack", p, "SA88", s, 25.0, "") for p in (5, 6, 7) for s in (1, 0, 2)] + [("stack", 6, "SA88", 1, 99.0, "")]
+    jobs += [("stack", 6, "SA88", 1, 25.0, x) for x in ("two pairs in front", "half heat soak", "no heat soak", "no heat loss to air", "takeoff wear all flight")]
+    jobs = [j for j in jobs if only in ("", j[0])]
     with ProcessPoolExecutor(WORKERS, max_tasks_per_child=1) as ex:
         res = list(ex.map(_protect, jobs))
+    if only:
+        kept = [x for x in json.loads((OUT / "protect.json").read_text())["designs"] if x["concept"] != only]
+        res = sorted(kept + res, key=lambda x: ("block", "sleeve", "stack").index(x["concept"]))
     heat = {f"{c} {n}, {k} burning": neighbour_heat(c, n, k) for c in pack.CONCEPTS for n in ("P60B", "P45B") for k in (1, 2)}
-    save("protect.json", dict(designs=res, neighbour_c=heat))
+    stack = {f"{mission.SCENARIOS[p]} parts, {mission.SCENARIOS[h]} heat, {e}": firecheck.sa88(p, h, end=e == "end cell") for p in range(3) for h in range(3) for e in ("middle cell", "end cell")}
+    save("protect.json", dict(designs=res, neighbour_c=heat, stack_c=stack, stack_limit_c=firecheck.LIMIT_C, sandia_c=firecheck.sandia()))
     for x in res:
         print(f"{x['concept']:7s}{x['packs']} packs {x['cell']} {x['parts']:12s}{'cooled ' if x['precool'] else '       '}{x['change']:24s}{x['minutes']:5.1f} min, " + (
               f"{x['gross']} kg, housing {x['ratio']:.3f} = {x['housing_kg']:.1f} kg, {x['cells']} cells {x['series']}s{x['parallel']}p, heat loss {x['heat_loss']:.2f}, {x['limit']}"
               if "cells" in x else x["limit"]))
     for x in res:
-        if x["parts"] == "nominal" and x["cell"] == "P60B" and not x["precool"] and "cells" in x:
+        if x["parts"] == "nominal" and x["cell"] != "P45B" and not x["precool"] and "cells" in x:
             print(x["concept"], x["packs"], {k: round(v, 2) for k, v in x["parts_kg"].items()})
     print("neighbour temperature, no losses, from 60 C:", {k: round(v) for k, v in heat.items()})
+    print(f"stack, hottest neighbour, limit {firecheck.LIMIT_C:.0f}:", {k: round(v) for k, v in stack.items()})
 
 
 def _all_cases(d):
@@ -460,8 +471,8 @@ def _uncertain(job):
     seeds, gross, name, retire, wear, choice = job
     _set(choice)
     pack.use(name, retire, wear=wear)
-    if pack.HOUSING and pack.CELL["pouch"]:
-        raise ValueError(f"{name} is a pouch cell; the {pack.HOUSING} housing is drawn for cylinders")
+    if pack.HOUSING and pack.CELL["pouch"] != (pack.HOUSING == "stack"):
+        raise ValueError(f"the {pack.HOUSING} housing is not drawn for the {name}")
     keys = ["eta", "torque", "esc", "boom", "wing", "rotor", "drive", "overhead", "wiring", "ambient"]
     keys += [f"{k}:{lay}" for k in ("body", "drag") for lay in mission.LAYOUTS]
     keys += ["prop", "systems"] + [f"{k}:{lay}" for k in ("empty", "remove") for lay in mission.LAYOUTS] + ["coax", "open_wing", "packs", "rotor_cd0", "copper", "iron", "gear_kg", "gear_loss", "download", "oswald", "cl_flight", "cruise_extra"]  # appended so that earlier parameters keep the values of earlier runs

@@ -8,6 +8,7 @@ import electrode
 import cell
 import json
 
+import firecheck
 import mission
 import pack
 import run
@@ -318,3 +319,43 @@ def test_design_choices_do_not_change_other_aircraft(monkeypatch):
 def test_a_pouch_cell_in_a_cylinder_housing_is_refused():
     with ProcessPoolExecutor(1) as ex, pytest.raises(ValueError):  # own process: the job changes module settings
         ex.submit(run._uncertain, (range(1), 280, "SA88", 90, "measured", dict(housing="sleeve", packs=4))).result()
+
+
+def test_stack_heat_check_ranks_the_sandia_stacks():
+    """Warmest stack that did not spread < coolest that did, with the limit between them."""
+    r = firecheck.sandia()
+    none, spread = [t for t, seen in r.values() if seen == "none"], [t for t, seen in r.values() if seen in ("all", "one more")]
+    assert max(none) <= firecheck.LIMIT_C + 0.5 < min(spread)
+    assert max(t for t, seen in r.values() if seen == "one more") < min(t for t, seen in r.values() if seen == "all")
+
+
+def test_stack_housing_passes_its_own_heat_check_and_insulation_alone_does_not():
+    assert all(firecheck.sa88(end=e, melted=m) < firecheck.LIMIT_C for e in (False, True) for m in (False, True))
+    assert firecheck.sa88(fins=False) > firecheck.LIMIT_C
+
+
+def test_stack_heat_check_conserves_heat():
+    """No losses, long time, whole stack: the average rise is heat over heat capacity, so the hottest neighbour ends at least that warm."""
+    t = firecheck.neighbour(5, 2, 100.0, 1.0, 50e3, 0.5, loss=0.0, t0=0.0, t_end=4000.0)
+    assert 100.0 <= t < 250.0
+    assert np.isclose(firecheck.neighbour(2, 0, 100.0, 1.0, 50e3, 0.01, loss=0.0, t0=0.0, t_end=4000.0, dt=0.5), 250.0, atol=3.0)
+
+
+def test_stack_housing_fits_only_the_pouch_cell_and_agrees_with_the_ratio():
+    pack.use("SA88", 90)
+    pack.HOUSING, old = "stack", pack.PACKS
+    pack.PACKS = 6
+    try:
+        b = pack.build(96.1, 1, 0)
+        kg = b["cells"] * pack.CELL["kg"]
+        parts = pack.housing("stack", 6, b["cells"], 1)
+        assert kg + sum(parts.values()) + 2 * (pack.PACK_EXTRA_KG[1] - 0.6) <= 96.1
+        assert not {"cell holders", "end shields", "aluminium block"} & set(parts)
+        clamp = parts["two end plates, foam"] / kg
+        assert 0.028 < clamp < 0.112                                     # two independent plate designs for stacks of 20 (battery-energy-density)
+        assert abs(sum(parts.values()) / kg / (0.51 + clamp) - 1) < 0.1  # X-57 housing ratio plus the clamp it does not have
+        pack.use("P60B", 90)
+        assert pack.build(96.1, 1, 0) is None
+    finally:
+        pack.HOUSING, pack.PACKS = None, old
+        pack.use("P45B")

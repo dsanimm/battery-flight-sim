@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import numpy as np
 
+import firecheck
 from mission import at
 from cell import CAPACITY_AH, ECM, MASS_KG, fitted_heat
 
@@ -28,58 +29,79 @@ CELL = dict(q=1.0, r=1.0, kg=MASS_KG, i_max=I_MAX, heat=1.0, copper=1.0, pouch=F
 COOLANT_G = (0, 15, 40)                  # g of water-glycol per cell; 0 = no cooling system at all
 PUMP_KG = 1.5                            # ASSUMED pump, hoses, controller
 
-# Step 2: battery housing built part by part. HOUSING = None uses the OVERHEAD ratio above; "block" or "sleeve" uses this table instead.
-# Each part: (optimistic, nominal, pessimistic), unit, concepts. Units: g per cell; kg per pack; kg/m2 of pack surface or of pack footprint;
-# kg per aircraft. Contactors, fuses and plugs are in mission.SYSTEMS_KG and PACK_EXTRA_KG, not here.
+# Battery housing built part by part. HOUSING = None uses the OVERHEAD ratio above; "block" and "sleeve" (round cells) or "stack" (the SA88 pouch, clamped)
+# use this table. Each part: (optimistic, nominal, pessimistic), unit, concepts. Units: g per cell; kg per pack; kg per clamped stack; kg/m2 of pack
+# surface or footprint; kg per aircraft. Contactors, fuses and plugs are in mission.SYSTEMS_KG and PACK_EXTRA_KG, not here.
 HOUSING = None
+ROUND, ALL, _G = "block sleeve", "block sleeve stack", firecheck.stack_grams()
 PARTS = {
     # ordinary pack
-    "current collectors, cell fuses": ((1.2, 2.0, 3.0), "cell", "both"),        # CALCULATED 1.4 g for 0.2 mm copper strip, both ends
-    "cell holders": ((1.5, 2.5, 4.0), "cell", "both"),                          # CALCULATED 1.4-2.8 g for two 2-3 mm glass-fibre plates
-    "monitoring board, sense wires": ((0.4, 0.6, 1.0), "pack", "both"),         # ASSUMED
-    "power cable, mounts": ((0.3, 0.55, 0.9), "pack", "both"),                  # ASSUMED
-    "case": ((1.2, 1.8, 2.6), "surface", "both"),                               # ASSUMED 0.8 mm carbon to 1 mm aluminium
+    "current collectors, cell fuses": ((1.2, 2.0, 3.0), "cell", ROUND),         # CALCULATED 1.4 g for 0.2 mm copper strip, both ends
+    "tab joints, tab board": ((1.5, 2.5, 4.0), "cell", "stack"),                # ASSUMED; 1 g for a 0.3 x 25 x 15 mm copper bar, rest glass-fibre board
+    "cell holders": ((1.5, 2.5, 4.0), "cell", ROUND),                           # CALCULATED 1.4-2.8 g for two 2-3 mm glass-fibre plates
+    "monitoring board, sense wires": ((0.4, 0.6, 1.0), "pack", ALL),            # ASSUMED
+    "power cable, mounts": ((0.3, 0.55, 0.9), "pack", ALL),                     # ASSUMED
+    "case": ((1.2, 1.8, 2.6), "surface", ALL),                                  # ASSUMED 0.8 mm carbon to 1 mm aluminium
+    # clamps the pouch cells at 0.21 MPa. CALCULATED: 1560 N on a stack; the side walls carry it at 5 MPa. 100 g = 4 mm aluminium plate, 1.5 mm bending
+    # allowance goes into the foam. Independent check: 2.8-11% of cell weight for stacks of 20 at 0.36 MPa (battery-energy-density, g6_pressure_mass)
+    "two end plates, foam": (tuple(2 * x + 0.01 for x in firecheck.STACK["plate"]), "stack", "stack"),
     # stops one burning cell spreading
     "aluminium block": ((12.0, 15.0, 20.0), "cell", "block"),                   # CALCULATED 12-16 g for 0.5-1.0 mm webs; NASA 19-cell block 20 g
     "mica wrap, base pad, glue": ((1.5, 2.2, 3.0), "cell", "block"),            # CALCULATED 1.1 g mica, rest ASSUMED; same build as the X-57 module
     "glass-fibre sleeve, glue": ((8.3, 8.5, 9.0), "cell", "sleeve"),            # Allen et al. 2025: 8 g on the P45B, no neighbour lost in 4 tests
-    "end shields": ((2.0, 4.0, 6.0), "footprint", "both"),                      # ASSUMED 1 mm mica or glass-fibre at both ends; P45B bottoms rupture in 20% of NASA tests
+    "aluminium fins": (tuple(_G["fins"]), "cell", "stack"),                     # CALCULATED from firecheck.STACK, sized by the heat check there
+    "aluminium side walls": (tuple(_G["walls"]), "cell", "stack"),              # CALCULATED, same
+    "aerogel, mica paper": (tuple(_G["insulation"]), "cell", "stack"),          # CALCULATED, same
+    "end shields": ((2.0, 4.0, 6.0), "footprint", ROUND),                       # ASSUMED 1 mm mica or glass-fibre at both ends; P45B bottoms rupture in 20% of NASA tests
+    "shield over tabs and under cells": ((2.0, 4.0, 6.0), "footprint", "stack"),  # ASSUMED as above; NASA Glenn: Amprius pouches vent near the tabs, a loose one burst
     # keeps a multi-cell fire away from everything else for 12 min. NO TEST EVIDENCE that this is enough
-    "vent, flame trap, hose": ((0.2, 0.4, 0.8), "pack", "both"),                # ASSUMED
-    "fire liner, half the surface": ((0.3, 0.55, 1.0), "surface", "both"),      # ASSUMED 3 mm ceramic felt and 0.1 mm steel on faces towards pilot and other packs
-    "shield for pilot and parachute": ((0.5, 0.9, 1.5), "aircraft", "both"),    # ASSUMED 0.6 m2
+    "vent, flame trap, hose": ((0.2, 0.4, 0.8), "pack", ALL),                   # ASSUMED
+    "fire liner, half the surface": ((0.3, 0.55, 1.0), "surface", ALL),         # ASSUMED 3 mm ceramic felt and 0.1 mm steel on faces towards pilot and other packs
+    "shield for pilot and parachute": ((0.5, 0.9, 1.5), "aircraft", ALL),       # ASSUMED 0.6 m2
 }
-CONCEPTS = ("block", "sleeve")
+CONCEPTS = ("block", "sleeve")            # the round-cell concepts
 PITCH_MM = dict(block=22.95, sleeve=23.2)  # cell spacing: bore 22.2 + 0.75 web; sleeve 21.55 cell + 2 x 0.75 wall + fit
 H_OUT = (40.0, 25.0, 15.0)               # W/m2/K outside the case. CALCULATED 24 for a 0.35 m plate in 12 m/s air; range ASSUMED
 LINER_R = 0.1                            # m2K/W, 3 mm ceramic felt
-SOAK = {"block": ("aluminium block", 0.9), "sleeve": ("glass-fibre sleeve, glue", 0.8)}  # part that warms up with the cells, J/g/K
+SOAK = {"block": (("aluminium block",), 0.9), "sleeve": (("glass-fibre sleeve, glue",), 0.8),
+        "stack": (("aluminium fins", "aluminium side walls"), 0.9)}  # parts that warm up with the cells, J/g/K
 SOAK_SHARE = 1.0                         # share of that heat capacity the cells can use. ASSUMED: the part follows its cell within about 10 s if it
                                          # touches through 0.1 mm of air; a loose fit gives less. Only a test of the built module can tell.
 
 
+def _stacks(cells):
+    """Clamped stacks in one pack."""
+    return np.ceil(cells / firecheck.STACK_CELLS - 1e-9)
+
+
 def _faces(cells, concept):
-    """Footprint and total surface in m2 of one flat pack: one layer of standing cells, 40 mm of vent space above them."""
+    """Footprint and total surface in m2 of one flat pack: one layer of standing cells, 40 mm of vent space above them. Stacks stand side by side."""
+    if concept == "stack":
+        n, st = _stacks(cells), firecheck.STACK
+        long = cells / n * (firecheck.CELL_PITCH + st["fin"][1] + st["gap"][1]) + 0.012
+        wide = n * (0.0603 + 2 * st["wall"][1] + 0.003)
+        return long * wide, 2 * long * wide + 2 * (long + wide) * 0.185  # 145 mm cell with tabs
     foot = cells * 0.866 * (PITCH_MM[concept] / 1e3) ** 2
     return foot, 2 * foot + 4 * np.sqrt(foot) * 0.11
 
 
-def housing(concept, packs, cells, s, only=None):
+def housing(concept, packs, cells, s):
     """Mass of every part in kg for the whole aircraft."""
     foot, surf = _faces(cells / packs, concept)
-    size = dict(cell=cells / 1e3, pack=packs, surface=packs * surf, footprint=packs * foot, aircraft=1.0)
-    return {k: at(v, s, "overhead") * size[u] for k, (v, u, c) in PARTS.items() if c in ("both", concept)}
+    size = dict(cell=cells / 1e3, pack=packs, stack=packs * _stacks(cells / packs), surface=packs * surf, footprint=packs * foot, aircraft=1.0)
+    return {k: at(v, s, "overhead") * size[u] for k, (v, u, c) in PARTS.items() if concept in c.split()}
 
 
 def housing_heat(concept, packs, cells, s):
     """(share of the test module's heat loss to air, extra heat capacity J/K per cell). Block: aluminium carries heat to every face.
-    Sleeve: glass fibre and still air, so only the floor under the cell bases works, plus a little through the air above. Both soak up heat."""
-    part, c_g = SOAK[concept]
+    Sleeve: glass fibre and still air, so only the floor under the cell bases works, plus a little through the air above.
+    Stack: fins and walls carry heat to the floor and the sides, half of the sides lined; nothing through the tab end. Metal and sleeves soak up heat."""
+    parts, c_g = SOAK[concept]
     foot, surf = _faces(cells / packs, concept)
     h = at(H_OUT, s, "ambient")
     lined = 1 / (1 / h + LINER_R)
-    ua = surf * (h + lined) / 2 if concept == "block" else foot * h + foot / (1 / 8.0 + 1 / lined)
-    return ua / (cells / packs) / (3 * fitted_heat().th["G_amb"]), SOAK_SHARE * c_g * at(PARTS[part][0], s, "overhead")
+    ua = {"block": surf * (h + lined) / 2, "sleeve": foot * h + foot / (1 / 8.0 + 1 / lined), "stack": foot * h + (surf - 2 * foot) * (h + lined) / 2}[concept]
+    return ua / (cells / packs) / (3 * fitted_heat().th["G_amb"]), SOAK_SHARE * c_g * sum(at(PARTS[p][0], s, "overhead") for p in parts)
 
 
 # Operating cases. A design must pass all six. land = power multiplier after a failure ('motor' and 'pack' are filled per design).
@@ -144,7 +166,7 @@ def worn(retire, wear="measured"):
 def build(battery_kg, s, coolant_g):
     """Largest layout that fits: PACKS x (series x parallel). Returns None if nothing fits."""
     if HOUSING:
-        if coolant_g or CELL["pouch"]:  # the parts table is for cylinders; a pouch pack uses the OVERHEAD ratio until its own parts are drawn
+        if coolant_g or CELL["pouch"] != (HOUSING == "stack"):  # "stack" is drawn for the SA88, the others for round cells
             return None
         # PACK_EXTRA_KG includes monitoring, which the parts table already charges to every pack
         room = battery_kg - (PACKS - 4) * (at(PACK_EXTRA_KG, s, "packs") - at(PARTS["monitoring board, sense wires"][0], s, "overhead"))
