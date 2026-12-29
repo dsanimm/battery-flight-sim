@@ -1,4 +1,4 @@
-"""python run.py fetch | validate | anchors | size | choices | budget | protect | stress [kg] | finalists     (results go to results/)"""
+"""python run.py fetch | validate | anchors | newcell | size | choices | budget | protect | stress [kg] | finalists     (results go to results/)"""
 from __future__ import annotations
 
 import json
@@ -118,7 +118,7 @@ def rows_for(designs, s, cases):
             amb, c_extra = pack.housing_heat(pack.HOUSING, pack.PACKS, d["cells"], s) if pack.HOUSING else (mission.at(pack.AMBIENT, s, "ambient"), 0.0)
             motor = mission.failure_factor(d, s)
             rows.append(dict(p_hover=p["hover"] / d["cells"], p_cruise=p[d.get("fly_at", "loiter")] / d["cells"],
-                             r_ext=mission.at(pack.R_WIRING, s, "wiring") if "r_ext" not in c else c["r_ext"], coolant_g=d["coolant_g"], amb=amb, c_extra=c_extra,
+                             r_ext=mission.at(pack.R_WIRING, s, "wiring") * pack.CELL["copper"] if "r_ext" not in c else c["r_ext"], coolant_g=d["coolant_g"], amb=amb, c_extra=c_extra,
                              t0=min(c["t0"], pack.PRECOOL_C), t_air=c["t0"], r=c["r"] * pack.CELL["r"], r_takeoff=c.get("r_takeoff", c["r"]) * pack.CELL["r"], q=c["q"] * pack.CELL["q"], land={"motor": motor, "pack": pack.PACKS / (pack.PACKS - 1)}.get(c["land"], c["land"]),
                              divert=isinstance(c["land"], str), p_divert=p["cruise"] / d["cells"], v_min=max(pack.V_PACK_MIN, pack.V_BUS_MIN / d["series"]),
                              goaround=c["goaround"], t_max=c["t_max"], soc_min=c["soc_min"]))
@@ -255,6 +255,14 @@ def cellmap():
             print("  ", *(round(y, 3) if isinstance(y, float) else y for y in x))
 
 
+def newcell(name="SA88"):
+    """Circuit model of a new cell from the maker's curves, scored on the rates it was not fitted to."""
+    fit, err = pack.fit_maker(name)
+    print(name, {k: np.round(v, 3).tolist() for k, v in fit.items()})
+    for r, e in sorted(err.items()):
+        print(f"{r:g}C {'fitted' if r in (1, 2, 4) else 'held out'}: rms {1e3 * np.sqrt((e**2).mean()):.0f} mV, worst {1e3 * e[np.abs(e).argmax()]:+.0f} mV")
+
+
 def _option(job):
     layout, name, retire, r_new, wear = job
     pack.use(name, retire, r_new, wear)
@@ -277,6 +285,7 @@ CHOICES = {  # each differs from the agreed design in one thing: open multicopte
     "agreed design": {}, "light pack, no fire protection": dict(pack="light"), "closed shell": dict(cabin="shell"), "no parachute": dict(chute=False),
     "80 kg pilot": dict(pilot=80.0), "land within 1 min": dict(divert=60.0), "land at once": dict(divert=0.0),
     "pack cooled to 25 C before flight": dict(precool=25.0), "eight packs": dict(packs=8), "open winged frame": dict(wing="open"),
+    **{f"{n} packs, cooled{t}": dict(packs=p, precool=25.0) | x for n, p in (("five", 5), ("six", 6), ("seven", 7)) for t, x in (("", {}), (", geared", dict(gears=(5.0, 6.0))))},
     "open winged frame, cooled pack": dict(wing="open", precool=25.0), "eight packs, cooled": dict(packs=8, precool=25.0),
     **{f"{h}, {n} packs{t}": dict(housing=h, packs=p) | x for h in pack.CONCEPTS for n, p in (("four", 4), ("eight", 8))
        for t, x in (("", {}), (", cooled", dict(precool=25.0)), (", cooled, geared", dict(precool=25.0, gears=(5.0, 6.0))))},
@@ -558,5 +567,5 @@ def finalists():
 
 if __name__ == "__main__":
     {"fetch": cell.fetch, "validate": validate, "anchors": anchors, "size": size, "stress": stress, "finalists": finalists,
-     "cellmap": cellmap, "options": options, "choices": choices, "budget": budget, "protect": protect, "wear": wear, "wear_fetch": ageing.fetch,
+     "cellmap": cellmap, "newcell": newcell, "options": options, "choices": choices, "budget": budget, "protect": protect, "wear": wear, "wear_fetch": ageing.fetch,
      "loading_fit": loading_fit, "loading_test": loading_test}[sys.argv[1]](*(int(a) if a.isdigit() else a for a in sys.argv[2:]))

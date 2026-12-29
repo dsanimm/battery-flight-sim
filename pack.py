@@ -24,7 +24,7 @@ AMBIENT = (1.0, 0.5, 0.0)                # share of the module's measured heat l
 PRECOOL_C = 99.0                         # pack temperature at lift-off if it is cooled on the ground below the air temperature; 99 = not cooled
 PACKS = 4                                # independent packs; every motor can draw from all that are left
 PACK_EXTRA_KG = (0.8, 1.2, 1.8)          # ASSUMED contactors, fuse, monitoring and plugs for each pack beyond four (four are in mission.SYSTEMS_KG)
-CELL = dict(q=1.0, r=1.0, kg=MASS_KG)   # cell under study relative to the P45B; Phase 3 changes this per job
+CELL = dict(q=1.0, r=1.0, kg=MASS_KG, i_max=I_MAX, heat=1.0, copper=1.0)   # cell under study relative to the P45B; Phase 3 changes this per job
 COOLANT_G = (0, 15, 40)                  # g of water-glycol per cell; 0 = no cooling system at all
 PUMP_KG = 1.5                            # ASSUMED pump, hoses, controller
 
@@ -107,6 +107,12 @@ CELLS = {
     "P45B": dict(q=1.0, r=1.0, kg=MASS_KG, dv=(0,) * 8),
     "P50B": dict(q=5.0 / 4.5, r=0.91, kg=0.071, dv=(-0.153, -0.176, -0.153, -0.155, -0.079, -0.040, -0.018, -0.056)),
     "P60B": dict(q=5.8 / 4.5, r=0.853, kg=0.075, dv=(-0.148, -0.200, -0.244, -0.223, -0.134, -0.062, -0.048, -0.060)),
+    # Amprius SA88 silicon-anode pouch cell, 365 Wh/kg, 10C (datasheet AMP-TDS-SA88-R3). q, r and dv FITTED to the maker's 1C, 2C and 4C curves
+    # (`run.py newcell`); the 6C and 8C curves, not used in the fit, come back within 30 mV rms. heat: J/K as a P45B of the same weight, ASSUMED.
+    # copper: joint and wiring ohm per cell; the same copper per Ah as with the P60B. Temperature dependence and wear are ASSUMED as for the others.
+    # It needs 30 PSI of clamping and has NO public fire test. The maker gives 200 cycles (1C up, 3C down) to 80%.
+    "SA88": dict(q=10.19 / 4.5, r=0.301, kg=0.0965, dv=(-0.195, -0.212, -0.264, -0.265, -0.202, -0.132, -0.137, -0.092),
+                 i_max=102.0, heat=0.0965 / 0.070, copper=5.8 / 10.19),
 }
 # Capacity left at retirement and the resistance growth that goes with it: medians MEASURED on 20 Sony VTC6 cells flown to end of life
 # (ageing.py, results/ageing.json). Growth is larger for the takeoff hover (cool cell) than for the landing hover (warm cell).
@@ -121,7 +127,8 @@ def use(name="P45B", retire=80, r_new=None, wear="measured"):
     """Select the cell and the retirement rule for every later calculation in this process. r_new overrides the cell's resistance.
     wear="harsh" keeps the larger takeoff growth for the whole flight."""
     c = CELLS[name]
-    CELL.update(q=c["q"], r=c["r"] if r_new is None else r_new, kg=c["kg"])
+    CELL.update(q=c["q"], r=c["r"] if r_new is None else r_new, kg=c["kg"],
+                i_max=c.get("i_max", I_MAX), heat=c.get("heat", 1.0), copper=c.get("copper", 1.0))
     for m in (_AVERAGE, _WEAKEST):
         m.tab = ECM().tab
         m.tab[:, :, :2] += np.interp(m.soc, SOC_DV, c["dv"])[None, :, None]
@@ -182,7 +189,7 @@ class _Batch:
         """Advance dt at average-cell power P. Returns the limit hit per flight ('' = none) and a log."""
         a, w = _AVERAGE, _WEAKEST
         r, th, T = self.row, fitted_heat().th, self.T
-        c, cp, g_cool = (th["C_cell"] + r["c_extra"]) / 3, th["C_plate"] / 4, fitted_heat().g_cool(0.1) / 4
+        c, cp, g_cool = (th["C_cell"] * CELL["heat"] + r["c_extra"]) / 3, th["C_plate"] / 4, fitted_heat().g_cool(0.1) / 4
         a.r_scale, a.q_ah = r["r"], CAPACITY_AH * r["q"]
         w.r_scale, w.q_ah = r["r"] * SPREAD["r"], CAPACITY_AH * r["q"] * SPREAD["q"]
         Tm = T[:3].mean(0)
@@ -194,14 +201,14 @@ class _Batch:
             for k in x:
                 x[k] = np.where(np.isfinite(x[k]), x[k], 0.0)
         on, q = r["coolant_g"] > 0, z["q"] / 3
-        qj, air = iw**2 * th["R_joint"], r["amb"] * th["G_amb"] * (r["t_air"] - T[:3])  # joint heats the top node
+        qj, air = iw**2 * th["R_joint"] * CELL["copper"], r["amb"] * th["G_amb"] * (r["t_air"] - T[:3])  # joint heats the top node
         f1, f2 = th["G_ax"] * (T[1] - T[0]), th["G_ax"] * (T[2] - T[1])
         fb, fc = on * th["G_base"] * (T[3] - T[2]), on * g_cool * (T[4] - T[3])
         self.T = T + dt * np.stack([(q + qj + f1 + air[0]) / c, (q - f1 + f2 + air[1]) / c, (q - f2 + fb + air[2]) / c, (fc - fb) / cp,
                                     -fc / np.maximum(r["coolant_g"] * 3.5, 1.0)])
         hot = self.T[:3].max(0)
         why = np.where(bad | (o["V"] < r["v_min"]) | (z["V"] < V_CELL_MIN), "voltage",
-                       np.where(iw > I_MAX, "current", np.where(hot > r["t_max"], "heat",
+                       np.where(iw > CELL["i_max"], "current", np.where(hot > r["t_max"], "heat",
                                 np.where(self.xw["soc"] < r["soc_min"], "energy", "")))).astype("<U8")
         return why, dict(hot=hot, V=o["V"], I=iw, soc=self.xw["soc"])
 
@@ -237,7 +244,7 @@ def longest(row, dt=2.5, mark_s=10.0):
     row = dict(divert=np.zeros(n, bool), p_divert=np.zeros(n), v_min=np.full(n, V_PACK_MIN), t_air=row["t0"], c_extra=np.zeros(n)) | row
     out, why = np.zeros(n), np.full(n, "power", dtype="<U8")
     log = {k: np.full(n, np.nan) for k in ("peak", "vlow", "i_max", "soc_land")}
-    act = np.where(row["p_hover"] < 165)[0]  # beyond ~2.4 kW/kg this cell cannot even take off
+    act = np.where(row["p_hover"] < 165 * CELL["q"])[0]  # beyond ~2.4 kW/kg a P45B cannot even take off
     b = _Batch(row).pick(act)
     fail = np.full(len(act), "", dtype="<U8")
     r_later = b.row["r"]
@@ -302,3 +309,25 @@ def longest(row, dt=2.5, mark_s=10.0):
     for k in log:
         log[k][act] = g[k]
     return out, why, log
+
+
+def fit_maker(name, rates=(1, 2, 4)):
+    """Fit q, r and dv of a new cell to the maker's discharge curves at the given C-rates, flown at the maker's measured temperature.
+    Returns (entry for CELLS, {rate: voltage error in V over 0-93% discharge, model minus maker}) for every rate on the sheet."""
+    import json
+    from pathlib import Path
+    from scipy.optimize import least_squares
+    d = json.loads((Path(__file__).parent / "results" / "maker_curves.json").read_text())[name]
+    q, runs = d["curves"]["0.2"]["ah"][-1], {}
+    for k, c in d["curves"].items():
+        ah, current = np.linspace(0, c["ah"][-1], 160), float(k) * d["rated_ah"]
+        runs[float(k)] = (ah, ah / current * 3600, np.full(160, current), np.interp(ah, c["ah"], c["V"]), np.interp(ah, c["ah_T"], c["T"]))
+
+    def errors(p, use):
+        m = ECM(r_scale=np.exp(p[0]))
+        m.q_ah = q
+        m.tab[:, :, :2] += np.interp(m.soc, SOC_DV, p[1:])[None, :, None]
+        return {r: (m.replay(t, T, I=i)["V"] - V)[ah < 0.93 * q] for r, (ah, t, i, V, T) in runs.items() if r in use}
+
+    s = least_squares(lambda p: np.concatenate([*errors(p, rates).values(), 0.02 * p[1:]]), np.r_[np.log(0.4), np.zeros(len(SOC_DV))])
+    return dict(q=q / CAPACITY_AH, r=float(np.exp(s.x[0])), dv=s.x[1:].tolist()), errors(s.x, runs)

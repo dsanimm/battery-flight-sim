@@ -108,7 +108,7 @@ def test_cell_selection_resets_cleanly():
     pack.use("P50B", 90)
     assert pack.CASES["worn hot"]["q"] == 0.9 and pack._AVERAGE.params(0.2, 45.0)[1] < cell.ECM().params(0.2, 45.0)[1] - 0.1
     pack.use()
-    assert pack.CELL == dict(q=1.0, r=1.0, kg=0.070) and pack.CASES["worn"]["r"] == 1.41
+    assert pack.CELL["r"] == 1.0 and pack.CASES["worn"]["r"] == 1.41
     assert np.allclose(pack._AVERAGE.tab, cell.ECM().tab)
 
 
@@ -219,3 +219,19 @@ def test_housing_is_charged_in_full_and_changes_the_heat_path():
         assert not {"aluminium block": "sleeve", "glass-fibre sleeve, glue": "block"}.items() & {k: c for k in pack.housing(c, 4, 800, 1)}.items()
     pack.HOUSING = None
     pack.use()
+
+
+def test_new_cell_model_predicts_rates_it_was_not_fitted_to():
+    fit, err = pack.fit_maker("SA88")
+    entry = pack.CELLS["SA88"]
+    assert abs(fit["r"] / entry["r"] - 1) < 0.02 and np.abs(np.subtract(fit["dv"], entry["dv"])).max() < 0.005 and abs(fit["q"] - entry["q"]) < 0.01
+    for r in (6.0, 8.0):
+        assert np.sqrt((err[r] ** 2).mean()) < 0.035
+    assert entry["r"] * entry["q"] * entry["kg"] > 0
+
+
+def test_new_cell_brings_its_own_limits_and_leaves_no_trace():
+    pack.use("SA88", 90)
+    assert pack.CELL["i_max"] == 102.0 and pack.CELL["heat"] > 1.3 and pack.CELL["copper"] < 0.6
+    pack.use("P45B")
+    assert pack.CELL == dict(q=1.0, r=1.0, kg=cell.MASS_KG, i_max=45.0, heat=1.0, copper=1.0)
