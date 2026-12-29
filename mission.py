@@ -82,7 +82,12 @@ COAX = (1.22, 1.28, 1.41)            # extra induced power of stacked rotors, bo
                                      # contracted wake 1.22-1.28, both in one plane 1.41 (https://www.sciepublish.com/article/pii/396, Table 1)
 ROTOR_KG_M2 = (0.7, 0.9, 1.3)        # ASSUMED helicopter rotor, hub, mast per disc m2
 DRIVE_W_KG = (3500.0, 2500.0, 1800.0)  # ASSUMED helicopter dual motor + gearbox
-WING = dict(cd0=0.012, oswald=1.4, cl_max=1.2, eta_prop=0.75)  # tandem; drag tuned to BlackFly's published range
+WING = dict(cd0=0.012, eta_prop=0.75)  # drag tuned to BlackFly's published range
+# Two wings in tandem, against one wing of the same span carrying everything. Same far-wake theory: 1.14 when the wakes pass 6% of the span
+# apart, 1.25 at 20%, less the usual 5-10% for a real wing. Was 1.4 until 2026-12-29, which no realistic spacing gives.
+OSWALD = (1.25, 1.10, 1.00)
+# Highest lift coefficient used in flight. Helix flies at 1.05 (258 kg, 5 m2, 28 m/s); 0.9 keeps 15% speed above the stall at 1.2. Was 1.2.
+CL_FLIGHT = (1.05, 0.90, 0.80)
 TRIMS = ("power", "peak")
 WING_ASPECT = (6.0, 8.0, 10.0)        # span / chord of each of the two wings; 10 is a practical cap for this size
 MAX_WIDTH_M = {"multicopter": 5.0, "winged": 8.0, "helicopter": 8.0}
@@ -139,11 +144,11 @@ def ideal_hover_w(m, area, rho=RHO0):
     return (m * G) ** 1.5 / np.sqrt(2 * rho * area)
 
 
-def rotor_shaft_w(L, m, area, v, rho, drag_n, kappa=None, vtip=None, cd0=None, download=None, slow=1.0):
+def rotor_shaft_w(L, m, area, v, rho, drag_n, kappa=None, vtip=None, cd0=None, download=None, slow=1.0, wake=1.0):
     """Edgewise rotor: induced (Glauert) + profile + parasite. v=0 is hover. slow = tip speed over hover tip speed at the same thrust."""
     vtip, cd0 = (vtip or L["vtip"]) * slow, (cd0 or L["cd0"][1]) * _drag(L["ct_sigma"] / slow**2) / _drag(L["ct_sigma"])
     T = np.hypot(m * G * (1 + (L["download"] if download is None else download)), drag_n)
-    vh2 = T / (2 * rho * area)
+    vh2 = T / (2 * rho * area) * wake
     vi = np.sqrt(np.sqrt(v**4 / 4 + vh2**2) - v**2 / 2)
     p0 = T * vtip * cd0 / (8 * L["ct_sigma"] / slow**2)
     return ((kappa or L["kappa"]) * T * vi + p0 * (1 + 4.65 * (v / vtip) ** 2) + drag_n * v) * (1 + L["tail"])
@@ -153,6 +158,46 @@ def _drag(x):
     """Blade drag at blade loading x over drag at 0.09: the usual helicopter polar 0.0087 - 0.0216 a + 0.4 a^2 at the mean blade angle a."""
     f = lambda a: 0.0087 - 0.0216 * a + 0.4 * a * a
     return f(6 * x / 5.7) / f(6 * 0.09 / 5.7)
+
+
+# Multicopter cruise power over what the wake theory gives. Fixed on 2026-12-29 before any of our designs was rerun. Jetson ONE (95 kg pilot, 60 kg of
+# battery) then flies 19 min in the model; its maker says about 20 and flew 17.7 km at 60 km/h. DJI drones publish a cruise-to-hover power ratio of 0.86-1.00
+# where the theory gives 0.68-0.78 (stacked cargo drones FlyCart 30 and 100 are the worst), hence the long upper end.
+CRUISE_EXTRA = (1.0, 1.10, 1.30)
+HEADING = "edge"                     # which way a multicopter flies: "edge" = two arms in front (every one on sale), "corner" = one arm in front
+REAR_UP = 0.0                        # height of the rearmost rotors above the front ones over rotor diameter, so that they miss the front wake
+COAX_GAP = 0.25                      # vertical distance inside a stacked pair over rotor diameter; ASSUMED
+
+
+@lru_cache(maxsize=None)
+def _wake_table(arms, stacked, heading, rear_up=0.0, gap=0.25):
+    """Cruise induced power over that of the same rotors flying alone, against the slope at which the wake sinks (0 to 1.5).
+
+    Far-wake wing theory (Munk): fore-and-aft distance does not matter, only sideways and vertical distance to the other wakes. Elliptic loading."""
+    t = (np.arange(200) + 0.5) / 200 * np.pi
+    u, w = 0.5 * np.cos(t), np.sin(t) ** 2 / (np.sin(t) ** 2).sum()
+
+    def felt(y, z):  # share of a rotor's own downwash that an equal rotor y sideways and z above or below its wake feels
+        Z = (u + y) + 1j * (abs(z) + 1e-9)
+        return float((w * np.real(1 - Z / (np.sqrt(Z - 0.5) * np.sqrt(Z + 0.5)))).sum())
+
+    ring = 1.05 / (2 * np.sin(np.pi / arms))
+    a = 2 * np.pi * np.arange(arms) / arms + (np.pi / arms if heading == "edge" else 0.0)
+    front = np.cos(a).max()
+    at_ = [(ring * np.cos(x), ring * np.sin(x), k * gap + rear_up * (1 - np.cos(x) / front) / 2) for x in a for k in range(2 if stacked else 1)]
+    slopes = np.linspace(0, 1.5, 31)
+    return slopes, np.array([sum(1.0 if p is q else felt(p[1] - q[1], p[2] - q[2] + (q[0] - p[0]) * g) for p in at_ for q in at_) / len(at_) for g in slopes])
+
+
+def wake_factor(d, v, vh2, lean, hover):
+    """Factor on disc loading for the wakes of the other rotors: `hover` at rest, the far-wake value at speed, blended by how flat the wake lies."""
+    if d["layout"] != "multicopter":
+        return hover
+    v = np.asarray(v, float)
+    vi = np.sqrt(np.sqrt(v**4 / 4 + vh2**2) - v**2 / 2)
+    slope, table = _wake_table(d["n"] // 2 if d["rotors"] == "coax" else d["n"], d["rotors"] == "coax", HEADING, REAR_UP, COAX_GAP)
+    flat = v**2 / (v**2 + vi**2)
+    return hover + flat * (np.interp(1.5 * vi / np.maximum(v, 1.0) + lean, slope, table) - hover)
 
 
 def slowing(vtip, loading, vh2, v, sin_a):
@@ -180,9 +225,11 @@ def _geometry(d):
 
 
 def _shaft(d, s, v, rho, drag_n, slow=1.0):
-    L = LAYOUTS[d["layout"]]
-    return rotor_shaft_w(L, d["gross"], _geometry(d)[0], v, rho, drag_n, L["kappa"] * (at(COAX, s, "coax") if d["rotors"] == "coax" else 1.0),
-                         d.get("vtip"), at(L["cd0"], s, "rotor_cd0"), at(DOWNLOAD, s, "download") if d["layout"] == "multicopter" else None, slow)
+    L, stacked = LAYOUTS[d["layout"]], at(COAX, s, "coax") if d["rotors"] == "coax" else 1.0
+    load = at(DOWNLOAD, s, "download") if d["layout"] != "helicopter" else L["download"]
+    W, area = d["gross"] * G * (1 + load), _geometry(d)[0]
+    return rotor_shaft_w(L, d["gross"], area, v, rho, drag_n, L["kappa"], d.get("vtip"), at(L["cd0"], s, "rotor_cd0"), load, slow,
+                         wake_factor(d, v, W / (2 * rho * area), drag_n / W, stacked**2))
 
 
 def _slowing(d, s, v, rho, drag_n):
@@ -240,12 +287,12 @@ def powers(d, s, rho=RHO0):
     if d["layout"] == "winged":
         S, W = d["wing_area"], m * G
         area_m2 = OPEN_WING_DRAG if CHOICE["wing"] == "open" else L["drag_area"]
-        drag = q * (at(area_m2, s, "drag:" + d["layout"]) + S * WING["cd0"]) + W**2 / (q * np.pi * d["span"] ** 2 * WING["oswald"])
-        p = np.where(W / (q * S) <= WING["cl_max"], drag * v / WING["eta_prop"] / eta, np.inf)
+        drag = q * (at(area_m2, s, "drag:" + d["layout"]) + S * WING["cd0"]) + W**2 / (q * np.pi * d["span"] ** 2 * at(OSWALD, s, "oswald"))
+        p = np.where(W / (q * S) <= at(CL_FLIGHT, s, "cl_flight"), drag * v / WING["eta_prop"] / eta, np.inf)
     else:
         drag = q * at(L["drag_area"], s, "drag:" + d["layout"])
         slow = _slowing(d, s, v, rho, drag)
-        p = elec(_shaft(d, s, v, rho, drag, slow), slow)
+        p = elec(_shaft(d, s, v, rho, drag, slow) * (at(CRUISE_EXTRA, s, "cruise_extra") if d["layout"] == "multicopter" else 1.0), slow)
     i, j = int(np.argmin(p)), int(np.argmin(p / v))
     return dict(hover=hover, loiter=p[i], v_loiter=v[i], cruise=p[j], v_cruise=v[j], v=v, p=p)
 
@@ -272,7 +319,7 @@ def _parts(d, s, motors_kg=None):
     motor, esc, _, peak, box, _ = _motor(d, s)
     m["rotor"] = n * at(PROP_KG, s, "prop") * d["D"] ** 2.5
     m["drive"] = n * ((motor if motors_kg is None else motors_kg / n) + esc) * 1.1 + n * box  # +10% cable
-    m["booms"] = (1.0 if name == "multicopter" else 0.5) * at(BOOM_KG_NM, s, "boom") * gross * G * peak * arm
+    m["booms"] = (1.0 if name == "multicopter" else 0.5) * at(BOOM_KG_NM, s, "boom") * gross * G * peak * (arm + (REAR_UP * d["D"] / 2 if name == "multicopter" and d is not BODY_FROM[name]["d"] else 0.0))
     if name == "winged":
         m["wing"] = at(WING_FACTOR, s, "wing") * wing_kg(gross, d["span"], d["wing_area"])
     return m

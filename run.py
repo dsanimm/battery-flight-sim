@@ -286,7 +286,10 @@ CHOICES = {  # each differs from the agreed design in one thing: open multicopte
     "agreed design": {}, "light pack, no fire protection": dict(pack="light"), "closed shell": dict(cabin="shell"), "no parachute": dict(chute=False),
     "80 kg pilot": dict(pilot=80.0), "land within 1 min": dict(divert=60.0), "land at once": dict(divert=0.0),
     "pack cooled to 25 C before flight": dict(precool=25.0), "eight packs": dict(packs=8), "open winged frame": dict(wing="open"),
-    **{f"{n} packs, cooled{t}": dict(packs=p, precool=25.0) | x for n, p in (("five", 5), ("six", 6), ("seven", 7)) for t, x in (("", {}), (", geared", dict(gears=(5.0, 6.0))))},
+    **{f"{n} packs, cooled{t}": dict(packs=p, precool=25.0) | x for n, p in (("five", 5), ("six", 6), ("seven", 7))
+       for t, x in (("", {}), (", rear rotors raised", dict(rear_up=0.3)), (", corner first", dict(heading="corner")),
+                    (", geared", dict(gears=(5.0, 6.0))), (", rear rotors raised, geared", dict(rear_up=0.3, gears=(5.0, 6.0))))},
+    "sleeve, four packs, cooled, rear rotors raised": dict(housing="sleeve", packs=4, precool=25.0, rear_up=0.3),
     **{f"open winged frame, {n} packs, cooled{t}": dict(wing="open", packs=p, precool=25.0) | x for n, p in (("four", 4), ("five", 5))
        for t, x in (("", {}), (", geared", dict(gears=(5.0, 6.0))))},
     "open winged frame, cooled pack": dict(wing="open", precool=25.0), "eight packs, cooled": dict(packs=8, precool=25.0),
@@ -301,6 +304,7 @@ def _set(c):
     pack.OVERHEAD, pack.PACKS, pack.DIVERT_S = pack.OVERHEADS[c.pop("pack", "contained")], c.pop("packs", 4), c.pop("divert", pack.DIVERT_S)
     pack.PRECOOL_C, pack.HOUSING = c.pop("precool", 99.0), c.pop("housing", None)
     mission.GEARS = c.pop("gears", (1.0,))
+    mission.HEADING, mission.REAR_UP = c.pop("heading", "edge"), c.pop("rear_up", 0.0)
     mission.PILOT_KG = (c.pop("pilot", mission.PILOT_KG[1]),) * 3
     mission.CHOICE.update(c)
 
@@ -451,7 +455,7 @@ def _uncertain(job):
     pack.use(name, retire, wear=wear)
     keys = ["eta", "torque", "esc", "boom", "wing", "rotor", "drive", "overhead", "wiring", "ambient"]
     keys += [f"{k}:{lay}" for k in ("body", "drag") for lay in mission.LAYOUTS]
-    keys += ["prop", "systems"] + [f"{k}:{lay}" for k in ("empty", "remove") for lay in mission.LAYOUTS] + ["coax", "open_wing", "packs", "rotor_cd0", "copper", "iron", "gear_kg", "gear_loss", "download"]  # appended so that earlier parameters keep the values of earlier runs
+    keys += ["prop", "systems"] + [f"{k}:{lay}" for k in ("empty", "remove") for lay in mission.LAYOUTS] + ["coax", "open_wing", "packs", "rotor_cd0", "copper", "iron", "gear_kg", "gear_loss", "download", "oswald", "cl_flight", "cruise_extra"]  # appended so that earlier parameters keep the values of earlier runs
     items, tag, worlds = [], [], []
     for n, seed in enumerate(seeds):
         rng = np.random.default_rng(seed)

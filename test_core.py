@@ -248,3 +248,23 @@ def test_fixed_pitch_rotor_slows_down_as_nasa_measured():
         assert 1.14 < extra < 1.26
     m = mission.LAYOUTS["multicopter"]
     assert mission.slowing(140.0, m["ct_sigma"], 45.0, 0.0, 0.0) == pytest.approx(1.0, abs=1e-6)
+
+
+def test_wakes_of_other_rotors_cost_power_as_wing_theory_says():
+    one = mission._wake_table(1, True, "edge", 0.0, 1e-6)[1]
+    assert one[0] == pytest.approx(2.0, abs=1e-3)  # two rotors in one place carry like one rotor with twice the load
+    edge, raised, corner = (mission._wake_table(4, True, h, up)[1][:8] for h, up in (("edge", 0.0), ("edge", 0.3), ("corner", 0.0)))
+    assert (edge > raised).all() and (edge > corner).all() and edge.max() < 4.0
+    d = dict(layout="multicopter", n=8, rotors="coax")
+    assert float(mission.wake_factor(d, 0.0, 50.0, 0.0, 1.64)) == pytest.approx(1.64)
+
+
+def test_model_flies_the_two_real_aircraft_about_as_far_as_their_makers_say():
+    base = dict(n=8, trim="power", motor=1.0, gear=1.0)
+    p = mission.powers(base | dict(layout="multicopter", gross=210, D=1.2, rotors="coax", span=0.0, wing_area=0.0, vtip=140.0), 1, 1.225)
+    jetson = 2 + 60 * (10.7 - p["hover"] / 3e4) / (p["loiter"] / 1e3)  # 60 kg of battery at 0.2 kWh/kg, 90% used, 2 min of hover; maker: about 20
+    assert 16 < jetson < 21
+    old, mission.CL_FLIGHT = mission.CL_FLIGHT, (1.06,) * 3  # Helix cruises at 28 m/s, closer to its stall than we allow ourselves
+    p = mission.powers(base | dict(layout="winged", gross=258, D=0.91, rotors="flat", span=4.14, wing_area=5.0, vtip=150.0), 1, 1.225)
+    mission.CL_FLIGHT = old
+    assert 25 < (6.4 - p["hover"] / 3e4) / (p["p"][22] / 1e3) * 28 * 3.6 < 36  # km on 80% of 8 kWh; maker: 32
