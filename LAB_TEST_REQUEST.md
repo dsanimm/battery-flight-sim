@@ -72,34 +72,36 @@ let the tester add this loss: cell power = table power + current squared x 1.14 
 
 ## Test 2. Single cells, fire. Decides which stack is worth building
 - At least 10 per condition, clamped at 0.21 MPa: full charge and 50% charge; flat heater on one face and near the tabs; some aged cells. Slow oven or calorimeter runs for the start temperature, on new and aged full cells.
-- **Body heat**, in kJ: heat the clamped cell gives to its two clamping blocks and side fixtures within 10 minutes of the start of runaway, plus what is still in the body, counted from 60 degC, minus the heater's part. Gas and
-  ejected material count separately. Use the highest value measured.
-- **Start temperature**: average of the two faces when the cell first heats itself faster than 1 degC per minute (slow heating), or when runaway begins (fast heating on one face). Use the lowest value measured.
+- **Body heat**, in kJ: heat the clamped cell gives to its two clamping blocks and side fixtures within 10 minutes of the start of runaway, plus what is still in the body, counted from 60 degC, minus only the heater energy
+  delivered in those 10 minutes. Gas and ejected material count separately. Use the highest value measured.
+- **Start temperature**: only from the slow oven or calorimeter runs, where the whole cell has one temperature: the temperature at which it first heats itself faster than 1 degC per minute. At least 3 new and 3 aged cells; use the
+  lowest. Runs heated on one face do not count for this: their hot spot can be tens of degrees above both faces' average.
 - Also: peak temperature, total heat, mass and gas thrown out, where the pouch opens, damage by melting to a 0.3 mm aluminium fin on its face.
 - We assume 81 kJ of body heat; the cell stores 127 kJ of charge, and more can come from its chemistry. 81 is a guess from the peak temperature of a similar Amprius cell that NASA overcharged while clamped, not a measurement.
-- Our heat balance, worst place in the stack for the fire to start, start at 60 degC, average over the hottest neighbour's thickness:
+- Our heat balance, worst place in the stack for the fire to start, start at 60 degC. "Hottest layer" is the hottest fifth of the neighbour's thickness, where runaway would begin; the average is only for comparison:
 
-  | body heat | stack A or B | stack H |
+  | body heat | stack A or B, hottest layer (average) | stack H, hottest layer (average) |
   |---|---|---|
-  | 60 kJ | 148 degC | 117 degC |
-  | 81 kJ | 178 degC | 137 degC |
-  | 100 kJ | 206 degC | 155 degC |
-  | 127 kJ | 245 degC | 181 degC |
+  | 60 kJ | 163 degC (148) | 131 degC (117) |
+  | 81 kJ | 199 degC (178) | 156 degC (137) |
+  | 100 kJ | 231 degC (206) | 179 degC (155) |
+  | 127 kJ | 278 degC (245) | 211 degC (181) |
 
-  Gas, flame and the neighbour's own reactions are not included, so these numbers can rule a stack out but not in. The same method puts ten published Sandia stacks of another pouch cell in the right groups (no spread up to 189 degC, spread
+  Gas, flame and the neighbour's own reactions are not included, so these numbers can rule a stack out but not in. The same method puts ten published Sandia stacks of another pouch cell in the right groups (by average: no spread up to 189 degC, spread
   from 204 degC), but that limit does not carry over: NASA's overcharged Amprius cells started at 52 and 86 degC. Only the start temperature measured here counts.
-- Decision, first line that fits. "Neighbour" is the table value for the measured body heat; we recalculate it with the measured heat capacity and conduction. 20 degC is our own margin:
+- Decision, first line that fits. "Neighbour" is the HOTTEST LAYER in the table for the measured body heat; we recalculate it with the measured heat capacity and conduction. 20 degC is our own margin:
 
   | measured | then |
   |---|---|
+  | body heat above 127 kJ | stop and recalculate with us |
   | start temperature at least 20 degC above the neighbour in stack A or B | test 3 with that stack |
   | start temperature at least 20 degC above the neighbour in stack H | test 3 with H, after 1b and 1c on its profile |
-  | neither, or body heat above 127 kJ | stop. Redesign, or fall back to round cells (Molicel P60B in glass-fibre sleeves, calculated 20 min) |
+  | neither | stop. Redesign, or fall back to round cells (Molicel P60B in glass-fibre sleeves, calculated 20 min) |
 
 ## Test 3. Stacks: does one burning cell set off its neighbours? (screening)
 - First stacks of 11 cells with both end plates and full side walls, then one full stack of 34. Cells unmodified except the trigger, electrically connected as in the pack, clamped, in the worst condition from test 2.
 - Start at 60 degC (EASA: 55 degC or the highest operating temperature, whichever is higher). Trigger, each in its own test: the last cell at an end; the second and the third from the end, where thick insulation changes to thin; one in the
-  middle. Our calculation puts the end worst, but the four are within a few degrees and gas is not in it.
+  middle. Our calculation puts the third cell worst if its fin melts (hottest layer 199 degC, the others 180 to 195), and gas is not in it.
 - Prove that the trigger cell really went into thermal runaway; otherwise the test does not count. Record temperature on both faces of the nearest three cells on each side, fins, walls and every voltage for 8 hours.
 - Pass: no other cell goes into thermal runaway in any test, shown by temperature and voltage. No visible flame is not enough.
 - Watch for three things our calculation leaves out: hot gas from the vent reaching the tabs next door, melting of the burning cell's fin, and arcing between tabs (up to 143 V within one stack, 424 V across the pack).
@@ -113,7 +115,16 @@ let the tester add this loss: cell power = table power + current squared x 1.14 
   | each pack is its own system | 20 cells | 21 | 21 |
   | all packs are one system | 120 cells, more than a pack (100) | 122, more than a pack (101) | 101, a whole pack |
 
-  If A or B counts as one system, burning one whole pack does NOT reach the 20%: cells of a second pack must be set off too, and the pass rules below then apply to the packs that are left. We want one whole pack burned in any case.
+  If A or B counts as one system, burning one whole pack does NOT reach the 20%: cells of a second pack must be set off too, and the pass rules below then apply to the four packs that are left. They carry more, and only a shorter
+  flight survives that. The flight set-up of test b) then uses these loads; H burns one pack and keeps its own table:
+
+  | two packs lost | A | B |
+  |---|---|---|
+  | Cruise before the fire, at most | 1440 s | 1190 s |
+  | Hover 15 s, cruise 180 s, landing 105 s | 116.29 W, 80.38 W, 116.29 W | 119.19 W, 87.44 W, 119.19 W |
+  | Calculated flight | 27.0 min instead of 30.2 | 22.8 min instead of 26.7 |
+
+  We want one whole pack burned in any case.
 - a) One cell, worst case from test 3, whole installation settled at 60 degC. Pass: no other cell in runaway, no case rupture, no fragments or flame outside, gas only through the hose, for 8 hours; the pack is cut off and the
   warning reaches the pilot within 15 s; the other packs keep working and their cells warm by at most 5 degC (our choice).
 - b) A fire of many cells: burning pack settled at 60 degC, all target cells in proven runaway within about one minute. Two set-ups of the other packs, because the worst case for fire and for flight differ:

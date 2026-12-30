@@ -441,6 +441,7 @@ def _loads(tag):
     hot, out = k.index("worn hot"), k.index("pack out")
     cruise, dt = b["minutes"] * 60 - pack.TAKEOFF_S - pack.LANDING_S, 2.5
     r = dict(v_min=np.full(1, max(pack.V_PACK_MIN, pack.V_BUS_MIN / b["series"]))) | {q: v[[out]] for q, v in row.items()}
+    two = {q: v[[out]] for q, v in row.items()} | dict(land=np.full(1, pack.PACKS / (pack.PACKS - 2)))  # a fire that takes two packs
     f, r_later = pack._Batch(r), r["r"]
     r["r"] = r["r_takeoff"]
     for _ in range(int(pack.TAKEOFF_S / dt)):
@@ -455,6 +456,7 @@ def _loads(tag):
     return dict(design=tag, what=LAB[tag][0], minutes=b["minutes"], gross=b["gross"], packs=pack.PACKS, series=b["series"], cells=b["cells"], housing_kg=sum(parts.values()), shield_kg=shield,
                 hover_w=row["p_hover"][hot], cruise_w=row["p_cruise"][hot], cruise_s=cruise, wiring_mohm=1e3 * row["r_ext"][hot],
                 emergency_hover_w=row["p_hover"][out] * row["land"][out], emergency_cruise_w=row["p_divert"][out] * row["land"][out],
+                two_lost_hover_w=row["p_hover"][out] * two["land"][0], two_lost_cruise_w=row["p_divert"][out] * two["land"][0], two_lost_minutes=pack.longest(two)[0][0] / 60,
                 soc_average=soc, soc_weakest=soc_weak, temp_c=temp, ends=str(why[0]), v_touchdown=end["vlow"][0], i_max=end["i_max"][0], peak_c=end["peak"][0], soc_end=end["soc_land"][0])
 
 

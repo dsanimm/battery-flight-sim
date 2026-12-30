@@ -5,7 +5,8 @@ from __future__ import annotations
 import numpy as np
 from scipy.linalg import lu_factor, lu_solve
 
-OUTER = [0, 1, -3, -2]  # gaps with the thicker parts: gap i lies between cell i and i + 1
+OUTER = [0, 1, -3, -2]  # gaps with the thicker insulation: gap i lies between cell i and i + 1
+OUTER_FINS = [0, 1, -2, -1]  # cells with the thicker fin
 PAD = 0.01          # m2K/W between the last cell and its end plate: 1 mm of compressible foam, ASSUMED
 LAYERS = 5          # nodes through the thickness of each cell
 # Sandia, stacks of five 3 Ah LCO pouch cells, one nailed (Torres-Castro et al. 2020, doi 10.1149/1945-7111/ab84fa, Tables I, III, IV):
@@ -44,8 +45,9 @@ def stack_grams():
                 insulation=[1e3 * SA88["area"] * (230 * mix(g, i) + 2100 * MICA) for i in range(3)])
 
 
-def neighbour(n, burn, cell_c, r_cell, q, r_gap, fin=None, wall=None, plate=None, loss=0.02, t0=60.0, left=1.0, t_end=600.0, dt=0.5):
-    """Hottest average temperature that any other cell reaches. r in K/W, c in J/K. Between two cells: cell | fin | insulation | cell.
+def neighbour(n, burn, cell_c, r_cell, q, r_gap, fin=None, wall=None, plate=None, loss=0.02, t0=60.0, left=1.0, t_end=600.0, dt=0.5, layer=False):
+    """Hottest average temperature that any other cell reaches, or with layer=True the hottest of its LAYERS (runaway starts there).
+    r in K/W, c in J/K. Between two cells: cell | fin | insulation | cell.
     fin = (c, r cell-fin, r fin-wall, share of the burning cell's own fin that survives); wall = (c, r) per cell; plate = (c, r to wall, r to cell) at
     both ends. fin c, fin-wall r and r_gap may be one value or one per cell."""
     m, size = LAYERS, n * LAYERS + (2 * n + 2 if fin else 0)
@@ -82,7 +84,7 @@ def neighbour(n, burn, cell_c, r_cell, q, r_gap, fin=None, wall=None, plate=None
     lu, T, hot = lu_factor(np.diag(C / dt) + K), np.zeros(size), np.zeros(n)
     for i in range(int(t_end / dt)):
         T = lu_solve(lu, C / dt * T + src * (i * dt < 10.0))
-        hot = np.maximum(hot, T[:n * m].reshape(n, m).mean(1))
+        hot = np.maximum(hot, T[:n * m].reshape(n, m).max(1) if layer else T[:n * m].reshape(n, m).mean(1))
     return t0 + float(np.delete(hot, burn).max())
 
 
@@ -95,16 +97,16 @@ def sandia():
     return out
 
 
-def sa88(parts=1, heat=1, burn=STACK_CELLS // 2, melted=False, fins=True, k_ins=0.045, contact=1e-3, cells=STACK_CELLS, start=60.0):
+def sa88(parts=1, heat=1, burn=STACK_CELLS // 2, melted=False, fins=True, k_ins=0.045, contact=1e-3, cells=STACK_CELLS, start=60.0, layer=False):
     """Hottest neighbour in an SA88 stack. parts / heat: 0 optimistic, 1 nominal, 2 pessimistic. The outermost gaps get the thickest fin and insulation,
     because an end cell has only one neighbour to share its heat with. melted: the burning cell's own fin no longer reaches the walls."""
     x, (tf, tg, tw, plate) = SA88, (v[parts] for v in STACK.values())
     w, length, rc = .0603, FIN_L, 900.0
     pitch, tf, tg = CELL_PITCH + tf + tg + MICA, np.full(cells, tf), np.full(cells, tg)
-    tf[OUTER], tg[OUTER] = STACK["fin"][2], STACK["gap"][2]
+    tf[OUTER_FINS], tg[OUTER] = STACK["fin"][2], STACK["gap"][2]
     kw = dict(fin=(length * FIN_W * tf * 2700 * rc, contact / x["area"], w / (12 * 170 * length * tf) + 0.2, 0.02 if melted else 1.0),
               wall=(2 * length * pitch * tw * 2700 * rc, pitch / (2 * 170 * length * tw)), plate=(plate * rc, 0.3, PAD / x["area"])) if fins else {}
-    return neighbour(cells, burn, x["c"], x["thick"] / x["k"] / x["area"], x["q"] * SHARE[heat], tg / k_ins / x["area"], left=0.8, t0=start, **kw)
+    return neighbour(cells, burn, x["c"], x["thick"] / x["k"] / x["area"], x["q"] * SHARE[heat], tg / k_ins / x["area"], left=0.8, t0=start, layer=layer, **kw)
 
 
 def worst(parts=1, heat=1, burn=range(STACK_CELLS), **kw):

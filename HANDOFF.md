@@ -3,7 +3,7 @@
 Status: 2026-12-30, branch `perf/flight-time`, not merged. User chose the Amprius SA88 cell on 2026-12-30, on condition that it passes a fire test before anyone flies on it. Its clamped, fire-protected
 housing is drawn part by part (`pack.PARTS`, concept "stack") and LAB_TEST_REQUEST.md is rewritten for it. Reference requirements unchanged: open multicopter, 95 kg pilot, parachute, landing
 place always within 3 minutes, retired at 90%, fire housing. Best calculated design: **30.2 min** nominal, 27.2 (18-34) over random airframes: six packs, four stacked rotor pairs, one pair in front.
-With two pairs in front and raised rear rotors 26.7; 23.6 (17-31).
+With two pairs in front and raised rear rotors 26.7; 23.6 (17-31). Plan for 23 min (heavy stack) until a fire test shows that the cell only runs away at about 219 degC or higher.
 
 ## Question
 Aircraft layout is a design variable: find what works best. Battery mass may grow; takeoff weight cap 280 kg (user decisions).
@@ -56,12 +56,17 @@ Largest parts: fins 5.0 kg, aerogel and mica 4.6, side walls 4.5, end plates 3.8
   pilot 105 kg 21.8 | 6:1 gears 36.3. The voltage of the worn cell at touchdown after losing a pack now ends the flight (2.81 V, 57 degC), not heat.
 - Heat check (firecheck.py), REJECT-ONLY: one cell burns, the others only warm up. It is not a fire-spread simulator and proves nothing about safety. It puts all ten Sandia stacks (3 Ah LCO pouches with and without metal
   plates) in the groups seen: no spread up to 189 degC, spread from 204. Limit used: 184, fixed with an earlier version; NOT raised when the corrected version gave 189. The limit does not carry over to another chemistry.
-- SA88 neighbours, worst of all places for the fire to start, nominal parts: 178 degC (end cell). Insulation 2 mm gave 186 with the fire in the third cell: the earlier check looked only at the middle and the ends. At 0.07 W/m/K
+- SA88 neighbours, worst of all places for the fire to start, nominal parts: 178 degC average (end cell). Insulation 2 mm gave 186 with the fire in the third cell: the earlier check looked only at the middle and the ends. At 0.07 W/m/K
   instead of 0.045 in the hot aerogel 194: fails. Insulation without fins fails by far. Metal plates alone, scaled by Sandia's energy per heat capacity, would weigh about twice the cell.
 - NOT known, decisive: (1) heat left in the body, ASSUMED 81 kJ of 127. If all of it stays (245 degC) the nominal stack fails; the heavy one (`firecheck.HEAVY`: 0.5 mm fins, 4 mm aerogel, 2 mm walls, 350 g plates; 181 degC then)
   flies 23.0 min with five packs. (2) The start temperature: NASA's overcharged cells began at 52 and 86 degC. Test 2 measures both.
 - Astra, review round 1 of this step: six findings, all confirmed and fixed: third-cell trigger; lab request could pass a pack above 60 degC or on another design's loads; voltage at touchdown checked one step early (all tables
   rerun, at most -0.2 min); heavy parts used nominal sizes; Sandia inputs (45 kJ, larger plates); overlapping lab decisions.
+- Review round 2 (last; Sonnet 5.6, because Astra's quota ran out until 2027-01-05): three findings on the lab request, all reproduced and fixed. (a) The hottest layer inside the neighbour is 199 degC where its average is 178
+  (heavy stack 156 and 137), so test 2 now compares the start temperature with the hottest layer. (b) Start temperature only from slow, uniform heating. (c) If the six packs count as ONE system, EASA's 20% takes cells of two packs:
+  with two packs lost the flight drops to 27.0 min (raised rear rotors 22.8). Our own requirement is a fire in one pack.
+- Consequence of (a): with 81 kJ and the 20 degC margin, the nominal stack goes to test 3 only if the SA88 starts at 219 degC or higher; the heavy one from 176. Many lithium cells start lower than 219, so plan for the heavy stack
+  (23.0 min) until test 2 is done.
 
 ## Step 2: two protected packs, part by part (`run.py protect`, results/protect.json)
 pack.PARTS lists every housing part once: ordinary, against spread from one cell, against a multi-cell fire. P60B, nominal airframe, corrected model:
