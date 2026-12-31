@@ -1,0 +1,4767 @@
+{
+ "cases": [
+  "new",
+  "worn",
+  "hot day",
+  "worn hot",
+  "motor out",
+  "pack out"
+ ],
+ "dt_s": 2.5,
+ "mark_s": 10,
+ "lift": 1.1,
+ "aged_q": 0.85,
+ "aged_r": 1.25,
+ "floor_V": 2.88,
+ "hot_start_C": 35.0,
+ "extra_margin_V": {
+  "VAH15": 0.09717,
+  "VAH27": 0.1968
+ },
+ "results": [
+  {
+   "layout": "A",
+   "factors": [],
+   "planned_s": 1810.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1990.0,
+    2170.0,
+    1890.0,
+    1830.0,
+    1810.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 56.81258710280526,
+    "vlow": 2.80801792415967,
+    "i_max": 33.065449689161774,
+    "soc_land": 0.10843728664329415
+   },
+   "refined_s": 1815.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "delay"
+   ],
+   "planned_s": 1630.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1990.0,
+    2170.0,
+    1890.0,
+    1830.0,
+    1810.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 56.81258710280526,
+    "vlow": 2.80801792415967,
+    "i_max": 33.065449689161774,
+    "soc_land": 0.10843728664329415
+   },
+   "refined_s": 1635.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged"
+   ],
+   "planned_s": 1670.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1840.0,
+    2170.0,
+    1740.0,
+    1680.0,
+    1670.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 57.136165821431945,
+    "vlow": 2.800324392821297,
+    "i_max": 33.14853856486221,
+    "soc_land": 0.11243287490264374
+   },
+   "refined_s": 1665.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "delay"
+   ],
+   "planned_s": 1490.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1840.0,
+    2170.0,
+    1740.0,
+    1680.0,
+    1670.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 57.136165821431945,
+    "vlow": 2.800324392821297,
+    "i_max": 33.14853856486221,
+    "soc_land": 0.11243287490264374
+   },
+   "refined_s": 1485.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "uncooled"
+   ],
+   "planned_s": 1810.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1990.0,
+    2130.0,
+    1860.0,
+    1820.0,
+    1810.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.79982580570266,
+    "vlow": 2.813863457295292,
+    "i_max": 32.998278560377216,
+    "soc_land": 0.10991212895061736
+   },
+   "refined_s": 1810.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1630.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1990.0,
+    2130.0,
+    1860.0,
+    1820.0,
+    1810.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.79982580570266,
+    "vlow": 2.813863457295292,
+    "i_max": 32.998278560377216,
+    "soc_land": 0.10991212895061736
+   },
+   "refined_s": 1630.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "uncooled"
+   ],
+   "planned_s": 1660.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1840.0,
+    2130.0,
+    1720.0,
+    1680.0,
+    1660.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.52823356327237,
+    "vlow": 2.8219705398706196,
+    "i_max": 32.89886438406687,
+    "soc_land": 0.11938161935730227
+   },
+   "refined_s": 1665.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1480.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1840.0,
+    2130.0,
+    1720.0,
+    1680.0,
+    1660.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.52823356327237,
+    "vlow": 2.8219705398706196,
+    "i_max": 32.89886438406687,
+    "soc_land": 0.11938161935730227
+   },
+   "refined_s": 1485.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "voltage"
+   ],
+   "planned_s": 1730.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2190.0,
+    1910.0,
+    2070.0,
+    1800.0,
+    1740.0,
+    1730.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 53.4387569718783,
+    "vlow": 2.8841261513185144,
+    "i_max": 32.21238896194741,
+    "soc_land": 0.14559354379378542
+   },
+   "refined_s": 1730.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1550.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2190.0,
+    1910.0,
+    2070.0,
+    1800.0,
+    1740.0,
+    1730.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 53.4387569718783,
+    "vlow": 2.8841261513185144,
+    "i_max": 32.21238896194741,
+    "soc_land": 0.14559354379378542
+   },
+   "refined_s": 1550.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "voltage"
+   ],
+   "planned_s": 1580.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2190.0,
+    1770.0,
+    2070.0,
+    1650.0,
+    1600.0,
+    1580.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 53.48438697924373,
+    "vlow": 2.8849206769589055,
+    "i_max": 32.20777988850224,
+    "soc_land": 0.15659805322524428
+   },
+   "refined_s": 1585.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1400.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2190.0,
+    1770.0,
+    2070.0,
+    1650.0,
+    1600.0,
+    1580.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 53.48438697924373,
+    "vlow": 2.8849206769589055,
+    "i_max": 32.20777988850224,
+    "soc_land": 0.15659805322524428
+   },
+   "refined_s": 1405.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "uncooled",
+    "voltage"
+   ],
+   "planned_s": 1730.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2190.0,
+    1910.0,
+    2070.0,
+    1800.0,
+    1750.0,
+    1730.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 56.39292783915673,
+    "vlow": 2.8863223736148718,
+    "i_max": 32.191050817655444,
+    "soc_land": 0.1472056295072365
+   },
+   "refined_s": 1735.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1550.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2190.0,
+    1910.0,
+    2070.0,
+    1800.0,
+    1750.0,
+    1730.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 56.39292783915673,
+    "vlow": 2.8863223736148718,
+    "i_max": 32.191050817655444,
+    "soc_land": 0.1472056295072365
+   },
+   "refined_s": 1555.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage"
+   ],
+   "planned_s": 1590.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2190.0,
+    1770.0,
+    2070.0,
+    1660.0,
+    1600.0,
+    1590.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 56.660768045894606,
+    "vlow": 2.884437879467427,
+    "i_max": 32.213677859804385,
+    "soc_land": 0.15382053010472624
+   },
+   "refined_s": 1595.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1410.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2190.0,
+    1770.0,
+    2070.0,
+    1660.0,
+    1600.0,
+    1590.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 56.660768045894606,
+    "vlow": 2.884437879467427,
+    "i_max": 32.213677859804385,
+    "soc_land": 0.15382053010472624
+   },
+   "refined_s": 1415.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "power"
+   ],
+   "planned_s": 1770.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1940.0,
+    2120.0,
+    1830.0,
+    1790.0,
+    1770.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 56.98467705496505,
+    "vlow": 2.810121744582034,
+    "i_max": 36.33339936611022,
+    "soc_land": 0.11599892005968429
+   },
+   "refined_s": 1775.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "power",
+    "delay"
+   ],
+   "planned_s": 1590.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1940.0,
+    2120.0,
+    1830.0,
+    1790.0,
+    1770.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 56.98467705496505,
+    "vlow": 2.810121744582034,
+    "i_max": 36.33339936611022,
+    "soc_land": 0.11599892005968429
+   },
+   "refined_s": 1595.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "power"
+   ],
+   "planned_s": 1630.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1790.0,
+    2120.0,
+    1680.0,
+    1640.0,
+    1630.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 57.39334079751987,
+    "vlow": 2.803308274184033,
+    "i_max": 36.41446760984441,
+    "soc_land": 0.12035856658051401
+   },
+   "refined_s": 1630.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1450.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1790.0,
+    2120.0,
+    1680.0,
+    1640.0,
+    1630.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 57.39334079751987,
+    "vlow": 2.803308274184033,
+    "i_max": 36.41446760984441,
+    "soc_land": 0.12035856658051401
+   },
+   "refined_s": 1450.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "uncooled",
+    "power"
+   ],
+   "planned_s": 1770.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1940.0,
+    2070.0,
+    1800.0,
+    1780.0,
+    1770.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.933290881349215,
+    "vlow": 2.816628856882303,
+    "i_max": 36.25515520410425,
+    "soc_land": 0.11756367972924685
+   },
+   "refined_s": 1765.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "uncooled",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1590.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1940.0,
+    2070.0,
+    1800.0,
+    1780.0,
+    1770.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.933290881349215,
+    "vlow": 2.816628856882303,
+    "i_max": 36.25515520410425,
+    "soc_land": 0.11756367972924685
+   },
+   "refined_s": 1585.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "uncooled",
+    "power"
+   ],
+   "planned_s": 1620.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1790.0,
+    2070.0,
+    1660.0,
+    1640.0,
+    1620.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.740274374007335,
+    "vlow": 2.8249625915441174,
+    "i_max": 36.145855730604815,
+    "soc_land": 0.12737183751892364
+   },
+   "refined_s": 1620.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "uncooled",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1440.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1790.0,
+    2070.0,
+    1660.0,
+    1640.0,
+    1620.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.740274374007335,
+    "vlow": 2.8249625915441174,
+    "i_max": 36.145855730604815,
+    "soc_land": 0.12737183751892364
+   },
+   "refined_s": 1440.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1690.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2140.0,
+    1860.0,
+    2020.0,
+    1740.0,
+    1700.0,
+    1690.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 53.79987249313976,
+    "vlow": 2.881306965758999,
+    "i_max": 35.46950583672164,
+    "soc_land": 0.15296283236547842
+   },
+   "refined_s": 1690.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1510.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2140.0,
+    1860.0,
+    2020.0,
+    1740.0,
+    1700.0,
+    1690.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 53.79987249313976,
+    "vlow": 2.881306965758999,
+    "i_max": 35.46950583672164,
+    "soc_land": 0.15296283236547842
+   },
+   "refined_s": 1510.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1530.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2140.0,
+    1720.0,
+    2020.0,
+    1590.0,
+    1550.0,
+    1530.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 53.66693362282906,
+    "vlow": 2.8860087376368626,
+    "i_max": 35.41294919637261,
+    "soc_land": 0.16915213598368836
+   },
+   "refined_s": 1535.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1350.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2140.0,
+    1720.0,
+    2020.0,
+    1590.0,
+    1550.0,
+    1530.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 53.66693362282906,
+    "vlow": 2.8860087376368626,
+    "i_max": 35.41294919637261,
+    "soc_land": 0.16915213598368836
+   },
+   "refined_s": 1355.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1690.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2140.0,
+    1860.0,
+    2020.0,
+    1750.0,
+    1700.0,
+    1690.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 56.721400908970594,
+    "vlow": 2.883699632946831,
+    "i_max": 35.44263696179304,
+    "soc_land": 0.1546633027543345
+   },
+   "refined_s": 1695.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1510.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2140.0,
+    1860.0,
+    2020.0,
+    1750.0,
+    1700.0,
+    1690.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 56.721400908970594,
+    "vlow": 2.883699632946831,
+    "i_max": 35.44263696179304,
+    "soc_land": 0.1546633027543345
+   },
+   "refined_s": 1515.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1550.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2140.0,
+    1720.0,
+    2020.0,
+    1610.0,
+    1560.0,
+    1550.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 57.0843518108491,
+    "vlow": 2.8803690535415782,
+    "i_max": 35.48318004710792,
+    "soc_land": 0.1616442239318511
+   },
+   "refined_s": 1550.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1370.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2140.0,
+    1720.0,
+    2020.0,
+    1610.0,
+    1560.0,
+    1550.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 57.0843518108491,
+    "vlow": 2.8803690535415782,
+    "i_max": 35.48318004710792,
+    "soc_land": 0.1616442239318511
+   },
+   "refined_s": 1370.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "VAH15"
+   ],
+   "planned_s": 1710.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1890.0,
+    2170.0,
+    1780.0,
+    1720.0,
+    1710.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 52.772288178050175,
+    "vlow": 2.8973674426820657,
+    "i_max": 32.070720964811386,
+    "soc_land": 0.15474628033613497
+   },
+   "refined_s": 1710.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "VAH15",
+    "delay"
+   ],
+   "planned_s": 1530.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1890.0,
+    2170.0,
+    1780.0,
+    1720.0,
+    1710.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 52.772288178050175,
+    "vlow": 2.8973674426820657,
+    "i_max": 32.070720964811386,
+    "soc_land": 0.15474628033613497
+   },
+   "refined_s": 1530.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "VAH27"
+   ],
+   "planned_s": 1560.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1750.0,
+    2170.0,
+    1630.0,
+    1580.0,
+    1560.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 48.884169759895514,
+    "vlow": 3.0014396055595514,
+    "i_max": 30.95716032324648,
+    "soc_land": 0.2222188479193051
+   },
+   "refined_s": 1565.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "VAH27",
+    "delay"
+   ],
+   "planned_s": 1380.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2290.0,
+    1750.0,
+    2170.0,
+    1630.0,
+    1580.0,
+    1560.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 48.884169759895514,
+    "vlow": 3.0014396055595514,
+    "i_max": 30.95716032324648,
+    "soc_land": 0.2222188479193051
+   },
+   "refined_s": 1385.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "VAH15",
+    "power",
+    "uncooled"
+   ],
+   "planned_s": 1660.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1840.0,
+    2070.0,
+    1730.0,
+    1680.0,
+    1660.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 55.79629116511059,
+    "vlow": 2.9012667183066405,
+    "i_max": 35.22988078864559,
+    "soc_land": 0.16839053850053023
+   },
+   "refined_s": 1665.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "VAH15",
+    "power",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1480.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1840.0,
+    2070.0,
+    1730.0,
+    1680.0,
+    1660.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 55.79629116511059,
+    "vlow": 2.9012667183066405,
+    "i_max": 35.22988078864559,
+    "soc_land": 0.16839053850053023
+   },
+   "refined_s": 1485.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "VAH27",
+    "power",
+    "uncooled"
+   ],
+   "planned_s": 1510.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1700.0,
+    2070.0,
+    1580.0,
+    1530.0,
+    1510.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 52.540378162306084,
+    "vlow": 3.0041230258489238,
+    "i_max": 34.01206951071249,
+    "soc_land": 0.23520816059785798
+   },
+   "refined_s": 1515.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "A",
+   "factors": [
+    "VAH27",
+    "power",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1330.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2230.0,
+    1700.0,
+    2070.0,
+    1580.0,
+    1530.0,
+    1510.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 52.540378162306084,
+    "vlow": 3.0041230258489238,
+    "i_max": 34.01206951071249,
+    "soc_land": 0.23520816059785798
+   },
+   "refined_s": 1335.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [],
+   "planned_s": 1600.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1780.0,
+    1930.0,
+    1680.0,
+    1610.0,
+    1600.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.532631299117874,
+    "vlow": 2.805862901430464,
+    "i_max": 33.91169231689244,
+    "soc_land": 0.10952151958419248
+   },
+   "refined_s": 1605.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "delay"
+   ],
+   "planned_s": 1420.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1780.0,
+    1930.0,
+    1680.0,
+    1610.0,
+    1600.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.532631299117874,
+    "vlow": 2.805862901430464,
+    "i_max": 33.91169231689244,
+    "soc_land": 0.10952151958419248
+   },
+   "refined_s": 1425.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged"
+   ],
+   "planned_s": 1470.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1650.0,
+    1930.0,
+    1550.0,
+    1480.0,
+    1470.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.8801431956968,
+    "vlow": 2.8028371440598487,
+    "i_max": 33.94204019354467,
+    "soc_land": 0.11617576262395345
+   },
+   "refined_s": 1470.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "delay"
+   ],
+   "planned_s": 1290.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1650.0,
+    1930.0,
+    1550.0,
+    1480.0,
+    1470.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.8801431956968,
+    "vlow": 2.8028371440598487,
+    "i_max": 33.94204019354467,
+    "soc_land": 0.11617576262395345
+   },
+   "refined_s": 1290.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "uncooled"
+   ],
+   "planned_s": 1570.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1780.0,
+    1870.0,
+    1640.0,
+    1580.0,
+    1570.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.934183961401764,
+    "vlow": 2.8471609190861367,
+    "i_max": 33.42923253621766,
+    "soc_land": 0.12721889469052067
+   },
+   "refined_s": 1570.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1390.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1780.0,
+    1870.0,
+    1640.0,
+    1580.0,
+    1570.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.934183961401764,
+    "vlow": 2.8471609190861367,
+    "i_max": 33.42923253621766,
+    "soc_land": 0.12721889469052067
+   },
+   "refined_s": 1390.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "uncooled"
+   ],
+   "planned_s": 1440.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1650.0,
+    1870.0,
+    1510.0,
+    1450.0,
+    1440.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.77594359876609,
+    "vlow": 2.8529702106083676,
+    "i_max": 33.36323896739036,
+    "soc_land": 0.1355471515253734
+   },
+   "refined_s": 1440.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1260.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1650.0,
+    1870.0,
+    1510.0,
+    1450.0,
+    1440.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.77594359876609,
+    "vlow": 2.8529702106083676,
+    "i_max": 33.36323896739036,
+    "soc_land": 0.1355471515253734
+   },
+   "refined_s": 1260.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "voltage"
+   ],
+   "planned_s": 1520.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1960.0,
+    1710.0,
+    1850.0,
+    1610.0,
+    1530.0,
+    1520.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 55.119970116140806,
+    "vlow": 2.881306753788492,
+    "i_max": 33.05104181104703,
+    "soc_land": 0.15084871976146874
+   },
+   "refined_s": 1520.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1340.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1960.0,
+    1710.0,
+    1850.0,
+    1610.0,
+    1530.0,
+    1520.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 55.119970116140806,
+    "vlow": 2.881306753788492,
+    "i_max": 33.05104181104703,
+    "soc_land": 0.15084871976146874
+   },
+   "refined_s": 1340.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "voltage"
+   ],
+   "planned_s": 1380.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1960.0,
+    1580.0,
+    1850.0,
+    1480.0,
+    1400.0,
+    1380.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 55.00788152220824,
+    "vlow": 2.8854066233309306,
+    "i_max": 33.00463881538907,
+    "soc_land": 0.1654607364361933
+   },
+   "refined_s": 1385.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1200.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1960.0,
+    1580.0,
+    1850.0,
+    1480.0,
+    1400.0,
+    1380.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 55.00788152220824,
+    "vlow": 2.8854066233309306,
+    "i_max": 33.00463881538907,
+    "soc_land": 0.1654607364361933
+   },
+   "refined_s": 1205.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "uncooled",
+    "voltage"
+   ],
+   "planned_s": 1530.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1960.0,
+    1710.0,
+    1850.0,
+    1610.0,
+    1540.0,
+    1530.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.1123933492341,
+    "vlow": 2.883327062569624,
+    "i_max": 33.02651275395097,
+    "soc_land": 0.14801967104930427
+   },
+   "refined_s": 1530.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1350.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1960.0,
+    1710.0,
+    1850.0,
+    1610.0,
+    1540.0,
+    1530.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.1123933492341,
+    "vlow": 2.883327062569624,
+    "i_max": 33.02651275395097,
+    "soc_land": 0.14801967104930427
+   },
+   "refined_s": 1350.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage"
+   ],
+   "planned_s": 1400.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1960.0,
+    1580.0,
+    1850.0,
+    1480.0,
+    1420.0,
+    1400.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.07410737166343,
+    "vlow": 2.8860295792864226,
+    "i_max": 32.99796244545125,
+    "soc_land": 0.15750429663189205
+   },
+   "refined_s": 1405.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1220.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1960.0,
+    1580.0,
+    1850.0,
+    1480.0,
+    1420.0,
+    1400.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.07410737166343,
+    "vlow": 2.8860295792864226,
+    "i_max": 32.99796244545125,
+    "soc_land": 0.15750429663189205
+   },
+   "refined_s": 1225.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "power"
+   ],
+   "planned_s": 1560.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1730.0,
+    1880.0,
+    1630.0,
+    1570.0,
+    1560.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.923917813447055,
+    "vlow": 2.807459346439591,
+    "i_max": 37.27316166519898,
+    "soc_land": 0.11871226628770766
+   },
+   "refined_s": 1565.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "power",
+    "delay"
+   ],
+   "planned_s": 1380.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1730.0,
+    1880.0,
+    1630.0,
+    1570.0,
+    1560.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.923917813447055,
+    "vlow": 2.807459346439591,
+    "i_max": 37.27316166519898,
+    "soc_land": 0.11871226628770766
+   },
+   "refined_s": 1385.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "power"
+   ],
+   "planned_s": 1430.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1600.0,
+    1880.0,
+    1500.0,
+    1440.0,
+    1430.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.16950382352494,
+    "vlow": 2.807107823159532,
+    "i_max": 37.27489543858554,
+    "soc_land": 0.12597180942380007
+   },
+   "refined_s": 1430.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1250.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1600.0,
+    1880.0,
+    1500.0,
+    1440.0,
+    1430.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.16950382352494,
+    "vlow": 2.807107823159532,
+    "i_max": 37.27489543858554,
+    "soc_land": 0.12597180942380007
+   },
+   "refined_s": 1250.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "uncooled",
+    "power"
+   ],
+   "planned_s": 1530.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1730.0,
+    1810.0,
+    1580.0,
+    1540.0,
+    1530.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.959482908875856,
+    "vlow": 2.852082258760653,
+    "i_max": 36.709693340561365,
+    "soc_land": 0.13673911586782256
+   },
+   "refined_s": 1525.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "uncooled",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1350.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1730.0,
+    1810.0,
+    1580.0,
+    1540.0,
+    1530.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.959482908875856,
+    "vlow": 2.852082258760653,
+    "i_max": 36.709693340561365,
+    "soc_land": 0.13673911586782256
+   },
+   "refined_s": 1345.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "uncooled",
+    "power"
+   ],
+   "planned_s": 1400.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1600.0,
+    1810.0,
+    1450.0,
+    1410.0,
+    1400.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.928421395898816,
+    "vlow": 2.8557099698617545,
+    "i_max": 36.67176674818724,
+    "soc_land": 0.1455224778164035
+   },
+   "refined_s": 1400.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "uncooled",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1220.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1600.0,
+    1810.0,
+    1450.0,
+    1410.0,
+    1400.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.928421395898816,
+    "vlow": 2.8557099698617545,
+    "i_max": 36.67176674818724,
+    "soc_land": 0.1455224778164035
+   },
+   "refined_s": 1220.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1470.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1910.0,
+    1660.0,
+    1800.0,
+    1550.0,
+    1490.0,
+    1470.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 55.02675095271664,
+    "vlow": 2.8860929388395467,
+    "i_max": 36.29446680929851,
+    "soc_land": 0.16528082341654013
+   },
+   "refined_s": 1475.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1290.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1910.0,
+    1660.0,
+    1800.0,
+    1550.0,
+    1490.0,
+    1470.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 55.02675095271664,
+    "vlow": 2.8860929388395467,
+    "i_max": 36.29446680929851,
+    "soc_land": 0.16528082341654013
+   },
+   "refined_s": 1295.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1340.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1910.0,
+    1530.0,
+    1800.0,
+    1410.0,
+    1350.0,
+    1340.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 55.36567973743392,
+    "vlow": 2.882321987290796,
+    "i_max": 36.339934375524905,
+    "soc_land": 0.1752345948866567
+   },
+   "refined_s": 1340.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1160.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1910.0,
+    1530.0,
+    1800.0,
+    1410.0,
+    1350.0,
+    1340.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 55.36567973743392,
+    "vlow": 2.882321987290796,
+    "i_max": 36.339934375524905,
+    "soc_land": 0.1752345948866567
+   },
+   "refined_s": 1160.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1490.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1910.0,
+    1660.0,
+    1800.0,
+    1560.0,
+    1500.0,
+    1490.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.304410565092844,
+    "vlow": 2.8826643650616024,
+    "i_max": 36.338151407592534,
+    "soc_land": 0.15742951867671426
+   },
+   "refined_s": 1490.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1310.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1910.0,
+    1660.0,
+    1800.0,
+    1560.0,
+    1500.0,
+    1490.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.304410565092844,
+    "vlow": 2.8826643650616024,
+    "i_max": 36.338151407592534,
+    "soc_land": 0.15742951867671426
+   },
+   "refined_s": 1310.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1360.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1910.0,
+    1530.0,
+    1800.0,
+    1440.0,
+    1370.0,
+    1360.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.379705674293795,
+    "vlow": 2.8837875688306855,
+    "i_max": 36.322716532921596,
+    "soc_land": 0.16737423817160263
+   },
+   "refined_s": 1365.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1180.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1910.0,
+    1530.0,
+    1800.0,
+    1440.0,
+    1370.0,
+    1360.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.379705674293795,
+    "vlow": 2.8837875688306855,
+    "i_max": 36.322716532921596,
+    "soc_land": 0.16737423817160263
+   },
+   "refined_s": 1185.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "VAH15"
+   ],
+   "planned_s": 1490.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1690.0,
+    1930.0,
+    1580.0,
+    1510.0,
+    1490.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 54.02804727221249,
+    "vlow": 2.9013658758494656,
+    "i_max": 32.8250119577691,
+    "soc_land": 0.16623871236759288
+   },
+   "refined_s": 1495.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "VAH15",
+    "delay"
+   ],
+   "planned_s": 1310.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1690.0,
+    1930.0,
+    1580.0,
+    1510.0,
+    1490.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 54.02804727221249,
+    "vlow": 2.9013658758494656,
+    "i_max": 32.8250119577691,
+    "soc_land": 0.16623871236759288
+   },
+   "refined_s": 1315.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "VAH27"
+   ],
+   "planned_s": 1370.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1570.0,
+    1930.0,
+    1450.0,
+    1380.0,
+    1370.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 50.36666064765721,
+    "vlow": 2.9985857776319786,
+    "i_max": 31.755716266214577,
+    "soc_land": 0.22675211390037667
+   },
+   "refined_s": 1370.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "VAH27",
+    "delay"
+   ],
+   "planned_s": 1190.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2050.0,
+    1570.0,
+    1930.0,
+    1450.0,
+    1380.0,
+    1370.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 50.36666064765721,
+    "vlow": 2.9985857776319786,
+    "i_max": 31.755716266214577,
+    "soc_land": 0.22675211390037667
+   },
+   "refined_s": 1190.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "VAH15",
+    "power",
+    "uncooled"
+   ],
+   "planned_s": 1460.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1650.0,
+    1810.0,
+    1540.0,
+    1480.0,
+    1460.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 57.24836754421291,
+    "vlow": 2.9019682871947827,
+    "i_max": 36.096911924187246,
+    "soc_land": 0.1728249489756182
+   },
+   "refined_s": 1465.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "VAH15",
+    "power",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1280.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1650.0,
+    1810.0,
+    1540.0,
+    1480.0,
+    1460.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 57.24836754421291,
+    "vlow": 2.9019682871947827,
+    "i_max": 36.096911924187246,
+    "soc_land": 0.1728249489756182
+   },
+   "refined_s": 1285.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "VAH27",
+    "power",
+    "uncooled"
+   ],
+   "planned_s": 1340.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1520.0,
+    1810.0,
+    1410.0,
+    1350.0,
+    1340.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 53.88084642466793,
+    "vlow": 3.0001165135830696,
+    "i_max": 34.90368328404157,
+    "soc_land": 0.23305703782131498
+   },
+   "refined_s": 1340.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "B",
+   "factors": [
+    "VAH27",
+    "power",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1160.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    2000.0,
+    1520.0,
+    1810.0,
+    1410.0,
+    1350.0,
+    1340.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 53.88084642466793,
+    "vlow": 3.0001165135830696,
+    "i_max": 34.90368328404157,
+    "soc_land": 0.23305703782131498
+   },
+   "refined_s": 1160.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [],
+   "planned_s": 1380.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1570.0,
+    1720.0,
+    1480.0,
+    1420.0,
+    1380.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.34710373353957,
+    "vlow": 2.8052767351240284,
+    "i_max": 40.94291644075269,
+    "soc_land": 0.12726263656191575
+   },
+   "refined_s": 1380.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "delay"
+   ],
+   "planned_s": 1200.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1570.0,
+    1720.0,
+    1480.0,
+    1420.0,
+    1380.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.34710373353957,
+    "vlow": 2.8052767351240284,
+    "i_max": 40.94291644075269,
+    "soc_land": 0.12726263656191575
+   },
+   "refined_s": 1200.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged"
+   ],
+   "planned_s": 1260.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1450.0,
+    1720.0,
+    1350.0,
+    1300.0,
+    1260.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.87801597169029,
+    "vlow": 2.8008085350540277,
+    "i_max": 41.01072377770055,
+    "soc_land": 0.13336705397710877
+   },
+   "refined_s": 1255.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "delay"
+   ],
+   "planned_s": 1080.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1450.0,
+    1720.0,
+    1350.0,
+    1300.0,
+    1260.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.87801597169029,
+    "vlow": 2.8008085350540277,
+    "i_max": 41.01072377770055,
+    "soc_land": 0.13336705397710877
+   },
+   "refined_s": 1075.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "uncooled"
+   ],
+   "planned_s": 1370.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1570.0,
+    1680.0,
+    1460.0,
+    1420.0,
+    1370.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.97620992088359,
+    "vlow": 2.835569035757509,
+    "i_max": 40.52450767102972,
+    "soc_land": 0.13589411778251845
+   },
+   "refined_s": 1365.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1190.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1570.0,
+    1680.0,
+    1460.0,
+    1420.0,
+    1370.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.97620992088359,
+    "vlow": 2.835569035757509,
+    "i_max": 40.52450767102972,
+    "soc_land": 0.13589411778251845
+   },
+   "refined_s": 1185.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "uncooled"
+   ],
+   "planned_s": 1240.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1450.0,
+    1680.0,
+    1340.0,
+    1300.0,
+    1240.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.82866255665314,
+    "vlow": 2.843788435806876,
+    "i_max": 40.42537733759025,
+    "soc_land": 0.14882423887088062
+   },
+   "refined_s": 1240.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1060.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1450.0,
+    1680.0,
+    1340.0,
+    1300.0,
+    1240.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.82866255665314,
+    "vlow": 2.843788435806876,
+    "i_max": 40.42537733759025,
+    "soc_land": 0.14882423887088062
+   },
+   "refined_s": 1060.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "voltage"
+   ],
+   "planned_s": 1290.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1740.0,
+    1510.0,
+    1630.0,
+    1400.0,
+    1340.0,
+    1290.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 54.76242201303999,
+    "vlow": 2.8800653933824436,
+    "i_max": 39.92349998555614,
+    "soc_land": 0.17663243560970457
+   },
+   "refined_s": 1290.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1110.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1740.0,
+    1510.0,
+    1630.0,
+    1400.0,
+    1340.0,
+    1290.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 54.76242201303999,
+    "vlow": 2.8800653933824436,
+    "i_max": 39.92349998555614,
+    "soc_land": 0.17663243560970457
+   },
+   "refined_s": 1110.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "voltage"
+   ],
+   "planned_s": 1160.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1740.0,
+    1390.0,
+    1630.0,
+    1270.0,
+    1210.0,
+    1160.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 54.94465532240426,
+    "vlow": 2.8846237454148755,
+    "i_max": 39.831623034232244,
+    "soc_land": 0.19144644593708166
+   },
+   "refined_s": 1160.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 980.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1740.0,
+    1390.0,
+    1630.0,
+    1270.0,
+    1210.0,
+    1160.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 54.94465532240426,
+    "vlow": 2.8846237454148755,
+    "i_max": 39.831623034232244,
+    "soc_land": 0.19144644593708166
+   },
+   "refined_s": 980.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "uncooled",
+    "voltage"
+   ],
+   "planned_s": 1310.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1740.0,
+    1510.0,
+    1640.0,
+    1420.0,
+    1350.0,
+    1310.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 57.708319250032325,
+    "vlow": 2.88091374423819,
+    "i_max": 39.91266403727896,
+    "soc_land": 0.1687504467056773
+   },
+   "refined_s": 1310.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1130.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1740.0,
+    1510.0,
+    1640.0,
+    1420.0,
+    1350.0,
+    1310.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 57.708319250032325,
+    "vlow": 2.88091374423819,
+    "i_max": 39.91266403727896,
+    "soc_land": 0.1687504467056773
+   },
+   "refined_s": 1130.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage"
+   ],
+   "planned_s": 1180.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1740.0,
+    1390.0,
+    1640.0,
+    1300.0,
+    1230.0,
+    1180.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 57.83460326015216,
+    "vlow": 2.8846304809080827,
+    "i_max": 39.83451294176746,
+    "soc_land": 0.1834291187870027
+   },
+   "refined_s": 1185.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 1000.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1740.0,
+    1390.0,
+    1640.0,
+    1300.0,
+    1230.0,
+    1180.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 57.83460326015216,
+    "vlow": 2.8846304809080827,
+    "i_max": 39.83451294176746,
+    "soc_land": 0.1834291187870027
+   },
+   "refined_s": 1005.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "power"
+   ],
+   "planned_s": 1340.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1520.0,
+    1660.0,
+    1420.0,
+    1380.0,
+    1340.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.94722890956426,
+    "vlow": 2.805484961304529,
+    "i_max": 45.03810558174149,
+    "soc_land": 0.1353430355941235
+   },
+   "refined_s": 1340.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "power",
+    "delay"
+   ],
+   "planned_s": 1160.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1520.0,
+    1660.0,
+    1420.0,
+    1380.0,
+    1340.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.94722890956426,
+    "vlow": 2.805484961304529,
+    "i_max": 45.03810558174149,
+    "soc_land": 0.1353430355941235
+   },
+   "refined_s": 1160.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "power"
+   ],
+   "planned_s": 1210.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1400.0,
+    1660.0,
+    1290.0,
+    1260.0,
+    1210.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.13207174904132,
+    "vlow": 2.8078243914709295,
+    "i_max": 45.0253744258332,
+    "soc_land": 0.14767853153049965
+   },
+   "refined_s": 1215.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1030.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1400.0,
+    1660.0,
+    1290.0,
+    1260.0,
+    1210.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.13207174904132,
+    "vlow": 2.8078243914709295,
+    "i_max": 45.0253744258332,
+    "soc_land": 0.14767853153049965
+   },
+   "refined_s": 1035.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "uncooled",
+    "power"
+   ],
+   "planned_s": 1310.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1520.0,
+    1620.0,
+    1400.0,
+    1370.0,
+    1310.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.82537247741154,
+    "vlow": 2.8473659116452117,
+    "i_max": 44.413392637483355,
+    "soc_land": 0.1549557390664004
+   },
+   "refined_s": 1310.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "uncooled",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1130.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1520.0,
+    1620.0,
+    1400.0,
+    1370.0,
+    1310.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.82537247741154,
+    "vlow": 2.8473659116452117,
+    "i_max": 44.413392637483355,
+    "soc_land": 0.1549557390664004
+   },
+   "refined_s": 1130.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "uncooled",
+    "power"
+   ],
+   "planned_s": 1170.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1400.0,
+    1620.0,
+    1270.0,
+    1250.0,
+    1170.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.678428528512775,
+    "vlow": 2.8555783262264205,
+    "i_max": 44.28486320133283,
+    "soc_land": 0.1745441796161345
+   },
+   "refined_s": 1175.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "uncooled",
+    "power",
+    "delay"
+   ],
+   "planned_s": 990.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1400.0,
+    1620.0,
+    1270.0,
+    1250.0,
+    1170.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.678428528512775,
+    "vlow": 2.8555783262264205,
+    "i_max": 44.28486320133283,
+    "soc_land": 0.1745441796161345
+   },
+   "refined_s": 995.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1240.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1690.0,
+    1460.0,
+    1570.0,
+    1330.0,
+    1290.0,
+    1240.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 55.17743341238609,
+    "vlow": 2.882461873233198,
+    "i_max": 43.84317779311941,
+    "soc_land": 0.19002338110061073
+   },
+   "refined_s": 1240.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1060.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1690.0,
+    1460.0,
+    1570.0,
+    1330.0,
+    1290.0,
+    1240.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 55.17743341238609,
+    "vlow": 2.882461873233198,
+    "i_max": 43.84317779311941,
+    "soc_land": 0.19002338110061073
+   },
+   "refined_s": 1060.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1120.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1690.0,
+    1330.0,
+    1570.0,
+    1200.0,
+    1160.0,
+    1120.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 55.766235713097444,
+    "vlow": 2.88059106892104,
+    "i_max": 43.86715053708999,
+    "soc_land": 0.1997765186237397
+   },
+   "refined_s": 1120.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 940.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1690.0,
+    1330.0,
+    1570.0,
+    1200.0,
+    1160.0,
+    1120.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 55.766235713097444,
+    "vlow": 2.88059106892104,
+    "i_max": 43.86715053708999,
+    "soc_land": 0.1997765186237397
+   },
+   "refined_s": 940.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1250.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1690.0,
+    1460.0,
+    1590.0,
+    1360.0,
+    1310.0,
+    1250.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 57.98854751118785,
+    "vlow": 2.8869787814616545,
+    "i_max": 43.77458782431673,
+    "soc_land": 0.18747372239372548
+   },
+   "refined_s": 1255.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 1070.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1690.0,
+    1460.0,
+    1590.0,
+    1360.0,
+    1310.0,
+    1250.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 57.98854751118785,
+    "vlow": 2.8869787814616545,
+    "i_max": 43.77458782431673,
+    "soc_land": 0.18747372239372548
+   },
+   "refined_s": 1075.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1140.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1690.0,
+    1330.0,
+    1590.0,
+    1240.0,
+    1180.0,
+    1140.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 58.72710127881476,
+    "vlow": 2.8811711996803315,
+    "i_max": 43.8577271361055,
+    "soc_land": 0.19182414377643417
+   },
+   "refined_s": 1140.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 960.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1690.0,
+    1330.0,
+    1590.0,
+    1240.0,
+    1180.0,
+    1140.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 58.72710127881476,
+    "vlow": 2.8811711996803315,
+    "i_max": 43.8577271361055,
+    "soc_land": 0.19182414377643417
+   },
+   "refined_s": 960.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "VAH15"
+   ],
+   "planned_s": 1260.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1490.0,
+    1720.0,
+    1370.0,
+    1310.0,
+    1260.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 53.787336946708464,
+    "vlow": 2.905394732079685,
+    "i_max": 39.55227156307387,
+    "soc_land": 0.19287915808234857
+   },
+   "refined_s": 1265.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "VAH15",
+    "delay"
+   ],
+   "planned_s": 1080.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1490.0,
+    1720.0,
+    1370.0,
+    1310.0,
+    1260.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 53.787336946708464,
+    "vlow": 2.905394732079685,
+    "i_max": 39.55227156307387,
+    "soc_land": 0.19287915808234857
+   },
+   "refined_s": 1085.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "VAH27"
+   ],
+   "planned_s": 1150.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1370.0,
+    1720.0,
+    1250.0,
+    1200.0,
+    1150.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 50.491068675522214,
+    "vlow": 3.004565133141903,
+    "i_max": 38.26816812059263,
+    "soc_land": 0.2512580518886973
+   },
+   "refined_s": 1155.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "VAH27",
+    "delay"
+   ],
+   "planned_s": 970.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1820.0,
+    1370.0,
+    1720.0,
+    1250.0,
+    1200.0,
+    1150.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 50.491068675522214,
+    "vlow": 3.004565133141903,
+    "i_max": 38.26816812059263,
+    "soc_land": 0.2512580518886973
+   },
+   "refined_s": 975.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "VAH15",
+    "power",
+    "uncooled"
+   ],
+   "planned_s": 1230.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1440.0,
+    1620.0,
+    1340.0,
+    1280.0,
+    1230.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 57.43241772158823,
+    "vlow": 2.9066067026331135,
+    "i_max": 43.47943270285082,
+    "soc_land": 0.19824223403143282
+   },
+   "refined_s": 1235.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "VAH15",
+    "power",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 1050.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1440.0,
+    1620.0,
+    1340.0,
+    1280.0,
+    1230.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 57.43241772158823,
+    "vlow": 2.9066067026331135,
+    "i_max": 43.47943270285082,
+    "soc_land": 0.19824223403143282
+   },
+   "refined_s": 1055.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "VAH27",
+    "power",
+    "uncooled"
+   ],
+   "planned_s": 1130.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1310.0,
+    1620.0,
+    1220.0,
+    1170.0,
+    1130.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 54.50573227800051,
+    "vlow": 2.9992851666721374,
+    "i_max": 42.15242977949545,
+    "soc_land": 0.25136121411998347
+   },
+   "refined_s": 1130.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "H",
+   "factors": [
+    "VAH27",
+    "power",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 950.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1770.0,
+    1310.0,
+    1620.0,
+    1220.0,
+    1170.0,
+    1130.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 54.50573227800051,
+    "vlow": 2.9992851666721374,
+    "i_max": 42.15242977949545,
+    "soc_land": 0.25136121411998347
+   },
+   "refined_s": 950.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [],
+   "planned_s": 1180.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1390.0,
+    1500.0,
+    1300.0,
+    1230.0,
+    1180.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.96306355555149,
+    "vlow": 2.8183791095130664,
+    "i_max": 42.20654119966267,
+    "soc_land": 0.13935305926777716
+   },
+   "refined_s": 1175.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "delay"
+   ],
+   "planned_s": 1000.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1390.0,
+    1500.0,
+    1300.0,
+    1230.0,
+    1180.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.96306355555149,
+    "vlow": 2.8183791095130664,
+    "i_max": 42.20654119966267,
+    "soc_land": 0.13935305926777716
+   },
+   "refined_s": 995.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged"
+   ],
+   "planned_s": 1060.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1280.0,
+    1500.0,
+    1190.0,
+    1120.0,
+    1060.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.81798049624501,
+    "vlow": 2.8246193886945377,
+    "i_max": 42.130564224037165,
+    "soc_land": 0.1554283218564986
+   },
+   "refined_s": 1060.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "delay"
+   ],
+   "planned_s": 880.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1280.0,
+    1500.0,
+    1190.0,
+    1120.0,
+    1060.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.81798049624501,
+    "vlow": 2.8246193886945377,
+    "i_max": 42.130564224037165,
+    "soc_land": 0.1554283218564986
+   },
+   "refined_s": 880.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "uncooled"
+   ],
+   "planned_s": 1130.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1390.0,
+    1450.0,
+    1260.0,
+    1190.0,
+    1130.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.661106330424424,
+    "vlow": 2.880433396853732,
+    "i_max": 41.31986985987209,
+    "soc_land": 0.1740626524515116
+   },
+   "refined_s": 1135.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 950.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1390.0,
+    1450.0,
+    1260.0,
+    1190.0,
+    1130.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.661106330424424,
+    "vlow": 2.880433396853732,
+    "i_max": 41.31986985987209,
+    "soc_land": 0.1740626524515116
+   },
+   "refined_s": 955.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "uncooled"
+   ],
+   "planned_s": 1010.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1280.0,
+    1450.0,
+    1140.0,
+    1070.0,
+    1010.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.83145031925307,
+    "vlow": 2.892617854222741,
+    "i_max": 41.11315715725127,
+    "soc_land": 0.19215927407725694
+   },
+   "refined_s": 1010.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 830.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1280.0,
+    1450.0,
+    1140.0,
+    1070.0,
+    1010.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.83145031925307,
+    "vlow": 2.892617854222741,
+    "i_max": 41.11315715725127,
+    "soc_land": 0.19215927407725694
+   },
+   "refined_s": 830.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "voltage"
+   ],
+   "planned_s": 1100.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1540.0,
+    1330.0,
+    1440.0,
+    1220.0,
+    1150.0,
+    1100.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 56.42674239887455,
+    "vlow": 2.885680942450305,
+    "i_max": 41.21576133009529,
+    "soc_land": 0.1890147621164554
+   },
+   "refined_s": 1100.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 920.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1540.0,
+    1330.0,
+    1440.0,
+    1220.0,
+    1150.0,
+    1100.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 56.42674239887455,
+    "vlow": 2.885680942450305,
+    "i_max": 41.21576133009529,
+    "soc_land": 0.1890147621164554
+   },
+   "refined_s": 920.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "voltage"
+   ],
+   "planned_s": 990.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1540.0,
+    1220.0,
+    1440.0,
+    1110.0,
+    1040.0,
+    990.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 56.75568928293382,
+    "vlow": 2.8913077602040094,
+    "i_max": 41.13360725450794,
+    "soc_land": 0.20140089309608444
+   },
+   "refined_s": 995.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 810.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1540.0,
+    1220.0,
+    1440.0,
+    1110.0,
+    1040.0,
+    990.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 56.75568928293382,
+    "vlow": 2.8913077602040094,
+    "i_max": 41.13360725450794,
+    "soc_land": 0.20140089309608444
+   },
+   "refined_s": 815.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "uncooled",
+    "voltage"
+   ],
+   "planned_s": 1130.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1540.0,
+    1330.0,
+    1440.0,
+    1250.0,
+    1170.0,
+    1130.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.661106330424424,
+    "vlow": 2.880433396853732,
+    "i_max": 41.31986985987209,
+    "soc_land": 0.1740626524515116
+   },
+   "refined_s": 1130.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 950.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1540.0,
+    1330.0,
+    1440.0,
+    1250.0,
+    1170.0,
+    1130.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.661106330424424,
+    "vlow": 2.880433396853732,
+    "i_max": 41.31986985987209,
+    "soc_land": 0.1740626524515116
+   },
+   "refined_s": 950.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage"
+   ],
+   "planned_s": 1010.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1540.0,
+    1220.0,
+    1440.0,
+    1140.0,
+    1060.0,
+    1010.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.83145031925307,
+    "vlow": 2.892617854222741,
+    "i_max": 41.11315715725127,
+    "soc_land": 0.19215927407725694
+   },
+   "refined_s": 1010.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "delay"
+   ],
+   "planned_s": 830.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1540.0,
+    1220.0,
+    1440.0,
+    1140.0,
+    1060.0,
+    1010.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.83145031925307,
+    "vlow": 2.892617854222741,
+    "i_max": 41.11315715725127,
+    "soc_land": 0.19215927407725694
+   },
+   "refined_s": 830.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "power"
+   ],
+   "planned_s": 1130.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1340.0,
+    1440.0,
+    1230.0,
+    1190.0,
+    1130.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.98972225499282,
+    "vlow": 2.824770083685854,
+    "i_max": 46.338346783316766,
+    "soc_land": 0.15606006698407235
+   },
+   "refined_s": 1125.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "power",
+    "delay"
+   ],
+   "planned_s": 950.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1340.0,
+    1440.0,
+    1230.0,
+    1190.0,
+    1130.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.98972225499282,
+    "vlow": 2.824770083685854,
+    "i_max": 46.338346783316766,
+    "soc_land": 0.15606006698407235
+   },
+   "refined_s": 945.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "power"
+   ],
+   "planned_s": 1010.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1230.0,
+    1440.0,
+    1110.0,
+    1070.0,
+    1010.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.98581711258746,
+    "vlow": 2.826848847390056,
+    "i_max": 46.30279228387152,
+    "soc_land": 0.17303274244398872
+   },
+   "refined_s": 1005.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "power",
+    "delay"
+   ],
+   "planned_s": 830.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1230.0,
+    1440.0,
+    1110.0,
+    1070.0,
+    1010.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.98581711258746,
+    "vlow": 2.826848847390056,
+    "i_max": 46.30279228387152,
+    "soc_land": 0.17303274244398872
+   },
+   "refined_s": 825.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "uncooled",
+    "power"
+   ],
+   "planned_s": 1070.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1340.0,
+    1390.0,
+    1190.0,
+    1140.0,
+    1070.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.64706745428946,
+    "vlow": 2.8983197208417764,
+    "i_max": 45.13219823712016,
+    "soc_land": 0.1967164526680981
+   },
+   "refined_s": 1075.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "uncooled",
+    "power",
+    "delay"
+   ],
+   "planned_s": 890.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1340.0,
+    1390.0,
+    1190.0,
+    1140.0,
+    1070.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.64706745428946,
+    "vlow": 2.8983197208417764,
+    "i_max": 45.13219823712016,
+    "soc_land": 0.1967164526680981
+   },
+   "refined_s": 895.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "uncooled",
+    "power"
+   ],
+   "planned_s": 950.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1230.0,
+    1390.0,
+    1070.0,
+    1020.0,
+    950.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.844636483489424,
+    "vlow": 2.9148773668060493,
+    "i_max": 44.888718121708116,
+    "soc_land": 0.21592208339561747
+   },
+   "refined_s": 950.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "uncooled",
+    "power",
+    "delay"
+   ],
+   "planned_s": 770.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1230.0,
+    1390.0,
+    1070.0,
+    1020.0,
+    950.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.844636483489424,
+    "vlow": 2.9148773668060493,
+    "i_max": 44.888718121708116,
+    "soc_land": 0.21592208339561747
+   },
+   "refined_s": 770.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1060.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1490.0,
+    1280.0,
+    1370.0,
+    1160.0,
+    1110.0,
+    1060.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 57.0452949224999,
+    "vlow": 2.8866799099093843,
+    "i_max": 45.3129628946181,
+    "soc_land": 0.19934722206172145
+   },
+   "refined_s": 1065.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 880.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1490.0,
+    1280.0,
+    1370.0,
+    1160.0,
+    1110.0,
+    1060.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 57.0452949224999,
+    "vlow": 2.8866799099093843,
+    "i_max": 45.3129628946181,
+    "soc_land": 0.19934722206172145
+   },
+   "refined_s": 885.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 950.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1490.0,
+    1150.0,
+    1370.0,
+    1050.0,
+    1000.0,
+    950.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 57.41316676257868,
+    "vlow": 2.8904019433203354,
+    "i_max": 45.26487179554297,
+    "soc_land": 0.2122508286905947
+   },
+   "refined_s": 955.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 770.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1490.0,
+    1150.0,
+    1370.0,
+    1050.0,
+    1000.0,
+    950.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 57.41316676257868,
+    "vlow": 2.8904019433203354,
+    "i_max": 45.26487179554297,
+    "soc_land": 0.2122508286905947
+   },
+   "refined_s": 775.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 1070.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1490.0,
+    1280.0,
+    1390.0,
+    1190.0,
+    1130.0,
+    1070.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.64706745428946,
+    "vlow": 2.8983197208417764,
+    "i_max": 45.13219823712016,
+    "soc_land": 0.1967164526680981
+   },
+   "refined_s": 1075.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "uncooled",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 890.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1490.0,
+    1280.0,
+    1390.0,
+    1190.0,
+    1130.0,
+    1070.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.64706745428946,
+    "vlow": 2.8983197208417764,
+    "i_max": 45.13219823712016,
+    "soc_land": 0.1967164526680981
+   },
+   "refined_s": 895.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "power"
+   ],
+   "planned_s": 950.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1490.0,
+    1150.0,
+    1390.0,
+    1070.0,
+    1020.0,
+    950.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.844636483489424,
+    "vlow": 2.9148773668060493,
+    "i_max": 44.888718121708116,
+    "soc_land": 0.21592208339561747
+   },
+   "refined_s": 950.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "aged",
+    "uncooled",
+    "voltage",
+    "power",
+    "delay"
+   ],
+   "planned_s": 770.0,
+   "limit": "heat",
+   "case": "pack out",
+   "case_total_s": [
+    1490.0,
+    1150.0,
+    1390.0,
+    1070.0,
+    1020.0,
+    950.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.844636483489424,
+    "vlow": 2.9148773668060493,
+    "i_max": 44.888718121708116,
+    "soc_land": 0.21592208339561747
+   },
+   "refined_s": 770.0,
+   "refined_case": "pack out",
+   "refined_limit": "heat"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "VAH15"
+   ],
+   "planned_s": 1080.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1310.0,
+    1500.0,
+    1200.0,
+    1130.0,
+    1080.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 55.660061168079366,
+    "vlow": 2.9084293156900616,
+    "i_max": 40.8956232310489,
+    "soc_land": 0.20126300432969257
+   },
+   "refined_s": 1085.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "VAH15",
+    "delay"
+   ],
+   "planned_s": 900.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1310.0,
+    1500.0,
+    1200.0,
+    1130.0,
+    1080.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 55.660061168079366,
+    "vlow": 2.9084293156900616,
+    "i_max": 40.8956232310489,
+    "soc_land": 0.20126300432969257
+   },
+   "refined_s": 905.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "VAH27"
+   ],
+   "planned_s": 990.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1200.0,
+    1500.0,
+    1100.0,
+    1030.0,
+    990.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 52.34886244662591,
+    "vlow": 3.0004090477277487,
+    "i_max": 39.67505485735502,
+    "soc_land": 0.25542529872290676
+   },
+   "refined_s": 990.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "VAH27",
+    "delay"
+   ],
+   "planned_s": 810.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1610.0,
+    1200.0,
+    1500.0,
+    1100.0,
+    1030.0,
+    990.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 52.34886244662591,
+    "vlow": 3.0004090477277487,
+    "i_max": 39.67505485735502,
+    "soc_land": 0.25542529872290676
+   },
+   "refined_s": 810.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "VAH15",
+    "power",
+    "uncooled"
+   ],
+   "planned_s": 1070.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1250.0,
+    1390.0,
+    1170.0,
+    1110.0,
+    1070.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 59.64706745428946,
+    "vlow": 2.8983197208417764,
+    "i_max": 45.13219823712016,
+    "soc_land": 0.1967164526680981
+   },
+   "refined_s": 1070.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "VAH15",
+    "power",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 890.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1250.0,
+    1390.0,
+    1170.0,
+    1110.0,
+    1070.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 59.64706745428946,
+    "vlow": 2.8983197208417764,
+    "i_max": 45.13219823712016,
+    "soc_land": 0.1967164526680981
+   },
+   "refined_s": 890.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "VAH27",
+    "power",
+    "uncooled"
+   ],
+   "planned_s": 970.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1140.0,
+    1390.0,
+    1070.0,
+    1010.0,
+    970.0
+   ],
+   "hold_s": 0.0,
+   "last_pass": {
+    "peak": 56.282480493429155,
+    "vlow": 3.0021712519636923,
+    "i_max": 43.60411566912679,
+    "soc_land": 0.25678772120036847
+   },
+   "refined_s": 975.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  },
+  {
+   "layout": "R",
+   "factors": [
+    "VAH27",
+    "power",
+    "uncooled",
+    "delay"
+   ],
+   "planned_s": 790.0,
+   "limit": "voltage",
+   "case": "pack out",
+   "case_total_s": [
+    1560.0,
+    1140.0,
+    1390.0,
+    1070.0,
+    1010.0,
+    970.0
+   ],
+   "hold_s": 180.0,
+   "last_pass": {
+    "peak": 56.282480493429155,
+    "vlow": 3.0021712519636923,
+    "i_max": 43.60411566912679,
+    "soc_land": 0.25678772120036847
+   },
+   "refined_s": 795.0,
+   "refined_case": "pack out",
+   "refined_limit": "voltage"
+  }
+ ],
+ "refined_dt_s": 1.25,
+ "refined_mark_s": 5,
+ "target_check": [
+  {
+   "layout": "A",
+   "joint": false,
+   "dt_s": 1.25,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1320.0,
+   "case": "pack out",
+   "limit": "ok",
+   "floor_V": 2.8,
+   "min_V": 3.0455266394189517,
+   "margin_mV": 245.52663941895193,
+   "peak_C": 47.52038259785375,
+   "weak_soc_end": 0.24847197121757944
+  },
+  {
+   "layout": "A",
+   "joint": true,
+   "dt_s": 1.25,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1500.0,
+   "case": "pack out",
+   "limit": "ok",
+   "floor_V": 2.88,
+   "min_V": 2.8872591888300487,
+   "margin_mV": 7.259188830048835,
+   "peak_C": 53.52314345156056,
+   "weak_soc_end": 0.15739666376346825
+  },
+  {
+   "layout": "A",
+   "joint": false,
+   "dt_s": 0.625,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1320.0,
+   "case": "pack out",
+   "limit": "ok",
+   "floor_V": 2.8,
+   "min_V": 3.045459449386062,
+   "margin_mV": 245.459449386062,
+   "peak_C": 47.53422464833931,
+   "weak_soc_end": 0.24841875973058142
+  },
+  {
+   "layout": "A",
+   "joint": true,
+   "dt_s": 0.625,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1500.0,
+   "case": "pack out",
+   "limit": "ok",
+   "floor_V": 2.88,
+   "min_V": 2.887185595520113,
+   "margin_mV": 7.185595520112997,
+   "peak_C": 53.54192519416935,
+   "weak_soc_end": 0.15733110221343852
+  },
+  {
+   "layout": "B",
+   "joint": false,
+   "dt_s": 1.25,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1320.0,
+   "case": "pack out",
+   "limit": "ok",
+   "floor_V": 2.8,
+   "min_V": 2.8947116591750914,
+   "margin_mV": 94.71165917509161,
+   "peak_C": 54.41414619499637,
+   "weak_soc_end": 0.16098243618640182
+  },
+  {
+   "layout": "B",
+   "joint": true,
+   "dt_s": 1.25,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1500.0,
+   "case": "pack out",
+   "limit": "voltage",
+   "floor_V": 2.88
+  },
+  {
+   "layout": "B",
+   "joint": false,
+   "dt_s": 0.625,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1320.0,
+   "case": "pack out",
+   "limit": "ok",
+   "floor_V": 2.8,
+   "min_V": 2.8946479124825686,
+   "margin_mV": 94.64791248256876,
+   "peak_C": 54.4322732207092,
+   "weak_soc_end": 0.16091436374442264
+  },
+  {
+   "layout": "B",
+   "joint": true,
+   "dt_s": 0.625,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1500.0,
+   "case": "pack out",
+   "limit": "voltage",
+   "floor_V": 2.88
+  },
+  {
+   "layout": "H",
+   "joint": false,
+   "dt_s": 1.25,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1320.0,
+   "case": "pack out",
+   "limit": "voltage",
+   "floor_V": 2.8
+  },
+  {
+   "layout": "H",
+   "joint": true,
+   "dt_s": 1.25,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1500.0,
+   "case": "pack out",
+   "limit": "voltage",
+   "floor_V": 2.88
+  },
+  {
+   "layout": "H",
+   "joint": false,
+   "dt_s": 0.625,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1320.0,
+   "case": "pack out",
+   "limit": "voltage",
+   "floor_V": 2.8
+  },
+  {
+   "layout": "H",
+   "joint": true,
+   "dt_s": 0.625,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1500.0,
+   "case": "pack out",
+   "limit": "voltage",
+   "floor_V": 2.88
+  },
+  {
+   "layout": "R",
+   "joint": false,
+   "dt_s": 1.25,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1320.0,
+   "case": "pack out",
+   "limit": "voltage",
+   "floor_V": 2.8
+  },
+  {
+   "layout": "R",
+   "joint": true,
+   "dt_s": 1.25,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1500.0,
+   "case": "pack out",
+   "limit": "voltage",
+   "floor_V": 2.88
+  },
+  {
+   "layout": "R",
+   "joint": false,
+   "dt_s": 0.625,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1320.0,
+   "case": "pack out",
+   "limit": "voltage",
+   "floor_V": 2.8
+  },
+  {
+   "layout": "R",
+   "joint": true,
+   "dt_s": 0.625,
+   "planned_s": 1500.0,
+   "cruise_with_hold_s": 1500.0,
+   "case": "pack out",
+   "limit": "voltage",
+   "floor_V": 2.88
+  }
+ ]
+}

@@ -1,0 +1,6314 @@
+{
+ "guarantee_class": "CONDITIONAL_INDEPENDENT_CHANNELS",
+ "uniform_audits": 0,
+ "zero_error_fdp_floor_95": 1.0,
+ "independent_physical_observations": 0,
+ "claim": "Conditional engineering simulation only. Shared model biases, no statistical guarantee.",
+ "budget_usd": 0,
+ "ratio_relaxation": {
+  "reference": [
+   {
+    "packs": 5,
+    "series": 84,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21178.363499093677,
+      23097.916683742245
+     ],
+     "envelope": [
+      37406.52868811955,
+      22431.39172216297,
+      24210.64952479432
+     ]
+    },
+    "spare_kg": 14.988087037430049,
+    "wire_factor": 0.0880412181647216,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 265.0,
+      "joint": 335.0
+     },
+     "envelope": {
+      "stock": 230.0,
+      "joint": 295.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 85,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21233.67399709263,
+      23176.551406647923
+     ],
+     "envelope": [
+      37406.52868811955,
+      22492.578473911624,
+      24292.852843138164
+     ]
+    },
+    "spare_kg": 14.15841091897353,
+    "wire_factor": 0.09272202251818899,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 345.0,
+      "joint": 425.0
+     },
+     "envelope": {
+      "stock": 305.0,
+      "joint": 380.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 86,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21285.45442905533,
+      23249.130875264887
+     ],
+     "envelope": [
+      37406.52868811955,
+      22549.670741957205,
+      24368.691837564627
+     ]
+    },
+    "spare_kg": 13.462662330517006,
+    "wire_factor": 0.09704883961964947,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 435.0,
+      "joint": 505.0
+     },
+     "envelope": {
+      "stock": 390.0,
+      "joint": 455.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 87,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21342.603558797815,
+      23328.312099797757
+     ],
+     "envelope": [
+      37406.52868811955,
+      22612.513741698658,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 12.766913742060481,
+    "wire_factor": 0.10179923956457372,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 515.0,
+      "joint": 580.0
+     },
+     "envelope": {
+      "stock": 465.0,
+      "joint": 530.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 88,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21418.42357868713,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22695.66946291443,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 11.937237623603934,
+    "wire_factor": 0.10810969533577937,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 590.0,
+      "joint": 660.0
+     },
+     "envelope": {
+      "stock": 535.0,
+      "joint": 605.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 89,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21489.048163428262,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22772.946824461265,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 11.241489035147424,
+    "wire_factor": 0.11403769784956264,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 670.0,
+      "joint": 730.0
+     },
+     "envelope": {
+      "stock": 610.0,
+      "joint": 670.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 90,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21566.72397405385,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22857.777173688137,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 10.545740446690882,
+    "wire_factor": 0.12065351855920715,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 735.0,
+      "joint": 800.0
+     },
+     "envelope": {
+      "stock": 675.0,
+      "joint": 735.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 91,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21669.496053949584,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22969.80285035788,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 9.716064328234364,
+    "wire_factor": 0.12962092064092276,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 805.0,
+      "joint": 870.0
+     },
+     "envelope": {
+      "stock": 740.0,
+      "joint": 800.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 92,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21765.062323682472,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 9.020315739777839,
+    "wire_factor": 0.13823668276064666,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 875.0,
+      "joint": 940.0
+     },
+     "envelope": {
+      "stock": 810.0,
+      "joint": 870.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 93,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 8.324567151321315,
+    "wire_factor": 0.14807935715106788,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 950.0,
+      "joint": 1010.0
+     },
+     "envelope": {
+      "stock": 880.0,
+      "joint": 935.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 94,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 7.494891032864783,
+    "wire_factor": 0.16181900482394124,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 586,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 1020.0,
+      "joint": 1080.0
+     },
+     "envelope": {
+      "stock": 945.0,
+      "joint": 1000.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 95,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 6.799142444408258,
+    "wire_factor": 0.17547216055042716,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 569,
+    "direct": false,
+    "min_ratio": 2.31,
+    "screen_s": {
+     "nominal": {
+      "stock": 1085.0,
+      "joint": 1190.0
+     },
+     "envelope": {
+      "stock": 1010.0,
+      "joint": 1110.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 96,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 6.10339385595172,
+    "wire_factor": 0.19164153256328678,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 550,
+    "direct": false,
+    "min_ratio": 2.5,
+    "screen_s": {
+     "nominal": {
+      "stock": 1200.0,
+      "joint": 1270.0
+     },
+     "envelope": {
+      "stock": 1115.0,
+      "joint": 1180.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 97,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 5.273717737495201,
+    "wire_factor": 0.21529991473344534,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 523,
+    "direct": false,
+    "min_ratio": 2.77,
+    "screen_s": {
+     "nominal": {
+      "stock": 1280.0,
+      "joint": 1340.0
+     },
+     "envelope": {
+      "stock": 1190.0,
+      "joint": 1245.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 98,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 4.577969149038677,
+    "wire_factor": 0.24016237626404077,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 496,
+    "direct": false,
+    "min_ratio": 3.04,
+    "screen_s": {
+     "nominal": {
+      "stock": 1350.0,
+      "joint": 1400.0
+     },
+     "envelope": {
+      "stock": 1255.0,
+      "joint": 1300.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 99,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 3.8822205605821525,
+    "wire_factor": 0.2715166489690054,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 463,
+    "direct": false,
+    "min_ratio": 3.37,
+    "screen_s": {
+     "nominal": {
+      "stock": 1410.0,
+      "joint": 1465.0
+     },
+     "envelope": {
+      "stock": 1310.0,
+      "joint": 1365.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 100,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 3.052544442125634,
+    "wire_factor": 0.3215823387734566,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 415,
+    "direct": false,
+    "min_ratio": 3.85,
+    "screen_s": {
+     "nominal": {
+      "stock": 1480.0,
+      "joint": 1535.0
+     },
+     "envelope": {
+      "stock": 1375.0,
+      "joint": 1430.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 101,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 2.3567958536691096,
+    "wire_factor": 0.38040324267688524,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 363,
+    "direct": false,
+    "min_ratio": 4.37,
+    "screen_s": {
+     "nominal": {
+      "stock": 1550.0,
+      "joint": 1585.0
+     },
+     "envelope": {
+      "stock": 1445.0,
+      "joint": 1480.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 102,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 1.661047265212571,
+    "wire_factor": 0.4655590517594401,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 295,
+    "direct": false,
+    "min_ratio": 5.050000000000001,
+    "screen_s": {
+     "nominal": {
+      "stock": 1575.0,
+      "joint": 1605.0
+     },
+     "envelope": {
+      "stock": 1470.0,
+      "joint": 1500.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 103,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 0.8313711467560667,
+    "wire_factor": 0.635096714089725,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 182,
+    "direct": false,
+    "min_ratio": 6.18,
+    "screen_s": {
+     "nominal": {
+      "stock": 1600.0,
+      "joint": 1620.0
+     },
+     "envelope": {
+      "stock": 1495.0,
+      "joint": 1515.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 104,
+    "relaxed_W": {
+     "nominal": [
+      36802.49115117239,
+      21797.894245043233,
+      23337.03343004119
+     ],
+     "envelope": [
+      37406.52868811955,
+      22997.661855234917,
+      24437.0886246559
+     ]
+    },
+    "spare_kg": 0.13562255829951386,
+    "wire_factor": 0.914303104865816,
+    "best_ratio": 8.0,
+    "min_kg": 0.6087021406804114,
+    "ratio_bins": 37,
+    "direct": false,
+    "min_ratio": 7.63,
+    "screen_s": {
+     "nominal": {
+      "stock": 1625.0,
+      "joint": 1630.0
+     },
+     "envelope": {
+      "stock": 1515.0,
+      "joint": 1520.0
+     }
+    }
+   }
+  ],
+  "hot": [
+   {
+    "packs": 5,
+    "series": 84,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21178.363499093677,
+      23097.916683742245
+     ],
+     "envelope": [
+      37517.6613525906,
+      22431.39172216297,
+      24210.64952479432
+     ]
+    },
+    "spare_kg": 14.456123730437675,
+    "wire_factor": 0.09102960016295,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 260.0,
+      "joint": 335.0
+     },
+     "envelope": {
+      "stock": 225.0,
+      "joint": 295.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 85,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21233.67399709263,
+      23176.551406647923
+     ],
+     "envelope": [
+      37517.6613525906,
+      22492.578473911624,
+      24292.852843138164
+     ]
+    },
+    "spare_kg": 13.626447611981156,
+    "wire_factor": 0.0960398325232627,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 345.0,
+      "joint": 420.0
+     },
+     "envelope": {
+      "stock": 305.0,
+      "joint": 380.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 86,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21285.45442905533,
+      23249.130875264887
+     ],
+     "envelope": [
+      37517.6613525906,
+      22549.670741957205,
+      24368.691837564627
+     ]
+    },
+    "spare_kg": 12.930699023524632,
+    "wire_factor": 0.10068704547934756,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 435.0,
+      "joint": 500.0
+     },
+     "envelope": {
+      "stock": 385.0,
+      "joint": 455.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 87,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21342.603558797815,
+      23328.312099797757
+     ],
+     "envelope": [
+      37517.6613525906,
+      22612.513741698658,
+      24451.39810533879
+     ]
+    },
+    "spare_kg": 12.234950435068107,
+    "wire_factor": 0.10580686964542904,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 510.0,
+      "joint": 580.0
+     },
+     "envelope": {
+      "stock": 460.0,
+      "joint": 530.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 88,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21418.42357868713,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      22695.66946291443,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 11.40527431661156,
+    "wire_factor": 0.11263682900935384,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 590.0,
+      "joint": 660.0
+     },
+     "envelope": {
+      "stock": 535.0,
+      "joint": 600.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 89,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21489.048163428262,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      22772.946824461265,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 10.70952572815505,
+    "wire_factor": 0.119082936355035,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 665.0,
+      "joint": 725.0
+     },
+     "envelope": {
+      "stock": 610.0,
+      "joint": 665.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 90,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21566.72397405385,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      22857.777173688137,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 10.013777139698512,
+    "wire_factor": 0.12631164126218042,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 730.0,
+      "joint": 795.0
+     },
+     "envelope": {
+      "stock": 670.0,
+      "joint": 730.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 91,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21669.496053949584,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      22969.80285035788,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 9.184101021241993,
+    "wire_factor": 0.13616863059808304,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 800.0,
+      "joint": 870.0
+     },
+     "envelope": {
+      "stock": 735.0,
+      "joint": 800.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 92,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21765.062323682472,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23073.796735038282,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 8.488352432785469,
+    "wire_factor": 0.14570349737273425,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 601,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 875.0,
+      "joint": 940.0
+     },
+     "envelope": {
+      "stock": 800.0,
+      "joint": 865.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 93,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21870.094884627186,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 7.792603844328945,
+    "wire_factor": 0.15667421635086431,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 594,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 945.0,
+      "joint": 1005.0
+     },
+     "envelope": {
+      "stock": 870.0,
+      "joint": 930.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 94,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21888.626716259125,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 6.9629277258724125,
+    "wire_factor": 0.1721294881456269,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 575,
+    "direct": true,
+    "min_ratio": 1.0,
+    "screen_s": {
+     "nominal": {
+      "stock": 1010.0,
+      "joint": 1070.0
+     },
+     "envelope": {
+      "stock": 935.0,
+      "joint": 995.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 95,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21888.626716259125,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 6.267179137415888,
+    "wire_factor": 0.18765254776379484,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 556,
+    "direct": false,
+    "min_ratio": 2.44,
+    "screen_s": {
+     "nominal": {
+      "stock": 1080.0,
+      "joint": 1180.0
+     },
+     "envelope": {
+      "stock": 1000.0,
+      "joint": 1100.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 96,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21888.626716259125,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 5.571430548959349,
+    "wire_factor": 0.20625294440030842,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 534,
+    "direct": false,
+    "min_ratio": 2.66,
+    "screen_s": {
+     "nominal": {
+      "stock": 1190.0,
+      "joint": 1260.0
+     },
+     "envelope": {
+      "stock": 1105.0,
+      "joint": 1175.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 97,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21888.626716259125,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 4.741754430502831,
+    "wire_factor": 0.23390038489846343,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 504,
+    "direct": false,
+    "min_ratio": 2.96,
+    "screen_s": {
+     "nominal": {
+      "stock": 1270.0,
+      "joint": 1330.0
+     },
+     "envelope": {
+      "stock": 1185.0,
+      "joint": 1235.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 98,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21888.626716259125,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 4.0460058420463065,
+    "wire_factor": 0.2635225120029638,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 473,
+    "direct": false,
+    "min_ratio": 3.27,
+    "screen_s": {
+     "nominal": {
+      "stock": 1340.0,
+      "joint": 1390.0
+     },
+     "envelope": {
+      "stock": 1245.0,
+      "joint": 1290.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 99,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21888.626716259125,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 3.350257253589782,
+    "wire_factor": 0.30173557211884894,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 436,
+    "direct": false,
+    "min_ratio": 3.64,
+    "screen_s": {
+     "nominal": {
+      "stock": 1400.0,
+      "joint": 1455.0
+     },
+     "envelope": {
+      "stock": 1305.0,
+      "joint": 1350.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 100,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21888.626716259125,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 2.5205811351332637,
+    "wire_factor": 0.3648211980736437,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 378,
+    "direct": false,
+    "min_ratio": 4.220000000000001,
+    "screen_s": {
+     "nominal": {
+      "stock": 1470.0,
+      "joint": 1520.0
+     },
+     "envelope": {
+      "stock": 1365.0,
+      "joint": 1415.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 101,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21888.626716259125,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 1.8248325466767392,
+    "wire_factor": 0.4423826074799664,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 315,
+    "direct": false,
+    "min_ratio": 4.85,
+    "screen_s": {
+     "nominal": {
+      "stock": 1540.0,
+      "joint": 1575.0
+     },
+     "envelope": {
+      "stock": 1435.0,
+      "joint": 1470.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 102,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21888.626716259125,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 1.1290839582202006,
+    "wire_factor": 0.5618278618685925,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 230,
+    "direct": false,
+    "min_ratio": 5.7,
+    "screen_s": {
+     "nominal": {
+      "stock": 1565.0,
+      "joint": 1590.0
+     },
+     "envelope": {
+      "stock": 1460.0,
+      "joint": 1485.0
+     }
+    }
+   },
+   {
+    "packs": 5,
+    "series": 103,
+    "relaxed_W": {
+     "nominal": [
+      36912.164434918195,
+      21888.626716259125,
+      23426.08798985854
+     ],
+     "envelope": [
+      37517.6613525906,
+      23090.631054044126,
+      24528.733093664276
+     ]
+    },
+    "spare_kg": 0.29940783976369634,
+    "wire_factor": 0.8286286029411669,
+    "best_ratio": 8.0,
+    "min_kg": 0.6096507368718781,
+    "ratio_bins": 78,
+    "direct": false,
+    "min_ratio": 7.22,
+    "screen_s": {
+     "nominal": {
+      "stock": 1590.0,
+      "joint": 1600.0
+     },
+     "envelope": {
+      "stock": 1485.0,
+      "joint": 1495.0
+     }
+    }
+   }
+  ]
+ },
+ "trials": {
+  "reference_5_104_0.0001": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6088021406804114,
+    "series": 104,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 98.32722120982214,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.870417125443291,
+     "controllers": 9.6,
+     "wiring": 1.4470417125443291,
+     "gears": 12.193845067917666
+    },
+    "kg": 279.8667671279509,
+    "margin_kg": 0.1332328720491205,
+    "capacity_Nm": 44.36251522200482,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 6794.567067496938,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 520,
+     "kg": 98.32722120982214,
+     "cells_kg": 51.22,
+     "parts": {
+      "tab joints, tab board": 1.3,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.425943277390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.695325,
+      "aluminium side walls": 7.890398199478797,
+      "aerogel, mica paper": 5.25213,
+      "shield over tabs and under cells": 1.5966087315275477,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.046816001424974,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 436.8,
+     "min_V": 299.52
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36807.54742805475,
+      21800.741768820866,
+      23339.763439237486
+     ],
+     "mild_W": [
+      34966.861328241,
+      20506.547627039607,
+      21941.98411805294
+     ],
+     "fault_W": [
+      42059.38715218659,
+      26669.968936401347
+     ],
+     "bus_W": [
+      37307.54742805475,
+      22300.741768820866,
+      23839.763439237486,
+      42559.38715218659,
+      27169.968936401347
+     ],
+     "reduction_pct": [
+      20.045106100792363,
+      17.09145855842816,
+      26.47716267901957,
+      22.627321911610455,
+      28.867706432139805
+     ],
+     "strict_pct": 17.09145855842816,
+     "weakest": "loiter",
+     "normal_kWh": 11.264708455076592,
+     "energy_cut_pct": 17.62657919313877,
+     "pass_17": true,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1804.3787655229519,
+        1488.0299755688793,
+        1454.1602918492028
+       ],
+       [
+        1709.8420985497985,
+        1405.7706012275733,
+        1373.5122869523182
+       ]
+      ],
+      "copper": [
+       [
+        1675.2012301463863,
+        824.6248201769522,
+        998.319476705823
+       ],
+       [
+        1675.2012301463865,
+        813.2241456799135,
+        983.3464763683827
+       ]
+      ],
+      "iron": [
+       [
+        2635.476091974313,
+        2173.416967482606,
+        2123.9468986747042
+       ],
+       [
+        2497.3958117231355,
+        2053.268904027401,
+        2006.1524018471123
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1403499.1028774949,
+     "quadratic_J": 2182.7023355601546,
+     "torque_margin_Nm": 0.15495607922441224,
+     "esc_margin_W": 19075.548665222377,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2107.5,
+        "planned_s": 2105.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8800163352785653,
+        "branches": 844,
+        "prefix_limit_s": 2483.125
+       },
+       "worn": {
+        "first_rejected_s": 1815.0,
+        "planned_s": 1810.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8822670890693285,
+        "branches": 727,
+        "prefix_limit_s": 2225.0
+       },
+       "hot day": {
+        "first_rejected_s": 1955.0,
+        "planned_s": 1950.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8811079724725177,
+        "branches": 783,
+        "prefix_limit_s": 2337.5
+       },
+       "worn hot": {
+        "first_rejected_s": 1677.5,
+        "planned_s": 1675.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881790764741689,
+        "branches": 672,
+        "prefix_limit_s": 2094.375
+       },
+       "motor out": {
+        "first_rejected_s": 1690.0,
+        "planned_s": 1685.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880750437015436,
+        "branches": 707,
+        "prefix_limit_s": 2316.875
+       },
+       "pack out": {
+        "first_rejected_s": 1627.5,
+        "planned_s": 1625.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8807183392572906,
+        "branches": 682,
+        "prefix_limit_s": 2316.875
+       }
+      },
+      "planned_s": 1625.0,
+      "cases_s": {
+       "new": 2105.0,
+       "worn": 1810.0,
+       "hot day": 1950.0,
+       "worn hot": 1675.0,
+       "motor out": 1685.0,
+       "pack out": 1625.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37411.23441992916,
+      23000.571558756816,
+      24439.899575679374
+     ],
+     "mild_W": [
+      35539.48635081096,
+      21839.179577825787,
+      22977.16015852727
+     ],
+     "fault_W": [
+      42748.64415760212,
+      27926.70668069944
+     ],
+     "bus_W": [
+      37911.23441992916,
+      23500.571558756816,
+      24939.899575679374,
+      43248.64415760212,
+      28426.70668069944
+     ],
+     "reduction_pct": [
+      18.751326886901886,
+      12.63079357728315,
+      23.084296369892478,
+      21.37425733599795,
+      25.577506197664945
+     ],
+     "strict_pct": 12.63079357728315,
+     "weakest": "loiter",
+     "normal_kWh": 11.796582637536591,
+     "energy_cut_pct": 13.737237891248421,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1829.3715392792933,
+        1525.2901605044813,
+        1498.287227856411
+       ],
+       [
+        1733.5254279840917,
+        1445.3383818927787,
+        1418.6555305751126
+       ]
+      ],
+      "copper": [
+       [
+        1686.022410026399,
+        878.587358032651,
+        1035.5567416616052
+       ],
+       [
+        1686.022410026399,
+        878.432644110546,
+        1015.195259524964
+       ]
+      ],
+      "iron": [
+       [
+        2671.9805437920395,
+        2227.8392032440984,
+        2188.3987128287968
+       ],
+       [
+        2531.987688825137,
+        2111.0616147088576,
+        2072.088635167595
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1437034.1026951761,
+     "quadratic_J": 2182.7023355601546,
+     "torque_margin_Nm": 0.009715537608023794,
+     "esc_margin_W": 18949.699140467965,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1967.5,
+        "planned_s": 1965.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8818533619532944,
+        "branches": 788,
+        "prefix_limit_s": 2335.0
+       },
+       "worn": {
+        "first_rejected_s": 1695.0,
+        "planned_s": 1690.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8811037191262407,
+        "branches": 679,
+        "prefix_limit_s": 2092.5
+       },
+       "hot day": {
+        "first_rejected_s": 1842.5,
+        "planned_s": 1840.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881048215908711,
+        "branches": 738,
+        "prefix_limit_s": 2218.125
+       },
+       "worn hot": {
+        "first_rejected_s": 1577.5,
+        "planned_s": 1575.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8814568558557054,
+        "branches": 632,
+        "prefix_limit_s": 1986.875
+       },
+       "motor out": {
+        "first_rejected_s": 1582.5,
+        "planned_s": 1580.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8812540542316514,
+        "branches": 664,
+        "prefix_limit_s": 2195.0
+       },
+       "pack out": {
+        "first_rejected_s": 1520.0,
+        "planned_s": 1515.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880890148715017,
+        "branches": 639,
+        "prefix_limit_s": 2195.0
+       }
+      },
+      "planned_s": 1515.0,
+      "cases_s": {
+       "new": 1965.0,
+       "worn": 1690.0,
+       "hot day": 1840.0,
+       "worn hot": 1575.0,
+       "motor out": 1580.0,
+       "pack out": 1515.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "reference_5_104_0.008": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6167021406804114,
+    "series": 104,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 98.32722120982214,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.933617125443291,
+     "controllers": 9.6,
+     "wiring": 1.4533617125443292,
+     "gears": 12.193845067917666
+    },
+    "kg": 279.93628712795083,
+    "margin_kg": 0.06371287204916598,
+    "capacity_Nm": 45.13171893532124,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 6794.567067496938,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 520,
+     "kg": 98.32722120982214,
+     "cells_kg": 51.22,
+     "parts": {
+      "tab joints, tab board": 1.3,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.425943277390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.695325,
+      "aluminium side walls": 7.890398199478797,
+      "aerogel, mica paper": 5.25213,
+      "shield over tabs and under cells": 1.5966087315275477,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.046816001424974,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 436.8,
+     "min_V": 299.52
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36806.1333461951,
+      21811.414125561874,
+      23346.10131275373
+     ],
+     "mild_W": [
+      34963.65547506339,
+      20515.90327128081,
+      21947.111763117162
+     ],
+     "fault_W": [
+      42047.11936921745,
+      26670.45460793231
+     ],
+     "bus_W": [
+      37306.1333461951,
+      22311.414125561874,
+      23846.10131275373,
+      42547.11936921745,
+      27170.45460793231
+     ],
+     "reduction_pct": [
+      20.04813666090279,
+      17.0517814239044,
+      26.457616409414864,
+      22.64962465810291,
+      28.86643492056764
+     ],
+     "strict_pct": 17.0517814239044,
+     "weakest": "loiter",
+     "normal_kWh": 11.269080441886938,
+     "energy_cut_pct": 17.59460894635192,
+     "pass_17": true,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1804.3787655229519,
+        1488.0299755688793,
+        1454.1602918492028
+       ],
+       [
+        1709.8420985497985,
+        1405.7706012275733,
+        1373.5122869523182
+       ]
+      ],
+      "copper": [
+       [
+        1639.5884164896875,
+        807.094263531477,
+        977.0963753529956
+       ],
+       [
+        1639.5884164896872,
+        795.9359540047577,
+        962.4416834440016
+       ]
+      ],
+      "iron": [
+       [
+        2669.6748237713596,
+        2201.619880869085,
+        2151.5078735437764
+       ],
+       [
+        2529.802772202221,
+        2079.912739943759,
+        2032.1848398357163
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1401041.3795510957,
+     "quadratic_J": 2136.3006435451884,
+     "torque_margin_Nm": 0.9241597925408342,
+     "esc_margin_W": 19075.548665222377,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2105.0,
+        "planned_s": 2100.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8814710666348953,
+        "branches": 843,
+        "prefix_limit_s": 2481.875
+       },
+       "worn": {
+        "first_rejected_s": 1815.0,
+        "planned_s": 1810.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881519213837851,
+        "branches": 727,
+        "prefix_limit_s": 2224.375
+       },
+       "hot day": {
+        "first_rejected_s": 1955.0,
+        "planned_s": 1950.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8803579816041927,
+        "branches": 783,
+        "prefix_limit_s": 2336.25
+       },
+       "worn hot": {
+        "first_rejected_s": 1677.5,
+        "planned_s": 1675.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8810655901302598,
+        "branches": 672,
+        "prefix_limit_s": 2093.125
+       },
+       "motor out": {
+        "first_rejected_s": 1690.0,
+        "planned_s": 1685.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880060204753385,
+        "branches": 707,
+        "prefix_limit_s": 2316.25
+       },
+       "pack out": {
+        "first_rejected_s": 1625.0,
+        "planned_s": 1620.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8821092293114967,
+        "branches": 681,
+        "prefix_limit_s": 2316.25
+       }
+      },
+      "planned_s": 1620.0,
+      "cases_s": {
+       "new": 2100.0,
+       "worn": 1810.0,
+       "hot day": 1950.0,
+       "worn hot": 1675.0,
+       "motor out": 1685.0,
+       "pack out": 1620.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37410.06398524019,
+      23010.802934552285,
+      24446.28217476931
+     ],
+     "mild_W": [
+      35536.49932665828,
+      21847.898901485718,
+      22982.466344239536
+     ],
+     "fault_W": [
+      42736.54547565946,
+      27926.967734806032
+     ],
+     "bus_W": [
+      37910.06398524019,
+      23510.802934552285,
+      24946.28217476931,
+      43236.54547565946,
+      28426.967734806032
+     ],
+     "reduction_pct": [
+      18.75383527964878,
+      12.592755898853603,
+      23.064612164729514,
+      21.396252657967587,
+      25.576822745380156
+     ],
+     "strict_pct": 12.592755898853603,
+     "weakest": "loiter",
+     "normal_kWh": 11.800783775282412,
+     "energy_cut_pct": 13.706516981889417,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1829.3715392792933,
+        1525.2901605044813,
+        1498.287227856411
+       ],
+       [
+        1733.5254279840917,
+        1445.3383818927787,
+        1418.6555305751126
+       ]
+      ],
+      "copper": [
+       [
+        1650.179550775369,
+        859.9096211138366,
+        1013.5420197236856
+       ],
+       [
+        1650.1795507753693,
+        859.7581962282837,
+        993.6133988195083
+       ]
+      ],
+      "iron": [
+       [
+        2706.652968354091,
+        2256.748315958384,
+        2216.7960338566527
+       ],
+       [
+        2564.8435239234877,
+        2138.455386251055,
+        2098.976681585318
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1434508.1534267215,
+     "quadratic_J": 2136.300643545188,
+     "torque_margin_Nm": 0.7789192509244458,
+     "esc_margin_W": 18949.699140467965,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1967.5,
+        "planned_s": 1965.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8811939834231355,
+        "branches": 788,
+        "prefix_limit_s": 2334.375
+       },
+       "worn": {
+        "first_rejected_s": 1695.0,
+        "planned_s": 1690.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8804743388645946,
+        "branches": 679,
+        "prefix_limit_s": 2091.875
+       },
+       "hot day": {
+        "first_rejected_s": 1842.5,
+        "planned_s": 1840.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880393162946345,
+        "branches": 738,
+        "prefix_limit_s": 2216.875
+       },
+       "worn hot": {
+        "first_rejected_s": 1577.5,
+        "planned_s": 1575.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880828657799743,
+        "branches": 632,
+        "prefix_limit_s": 1986.25
+       },
+       "motor out": {
+        "first_rejected_s": 1582.5,
+        "planned_s": 1580.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8806639879616727,
+        "branches": 664,
+        "prefix_limit_s": 2193.75
+       },
+       "pack out": {
+        "first_rejected_s": 1520.0,
+        "planned_s": 1515.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880270259516874,
+        "branches": 639,
+        "prefix_limit_s": 2193.75
+       }
+      },
+      "planned_s": 1515.0,
+      "cases_s": {
+       "new": 1965.0,
+       "worn": 1690.0,
+       "hot day": 1840.0,
+       "worn hot": 1575.0,
+       "motor out": 1580.0,
+       "pack out": 1515.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "reference_5_103_0.0001": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6088021406804114,
+    "series": 103,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 97.63147262136559,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.870417125443291,
+     "controllers": 9.6,
+     "wiring": 1.4470417125443291,
+     "gears": 12.193845067917666
+    },
+    "kg": 279.1710185394943,
+    "margin_kg": 0.8289814605057018,
+    "capacity_Nm": 44.36251522200482,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 6794.567067496938,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 515,
+     "kg": 97.63147262136559,
+     "cells_kg": 50.7275,
+     "parts": {
+      "tab joints, tab board": 1.2875,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.425943277390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.630946875000001,
+      "aluminium side walls": 7.814528986022271,
+      "aerogel, mica paper": 5.20162875,
+      "shield over tabs and under cells": 1.5966087315275477,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.046816001424974,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 432.6,
+     "min_V": 296.64
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36807.54742805475,
+      21800.741768820866,
+      23339.763439237486
+     ],
+     "mild_W": [
+      34966.861328241,
+      20506.547627039607,
+      21941.98411805294
+     ],
+     "fault_W": [
+      42059.38715218659,
+      26669.968936401347
+     ],
+     "bus_W": [
+      37307.54742805475,
+      22300.741768820866,
+      23839.763439237486,
+      42559.38715218659,
+      27169.968936401347
+     ],
+     "reduction_pct": [
+      20.045106100792363,
+      17.09145855842816,
+      26.47716267901957,
+      22.627321911610455,
+      28.867706432139805
+     ],
+     "strict_pct": 17.09145855842816,
+     "weakest": "loiter",
+     "normal_kWh": 11.264708455076592,
+     "energy_cut_pct": 17.62657919313877,
+     "pass_17": true,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1804.3787655229519,
+        1488.0299755688793,
+        1454.1602918492028
+       ],
+       [
+        1709.8420985497985,
+        1405.7706012275733,
+        1373.5122869523182
+       ]
+      ],
+      "copper": [
+       [
+        1675.2012301463863,
+        824.6248201769522,
+        998.319476705823
+       ],
+       [
+        1675.2012301463865,
+        813.2241456799135,
+        983.3464763683827
+       ]
+      ],
+      "iron": [
+       [
+        2635.476091974313,
+        2173.416967482606,
+        2123.9468986747042
+       ],
+       [
+        2497.3958117231355,
+        2053.268904027401,
+        2006.1524018471123
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1403499.1028774949,
+     "quadratic_J": 2182.7023355601546,
+     "torque_margin_Nm": 0.15495607922441224,
+     "esc_margin_W": 19075.548665222377,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2077.5,
+        "planned_s": 2075.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8819451237222005,
+        "branches": 832,
+        "prefix_limit_s": 2458.125
+       },
+       "worn": {
+        "first_rejected_s": 1790.0,
+        "planned_s": 1785.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8821516772143916,
+        "branches": 717,
+        "prefix_limit_s": 2202.5
+       },
+       "hot day": {
+        "first_rejected_s": 1927.5,
+        "planned_s": 1925.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8819394457363727,
+        "branches": 772,
+        "prefix_limit_s": 2313.75
+       },
+       "worn hot": {
+        "first_rejected_s": 1655.0,
+        "planned_s": 1650.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8801173992314286,
+        "branches": 663,
+        "prefix_limit_s": 2073.125
+       },
+       "motor out": {
+        "first_rejected_s": 1665.0,
+        "planned_s": 1660.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881824350987948,
+        "branches": 697,
+        "prefix_limit_s": 2293.125
+       },
+       "pack out": {
+        "first_rejected_s": 1602.5,
+        "planned_s": 1600.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8812017810702972,
+        "branches": 672,
+        "prefix_limit_s": 2293.125
+       }
+      },
+      "planned_s": 1600.0,
+      "cases_s": {
+       "new": 2075.0,
+       "worn": 1785.0,
+       "hot day": 1925.0,
+       "worn hot": 1650.0,
+       "motor out": 1660.0,
+       "pack out": 1600.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37411.23441992916,
+      23000.571558756816,
+      24439.899575679374
+     ],
+     "mild_W": [
+      35539.48635081096,
+      21839.179577825787,
+      22977.16015852727
+     ],
+     "fault_W": [
+      42748.64415760212,
+      27926.70668069944
+     ],
+     "bus_W": [
+      37911.23441992916,
+      23500.571558756816,
+      24939.899575679374,
+      43248.64415760212,
+      28426.70668069944
+     ],
+     "reduction_pct": [
+      18.751326886901886,
+      12.63079357728315,
+      23.084296369892478,
+      21.37425733599795,
+      25.577506197664945
+     ],
+     "strict_pct": 12.63079357728315,
+     "weakest": "loiter",
+     "normal_kWh": 11.796582637536591,
+     "energy_cut_pct": 13.737237891248421,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1829.3715392792933,
+        1525.2901605044813,
+        1498.287227856411
+       ],
+       [
+        1733.5254279840917,
+        1445.3383818927787,
+        1418.6555305751126
+       ]
+      ],
+      "copper": [
+       [
+        1686.022410026399,
+        878.587358032651,
+        1035.5567416616052
+       ],
+       [
+        1686.022410026399,
+        878.432644110546,
+        1015.195259524964
+       ]
+      ],
+      "iron": [
+       [
+        2671.9805437920395,
+        2227.8392032440984,
+        2188.3987128287968
+       ],
+       [
+        2531.987688825137,
+        2111.0616147088576,
+        2072.088635167595
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1437034.1026951761,
+     "quadratic_J": 2182.7023355601546,
+     "torque_margin_Nm": 0.009715537608023794,
+     "esc_margin_W": 18949.699140467965,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1942.5,
+        "planned_s": 1940.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8806937523295604,
+        "branches": 778,
+        "prefix_limit_s": 2311.875
+       },
+       "worn": {
+        "first_rejected_s": 1670.0,
+        "planned_s": 1665.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8824325939713775,
+        "branches": 669,
+        "prefix_limit_s": 2071.25
+       },
+       "hot day": {
+        "first_rejected_s": 1817.5,
+        "planned_s": 1815.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8807375448116415,
+        "branches": 728,
+        "prefix_limit_s": 2195.625
+       },
+       "worn hot": {
+        "first_rejected_s": 1555.0,
+        "planned_s": 1550.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8806235131354745,
+        "branches": 623,
+        "prefix_limit_s": 1966.875
+       },
+       "motor out": {
+        "first_rejected_s": 1560.0,
+        "planned_s": 1555.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8806894318315512,
+        "branches": 655,
+        "prefix_limit_s": 2171.875
+       },
+       "pack out": {
+        "first_rejected_s": 1495.0,
+        "planned_s": 1490.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8818402324348265,
+        "branches": 629,
+        "prefix_limit_s": 2171.875
+       }
+      },
+      "planned_s": 1490.0,
+      "cases_s": {
+       "new": 1940.0,
+       "worn": 1665.0,
+       "hot day": 1815.0,
+       "worn hot": 1550.0,
+       "motor out": 1555.0,
+       "pack out": 1490.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "reference_5_103_0.008": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6167021406804114,
+    "series": 103,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 97.63147262136559,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.933617125443291,
+     "controllers": 9.6,
+     "wiring": 1.4533617125443292,
+     "gears": 12.193845067917666
+    },
+    "kg": 279.2405385394943,
+    "margin_kg": 0.7594614605056904,
+    "capacity_Nm": 45.13171893532124,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 6794.567067496938,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 515,
+     "kg": 97.63147262136559,
+     "cells_kg": 50.7275,
+     "parts": {
+      "tab joints, tab board": 1.2875,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.425943277390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.630946875000001,
+      "aluminium side walls": 7.814528986022271,
+      "aerogel, mica paper": 5.20162875,
+      "shield over tabs and under cells": 1.5966087315275477,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.046816001424974,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 432.6,
+     "min_V": 296.64
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36806.1333461951,
+      21811.414125561874,
+      23346.10131275373
+     ],
+     "mild_W": [
+      34963.65547506339,
+      20515.90327128081,
+      21947.111763117162
+     ],
+     "fault_W": [
+      42047.11936921745,
+      26670.45460793231
+     ],
+     "bus_W": [
+      37306.1333461951,
+      22311.414125561874,
+      23846.10131275373,
+      42547.11936921745,
+      27170.45460793231
+     ],
+     "reduction_pct": [
+      20.04813666090279,
+      17.0517814239044,
+      26.457616409414864,
+      22.64962465810291,
+      28.86643492056764
+     ],
+     "strict_pct": 17.0517814239044,
+     "weakest": "loiter",
+     "normal_kWh": 11.269080441886938,
+     "energy_cut_pct": 17.59460894635192,
+     "pass_17": true,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1804.3787655229519,
+        1488.0299755688793,
+        1454.1602918492028
+       ],
+       [
+        1709.8420985497985,
+        1405.7706012275733,
+        1373.5122869523182
+       ]
+      ],
+      "copper": [
+       [
+        1639.5884164896875,
+        807.094263531477,
+        977.0963753529956
+       ],
+       [
+        1639.5884164896872,
+        795.9359540047577,
+        962.4416834440016
+       ]
+      ],
+      "iron": [
+       [
+        2669.6748237713596,
+        2201.619880869085,
+        2151.5078735437764
+       ],
+       [
+        2529.802772202221,
+        2079.912739943759,
+        2032.1848398357163
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1401041.3795510957,
+     "quadratic_J": 2136.3006435451884,
+     "torque_margin_Nm": 0.9241597925408342,
+     "esc_margin_W": 19075.548665222377,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2077.5,
+        "planned_s": 2075.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8811831181284306,
+        "branches": 832,
+        "prefix_limit_s": 2457.5
+       },
+       "worn": {
+        "first_rejected_s": 1790.0,
+        "planned_s": 1785.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881417822470368,
+        "branches": 717,
+        "prefix_limit_s": 2201.875
+       },
+       "hot day": {
+        "first_rejected_s": 1927.5,
+        "planned_s": 1925.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881196158011679,
+        "branches": 772,
+        "prefix_limit_s": 2313.125
+       },
+       "worn hot": {
+        "first_rejected_s": 1652.5,
+        "planned_s": 1650.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8816933982044795,
+        "branches": 662,
+        "prefix_limit_s": 2071.875
+       },
+       "motor out": {
+        "first_rejected_s": 1665.0,
+        "planned_s": 1660.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8811574109961553,
+        "branches": 697,
+        "prefix_limit_s": 2292.5
+       },
+       "pack out": {
+        "first_rejected_s": 1602.5,
+        "planned_s": 1600.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880501530987405,
+        "branches": 672,
+        "prefix_limit_s": 2292.5
+       }
+      },
+      "planned_s": 1600.0,
+      "cases_s": {
+       "new": 2075.0,
+       "worn": 1785.0,
+       "hot day": 1925.0,
+       "worn hot": 1650.0,
+       "motor out": 1660.0,
+       "pack out": 1600.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37410.06398524019,
+      23010.802934552285,
+      24446.28217476931
+     ],
+     "mild_W": [
+      35536.49932665828,
+      21847.898901485718,
+      22982.466344239536
+     ],
+     "fault_W": [
+      42736.54547565946,
+      27926.967734806032
+     ],
+     "bus_W": [
+      37910.06398524019,
+      23510.802934552285,
+      24946.28217476931,
+      43236.54547565946,
+      28426.967734806032
+     ],
+     "reduction_pct": [
+      18.75383527964878,
+      12.592755898853603,
+      23.064612164729514,
+      21.396252657967587,
+      25.576822745380156
+     ],
+     "strict_pct": 12.592755898853603,
+     "weakest": "loiter",
+     "normal_kWh": 11.800783775282412,
+     "energy_cut_pct": 13.706516981889417,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1829.3715392792933,
+        1525.2901605044813,
+        1498.287227856411
+       ],
+       [
+        1733.5254279840917,
+        1445.3383818927787,
+        1418.6555305751126
+       ]
+      ],
+      "copper": [
+       [
+        1650.179550775369,
+        859.9096211138366,
+        1013.5420197236856
+       ],
+       [
+        1650.1795507753693,
+        859.7581962282837,
+        993.6133988195083
+       ]
+      ],
+      "iron": [
+       [
+        2706.652968354091,
+        2256.748315958384,
+        2216.7960338566527
+       ],
+       [
+        2564.8435239234877,
+        2138.455386251055,
+        2098.976681585318
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1434508.1534267215,
+     "quadratic_J": 2136.300643545188,
+     "torque_margin_Nm": 0.7789192509244458,
+     "esc_margin_W": 18949.699140467965,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1942.5,
+        "planned_s": 1940.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880043838004857,
+        "branches": 778,
+        "prefix_limit_s": 2311.25
+       },
+       "worn": {
+        "first_rejected_s": 1670.0,
+        "planned_s": 1665.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8818108764068837,
+        "branches": 669,
+        "prefix_limit_s": 2070.625
+       },
+       "hot day": {
+        "first_rejected_s": 1817.5,
+        "planned_s": 1815.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880085264221317,
+        "branches": 728,
+        "prefix_limit_s": 2195.0
+       },
+       "worn hot": {
+        "first_rejected_s": 1552.5,
+        "planned_s": 1550.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.882305947784895,
+        "branches": 622,
+        "prefix_limit_s": 1966.25
+       },
+       "motor out": {
+        "first_rejected_s": 1560.0,
+        "planned_s": 1555.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8801064861933234,
+        "branches": 655,
+        "prefix_limit_s": 2171.25
+       },
+       "pack out": {
+        "first_rejected_s": 1495.0,
+        "planned_s": 1490.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881259584875264,
+        "branches": 629,
+        "prefix_limit_s": 2171.25
+       }
+      },
+      "planned_s": 1490.0,
+      "cases_s": {
+       "new": 1940.0,
+       "worn": 1665.0,
+       "hot day": 1815.0,
+       "worn hot": 1550.0,
+       "motor out": 1555.0,
+       "pack out": 1490.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "reference_5_102_0.0001": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6088021406804114,
+    "series": 102,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 96.80179650290908,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.870417125443291,
+     "controllers": 9.6,
+     "wiring": 1.4470417125443291,
+     "gears": 12.193845067917666
+    },
+    "kg": 278.3413424210378,
+    "margin_kg": 1.6586575789622202,
+    "capacity_Nm": 44.36251522200482,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 6794.567067496938,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 510,
+     "kg": 96.80179650290908,
+     "cells_kg": 50.235,
+     "parts": {
+      "tab joints, tab board": 1.275,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.354908437390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.566568750000001,
+      "aluminium side walls": 7.738659772565744,
+      "aerogel, mica paper": 5.1511275,
+      "shield over tabs and under cells": 1.5554211315275475,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.0251109114249741,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 428.40000000000003,
+     "min_V": 293.76
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36807.54742805475,
+      21800.741768820866,
+      23339.763439237486
+     ],
+     "mild_W": [
+      34966.861328241,
+      20506.547627039607,
+      21941.98411805294
+     ],
+     "fault_W": [
+      42059.38715218659,
+      26669.968936401347
+     ],
+     "bus_W": [
+      37307.54742805475,
+      22300.741768820866,
+      23839.763439237486,
+      42559.38715218659,
+      27169.968936401347
+     ],
+     "reduction_pct": [
+      20.045106100792363,
+      17.09145855842816,
+      26.47716267901957,
+      22.627321911610455,
+      28.867706432139805
+     ],
+     "strict_pct": 17.09145855842816,
+     "weakest": "loiter",
+     "normal_kWh": 11.264708455076592,
+     "energy_cut_pct": 17.62657919313877,
+     "pass_17": true,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1804.3787655229519,
+        1488.0299755688793,
+        1454.1602918492028
+       ],
+       [
+        1709.8420985497985,
+        1405.7706012275733,
+        1373.5122869523182
+       ]
+      ],
+      "copper": [
+       [
+        1675.2012301463863,
+        824.6248201769522,
+        998.319476705823
+       ],
+       [
+        1675.2012301463865,
+        813.2241456799135,
+        983.3464763683827
+       ]
+      ],
+      "iron": [
+       [
+        2635.476091974313,
+        2173.416967482606,
+        2123.9468986747042
+       ],
+       [
+        2497.3958117231355,
+        2053.268904027401,
+        2006.1524018471123
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1403499.1028774949,
+     "quadratic_J": 2182.7023355601546,
+     "torque_margin_Nm": 0.15495607922441224,
+     "esc_margin_W": 19075.548665222377,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2050.0,
+        "planned_s": 2045.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.88176416112412,
+        "branches": 821,
+        "prefix_limit_s": 2433.75
+       },
+       "worn": {
+        "first_rejected_s": 1765.0,
+        "planned_s": 1760.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.88208743975148,
+        "branches": 707,
+        "prefix_limit_s": 2180.625
+       },
+       "hot day": {
+        "first_rejected_s": 1902.5,
+        "planned_s": 1900.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8805786069148516,
+        "branches": 762,
+        "prefix_limit_s": 2290.625
+       },
+       "worn hot": {
+        "first_rejected_s": 1630.0,
+        "planned_s": 1625.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880618441447861,
+        "branches": 653,
+        "prefix_limit_s": 2051.875
+       },
+       "motor out": {
+        "first_rejected_s": 1642.5,
+        "planned_s": 1640.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8803836868605854,
+        "branches": 688,
+        "prefix_limit_s": 2269.375
+       },
+       "pack out": {
+        "first_rejected_s": 1577.5,
+        "planned_s": 1575.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881553737551401,
+        "branches": 662,
+        "prefix_limit_s": 2269.375
+       }
+      },
+      "planned_s": 1575.0,
+      "cases_s": {
+       "new": 2045.0,
+       "worn": 1760.0,
+       "hot day": 1900.0,
+       "worn hot": 1625.0,
+       "motor out": 1640.0,
+       "pack out": 1575.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37411.23441992916,
+      23000.571558756816,
+      24439.899575679374
+     ],
+     "mild_W": [
+      35539.48635081096,
+      21839.179577825787,
+      22977.16015852727
+     ],
+     "fault_W": [
+      42748.64415760212,
+      27926.70668069944
+     ],
+     "bus_W": [
+      37911.23441992916,
+      23500.571558756816,
+      24939.899575679374,
+      43248.64415760212,
+      28426.70668069944
+     ],
+     "reduction_pct": [
+      18.751326886901886,
+      12.63079357728315,
+      23.084296369892478,
+      21.37425733599795,
+      25.577506197664945
+     ],
+     "strict_pct": 12.63079357728315,
+     "weakest": "loiter",
+     "normal_kWh": 11.796582637536591,
+     "energy_cut_pct": 13.737237891248421,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1829.3715392792933,
+        1525.2901605044813,
+        1498.287227856411
+       ],
+       [
+        1733.5254279840917,
+        1445.3383818927787,
+        1418.6555305751126
+       ]
+      ],
+      "copper": [
+       [
+        1686.022410026399,
+        878.587358032651,
+        1035.5567416616052
+       ],
+       [
+        1686.022410026399,
+        878.432644110546,
+        1015.195259524964
+       ]
+      ],
+      "iron": [
+       [
+        2671.9805437920395,
+        2227.8392032440984,
+        2188.3987128287968
+       ],
+       [
+        2531.987688825137,
+        2111.0616147088576,
+        2072.088635167595
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1437034.1026951761,
+     "quadratic_J": 2182.7023355601546,
+     "torque_margin_Nm": 0.009715537608023794,
+     "esc_margin_W": 18949.699140467965,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1915.0,
+        "planned_s": 1910.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8819638946643282,
+        "branches": 767,
+        "prefix_limit_s": 2288.75
+       },
+       "worn": {
+        "first_rejected_s": 1647.5,
+        "planned_s": 1645.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8812353539842164,
+        "branches": 660,
+        "prefix_limit_s": 2050.625
+       },
+       "hot day": {
+        "first_rejected_s": 1792.5,
+        "planned_s": 1790.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8802981734142588,
+        "branches": 718,
+        "prefix_limit_s": 2173.75
+       },
+       "worn hot": {
+        "first_rejected_s": 1530.0,
+        "planned_s": 1525.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8819898102911212,
+        "branches": 613,
+        "prefix_limit_s": 1946.875
+       },
+       "motor out": {
+        "first_rejected_s": 1537.5,
+        "planned_s": 1535.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8800479253966005,
+        "branches": 646,
+        "prefix_limit_s": 2149.375
+       },
+       "pack out": {
+        "first_rejected_s": 1472.5,
+        "planned_s": 1470.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880700037122627,
+        "branches": 620,
+        "prefix_limit_s": 2149.375
+       }
+      },
+      "planned_s": 1470.0,
+      "cases_s": {
+       "new": 1910.0,
+       "worn": 1645.0,
+       "hot day": 1790.0,
+       "worn hot": 1525.0,
+       "motor out": 1535.0,
+       "pack out": 1470.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "reference_5_102_0.008": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6167021406804114,
+    "series": 102,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 96.80179650290908,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.933617125443291,
+     "controllers": 9.6,
+     "wiring": 1.4533617125443292,
+     "gears": 12.193845067917666
+    },
+    "kg": 278.4108624210378,
+    "margin_kg": 1.5891375789622089,
+    "capacity_Nm": 45.13171893532124,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 6794.567067496938,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 510,
+     "kg": 96.80179650290908,
+     "cells_kg": 50.235,
+     "parts": {
+      "tab joints, tab board": 1.275,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.354908437390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.566568750000001,
+      "aluminium side walls": 7.738659772565744,
+      "aerogel, mica paper": 5.1511275,
+      "shield over tabs and under cells": 1.5554211315275475,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.0251109114249741,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 428.40000000000003,
+     "min_V": 293.76
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36806.1333461951,
+      21811.414125561874,
+      23346.10131275373
+     ],
+     "mild_W": [
+      34963.65547506339,
+      20515.90327128081,
+      21947.111763117162
+     ],
+     "fault_W": [
+      42047.11936921745,
+      26670.45460793231
+     ],
+     "bus_W": [
+      37306.1333461951,
+      22311.414125561874,
+      23846.10131275373,
+      42547.11936921745,
+      27170.45460793231
+     ],
+     "reduction_pct": [
+      20.04813666090279,
+      17.0517814239044,
+      26.457616409414864,
+      22.64962465810291,
+      28.86643492056764
+     ],
+     "strict_pct": 17.0517814239044,
+     "weakest": "loiter",
+     "normal_kWh": 11.269080441886938,
+     "energy_cut_pct": 17.59460894635192,
+     "pass_17": true,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1804.3787655229519,
+        1488.0299755688793,
+        1454.1602918492028
+       ],
+       [
+        1709.8420985497985,
+        1405.7706012275733,
+        1373.5122869523182
+       ]
+      ],
+      "copper": [
+       [
+        1639.5884164896875,
+        807.094263531477,
+        977.0963753529956
+       ],
+       [
+        1639.5884164896872,
+        795.9359540047577,
+        962.4416834440016
+       ]
+      ],
+      "iron": [
+       [
+        2669.6748237713596,
+        2201.619880869085,
+        2151.5078735437764
+       ],
+       [
+        2529.802772202221,
+        2079.912739943759,
+        2032.1848398357163
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1401041.3795510957,
+     "quadratic_J": 2136.3006435451884,
+     "torque_margin_Nm": 0.9241597925408342,
+     "esc_margin_W": 19075.548665222377,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2050.0,
+        "planned_s": 2045.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8810091254077257,
+        "branches": 821,
+        "prefix_limit_s": 2432.5
+       },
+       "worn": {
+        "first_rejected_s": 1765.0,
+        "planned_s": 1760.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8813641309886613,
+        "branches": 707,
+        "prefix_limit_s": 2179.375
+       },
+       "hot day": {
+        "first_rejected_s": 1900.0,
+        "planned_s": 1895.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8819216768821505,
+        "branches": 761,
+        "prefix_limit_s": 2289.375
+       },
+       "worn hot": {
+        "first_rejected_s": 1627.5,
+        "planned_s": 1625.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.88219753266599,
+        "branches": 652,
+        "prefix_limit_s": 2051.25
+       },
+       "motor out": {
+        "first_rejected_s": 1640.0,
+        "planned_s": 1635.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8821203815065846,
+        "branches": 687,
+        "prefix_limit_s": 2268.125
+       },
+       "pack out": {
+        "first_rejected_s": 1577.5,
+        "planned_s": 1575.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880875536527223,
+        "branches": 662,
+        "prefix_limit_s": 2268.125
+       }
+      },
+      "planned_s": 1575.0,
+      "cases_s": {
+       "new": 2045.0,
+       "worn": 1760.0,
+       "hot day": 1895.0,
+       "worn hot": 1625.0,
+       "motor out": 1635.0,
+       "pack out": 1575.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37410.06398524019,
+      23010.802934552285,
+      24446.28217476931
+     ],
+     "mild_W": [
+      35536.49932665828,
+      21847.898901485718,
+      22982.466344239536
+     ],
+     "fault_W": [
+      42736.54547565946,
+      27926.967734806032
+     ],
+     "bus_W": [
+      37910.06398524019,
+      23510.802934552285,
+      24946.28217476931,
+      43236.54547565946,
+      28426.967734806032
+     ],
+     "reduction_pct": [
+      18.75383527964878,
+      12.592755898853603,
+      23.064612164729514,
+      21.396252657967587,
+      25.576822745380156
+     ],
+     "strict_pct": 12.592755898853603,
+     "weakest": "loiter",
+     "normal_kWh": 11.800783775282412,
+     "energy_cut_pct": 13.706516981889417,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1829.3715392792933,
+        1525.2901605044813,
+        1498.287227856411
+       ],
+       [
+        1733.5254279840917,
+        1445.3383818927787,
+        1418.6555305751126
+       ]
+      ],
+      "copper": [
+       [
+        1650.179550775369,
+        859.9096211138366,
+        1013.5420197236856
+       ],
+       [
+        1650.1795507753693,
+        859.7581962282837,
+        993.6133988195083
+       ]
+      ],
+      "iron": [
+       [
+        2706.652968354091,
+        2256.748315958384,
+        2216.7960338566527
+       ],
+       [
+        2564.8435239234877,
+        2138.455386251055,
+        2098.976681585318
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1434508.1534267215,
+     "quadratic_J": 2136.300643545188,
+     "torque_margin_Nm": 0.7789192509244458,
+     "esc_margin_W": 18949.699140467965,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1915.0,
+        "planned_s": 1910.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8813251996277423,
+        "branches": 767,
+        "prefix_limit_s": 2287.5
+       },
+       "worn": {
+        "first_rejected_s": 1647.5,
+        "planned_s": 1645.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8806215681462195,
+        "branches": 660,
+        "prefix_limit_s": 2050.0
+       },
+       "hot day": {
+        "first_rejected_s": 1790.0,
+        "planned_s": 1785.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8817683176448625,
+        "branches": 717,
+        "prefix_limit_s": 2172.5
+       },
+       "worn hot": {
+        "first_rejected_s": 1530.0,
+        "planned_s": 1525.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881384268227238,
+        "branches": 613,
+        "prefix_limit_s": 1946.25
+       },
+       "motor out": {
+        "first_rejected_s": 1535.0,
+        "planned_s": 1530.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8819154380585887,
+        "branches": 645,
+        "prefix_limit_s": 2148.125
+       },
+       "pack out": {
+        "first_rejected_s": 1472.5,
+        "planned_s": 1470.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880134704290164,
+        "branches": 620,
+        "prefix_limit_s": 2148.125
+       }
+      },
+      "planned_s": 1470.0,
+      "cases_s": {
+       "new": 1910.0,
+       "worn": 1645.0,
+       "hot day": 1785.0,
+       "worn hot": 1525.0,
+       "motor out": 1530.0,
+       "pack out": 1470.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "hot_5_103_0.0001": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6097507368718781,
+    "series": 103,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 97.63147262136559,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.878005894975025,
+     "controllers": 9.6,
+     "wiring": 1.4478005894975023,
+     "gears": 12.71752556385972
+    },
+    "kg": 279.7030466819213,
+    "margin_kg": 0.29695331807871217,
+    "capacity_Nm": 44.45470289056741,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 7170.236683206779,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 515,
+     "kg": 97.63147262136559,
+     "cells_kg": 50.7275,
+     "parts": {
+      "tab joints, tab board": 1.2875,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.425943277390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.630946875000001,
+      "aluminium side walls": 7.814528986022271,
+      "aerogel, mica paper": 5.20162875,
+      "shield over tabs and under cells": 1.5966087315275477,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.046816001424974,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 432.6,
+     "min_V": 296.64
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36917.35077155334,
+      21891.477436612222,
+      23428.821099000423
+     ],
+     "mild_W": [
+      35071.22261943608,
+      20592.527607714834,
+      22026.37842213552
+     ],
+     "fault_W": [
+      42167.82602816576,
+      26760.924917421973
+     ],
+     "bus_W": [
+      37417.35077155334,
+      22391.477436612222,
+      23928.821099000423,
+      42667.82602816576,
+      27260.924917421973
+     ],
+     "reduction_pct": [
+      19.809783350184375,
+      16.75412619741109,
+      26.20250509495309,
+      22.43018076826173,
+      28.629579272007366
+     ],
+     "strict_pct": 16.75412619741109,
+     "weakest": "loiter",
+     "normal_kWh": 11.30832541024979,
+     "energy_cut_pct": 17.307629278267555,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1904.1423370213665,
+        1570.3027154702634,
+        1534.5603868946623
+       ],
+       [
+        1804.3787655229517,
+        1483.4952445040585,
+        1449.453377515754
+       ]
+      ],
+      "copper": [
+       [
+        1681.1345734458478,
+        829.7012700635423,
+        1003.6676444873639
+       ],
+       [
+        1681.1345734458475,
+        818.2802120310217,
+        988.6738327317588
+       ]
+      ],
+      "iron": [
+       [
+        2639.5825206750305,
+        2176.803445485983,
+        2127.256295610642
+       ],
+       [
+        2501.2870926456003,
+        2056.468175075036,
+        2009.2782590028824
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1481290.081101471,
+     "quadratic_J": 2424.437419321773,
+     "torque_margin_Nm": 0.1549611230610708,
+     "esc_margin_W": 19060.275549904327,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2067.5,
+        "planned_s": 2065.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8812502038837065,
+        "branches": 828,
+        "prefix_limit_s": 2448.125
+       },
+       "worn": {
+        "first_rejected_s": 1780.0,
+        "planned_s": 1775.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8825047959237216,
+        "branches": 713,
+        "prefix_limit_s": 2193.75
+       },
+       "hot day": {
+        "first_rejected_s": 1917.5,
+        "planned_s": 1915.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881771981460134,
+        "branches": 768,
+        "prefix_limit_s": 2304.375
+       },
+       "worn hot": {
+        "first_rejected_s": 1645.0,
+        "planned_s": 1640.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8807883354056476,
+        "branches": 659,
+        "prefix_limit_s": 2064.375
+       },
+       "motor out": {
+        "first_rejected_s": 1657.5,
+        "planned_s": 1655.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880301601642993,
+        "branches": 694,
+        "prefix_limit_s": 2283.75
+       },
+       "pack out": {
+        "first_rejected_s": 1592.5,
+        "planned_s": 1590.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881632658641929,
+        "branches": 668,
+        "prefix_limit_s": 2283.75
+       }
+      },
+      "planned_s": 1590.0,
+      "cases_s": {
+       "new": 2065.0,
+       "worn": 1775.0,
+       "hot day": 1915.0,
+       "worn hot": 1640.0,
+       "motor out": 1655.0,
+       "pack out": 1590.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37522.48152324046,
+      23093.54405799726,
+      24531.54727240229
+     ],
+     "mild_W": [
+      35645.21602297668,
+      21927.549358200173,
+      23064.19689103423
+     ],
+     "fault_W": [
+      42858.51756500598,
+      28020.1550374494
+     ],
+     "bus_W": [
+      38022.48152324046,
+      23593.54405799726,
+      25031.54727240229,
+      43358.51756500598,
+      28520.1550374494
+     ],
+     "reduction_pct": [
+      18.512909972495983,
+      12.285145240285688,
+      22.801651002450985,
+      21.174508224218336,
+      25.332853877254436
+     ],
+     "strict_pct": 12.285145240285688,
+     "weakest": "loiter",
+     "normal_kWh": 11.841208004770333,
+     "energy_cut_pct": 13.410913941679258,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1930.5169538913747,
+        1609.6230050772865,
+        1581.1270882213678
+       ],
+       [
+        1829.371539279293,
+        1525.2507161301933,
+        1497.0925778073395
+       ]
+      ],
+      "copper": [
+       [
+        1691.960791144799,
+        883.7557374826384,
+        1040.9547564278091
+       ],
+       [
+        1691.960791144799,
+        883.6007703291823,
+        1020.5663500619944
+       ]
+      ],
+      "iron": [
+       [
+        2676.1438513728594,
+        2231.310478461751,
+        2191.8085344205538
+       ],
+       [
+        2535.9328685772575,
+        2114.3509346271917,
+        2075.3172299052953
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1516670.4444365075,
+     "quadratic_J": 2424.437419321773,
+     "torque_margin_Nm": 0.009720581444689458,
+     "esc_margin_W": 18934.2144744916,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1932.5,
+        "planned_s": 1930.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8808144629434005,
+        "branches": 774,
+        "prefix_limit_s": 2302.5
+       },
+       "worn": {
+        "first_rejected_s": 1662.5,
+        "planned_s": 1660.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.88102532228142,
+        "branches": 666,
+        "prefix_limit_s": 2063.125
+       },
+       "hot day": {
+        "first_rejected_s": 1807.5,
+        "planned_s": 1805.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8811346788005476,
+        "branches": 724,
+        "prefix_limit_s": 2186.875
+       },
+       "worn hot": {
+        "first_rejected_s": 1545.0,
+        "planned_s": 1540.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881811434658948,
+        "branches": 619,
+        "prefix_limit_s": 1959.375
+       },
+       "motor out": {
+        "first_rejected_s": 1550.0,
+        "planned_s": 1545.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.88211051422922,
+        "branches": 651,
+        "prefix_limit_s": 2163.125
+       },
+       "pack out": {
+        "first_rejected_s": 1487.5,
+        "planned_s": 1485.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8806467200594597,
+        "branches": 626,
+        "prefix_limit_s": 2163.125
+       }
+      },
+      "planned_s": 1485.0,
+      "cases_s": {
+       "new": 1930.0,
+       "worn": 1660.0,
+       "hot day": 1805.0,
+       "worn hot": 1540.0,
+       "motor out": 1545.0,
+       "pack out": 1485.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "hot_5_103_0.008": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6176507368718781,
+    "series": 103,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 97.63147262136559,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.941205894975025,
+     "controllers": 9.6,
+     "wiring": 1.4541205894975027,
+     "gears": 12.71752556385972
+    },
+    "kg": 279.77256668192126,
+    "margin_kg": 0.22743331807875766,
+    "capacity_Nm": 45.224303335387155,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 7170.236683206779,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 515,
+     "kg": 97.63147262136559,
+     "cells_kg": 50.7275,
+     "parts": {
+      "tab joints, tab board": 1.2875,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.425943277390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.630946875000001,
+      "aluminium side walls": 7.814528986022271,
+      "aerogel, mica paper": 5.20162875,
+      "shield over tabs and under cells": 1.5966087315275477,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.046816001424974,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 432.6,
+     "min_V": 296.64
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36915.865206433315,
+      21902.068847064264,
+      23435.077905364687
+     ],
+     "mild_W": [
+      35067.94528299809,
+      20601.802367705503,
+      22031.42495503443
+     ],
+     "fault_W": [
+      42155.53224236054,
+      26761.34438993639
+     ],
+     "bus_W": [
+      37415.865206433315,
+      22402.068847064264,
+      23935.077905364687,
+      42655.53224236054,
+      27261.34438993639
+     ],
+     "reduction_pct": [
+      19.8129671081567,
+      16.714750000803345,
+      26.183208839868954,
+      22.45253078773436,
+      28.628481072664236
+     ],
+     "strict_pct": 16.714750000803345,
+     "weakest": "loiter",
+     "normal_kWh": 11.312659886783873,
+     "energy_cut_pct": 17.275933326175807,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1904.1423370213665,
+        1570.3027154702634,
+        1534.5603868946623
+       ],
+       [
+        1804.3787655229517,
+        1483.4952445040585,
+        1449.453377515754
+       ]
+      ],
+      "copper": [
+       [
+        1645.4502765287723,
+        812.0897671291069,
+        982.3634759825559
+       ],
+       [
+        1645.4502765287718,
+        800.9111361053322,
+        967.6879276420614
+       ]
+      ],
+      "iron": [
+       [
+        2673.781252472077,
+        2205.006358872462,
+        2154.8172704797144
+       ],
+       [
+        2533.694053124686,
+        2083.1120109913945,
+        2035.3106969914863
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1478696.363301209,
+     "quadratic_J": 2372.9755398895886,
+     "torque_margin_Nm": 0.924561567880815,
+     "esc_margin_W": 19060.275549904327,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2067.5,
+        "planned_s": 2065.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880496519711252,
+        "branches": 828,
+        "prefix_limit_s": 2446.875
+       },
+       "worn": {
+        "first_rejected_s": 1780.0,
+        "planned_s": 1775.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8817879563343114,
+        "branches": 713,
+        "prefix_limit_s": 2192.5
+       },
+       "hot day": {
+        "first_rejected_s": 1917.5,
+        "planned_s": 1915.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8810496422704244,
+        "branches": 768,
+        "prefix_limit_s": 2303.125
+       },
+       "worn hot": {
+        "first_rejected_s": 1645.0,
+        "planned_s": 1640.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880082643884525,
+        "branches": 659,
+        "prefix_limit_s": 2063.75
+       },
+       "motor out": {
+        "first_rejected_s": 1655.0,
+        "planned_s": 1650.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8820536419682368,
+        "branches": 693,
+        "prefix_limit_s": 2282.5
+       },
+       "pack out": {
+        "first_rejected_s": 1592.5,
+        "planned_s": 1590.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880951561587686,
+        "branches": 668,
+        "prefix_limit_s": 2282.5
+       }
+      },
+      "planned_s": 1590.0,
+      "cases_s": {
+       "new": 2065.0,
+       "worn": 1775.0,
+       "hot day": 1915.0,
+       "worn hot": 1640.0,
+       "motor out": 1650.0,
+       "pack out": 1590.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37521.239850146725,
+      23103.694290466843,
+      24537.84895683309
+     ],
+     "mild_W": [
+      35642.15776041924,
+      21936.18753887973,
+      23069.422071650228
+     ],
+     "fault_W": [
+      42846.39343509807,
+      28020.351530344487
+     ],
+     "bus_W": [
+      38021.239850146725,
+      23603.694290466843,
+      25037.84895683309,
+      43346.39343509807,
+      28520.351530344487
+     ],
+     "reduction_pct": [
+      18.515571038347556,
+      12.247409232305785,
+      22.78221634151423,
+      21.196549810416755,
+      25.33233944934581
+     ],
+     "strict_pct": 12.247409232305785,
+     "weakest": "loiter",
+     "normal_kWh": 11.845371563098116,
+     "energy_cut_pct": 13.380467832616072,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1930.5169538913747,
+        1609.6230050772865,
+        1581.1270882213678
+       ],
+       [
+        1829.371539279293,
+        1525.2507161301933,
+        1497.0925778073395
+       ]
+      ],
+      "copper": [
+       [
+        1656.0466934890073,
+        864.9968572379358,
+        1018.8591198307496
+       ],
+       [
+        1656.0466934890073,
+        864.8451794665456,
+        998.9034842602749
+       ]
+      ],
+      "iron": [
+       [
+        2710.816275934911,
+        2260.2195911760364,
+        2220.2058554484097
+       ],
+       [
+        2568.7887036756088,
+        2141.7447061693892,
+        2102.205276323018
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1514005.0249011673,
+     "quadratic_J": 2372.975539889588,
+     "torque_margin_Nm": 0.7793210262644337,
+     "esc_margin_W": 18934.2144744916,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1932.5,
+        "planned_s": 1930.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8801713192082046,
+        "branches": 774,
+        "prefix_limit_s": 2301.875
+       },
+       "worn": {
+        "first_rejected_s": 1662.5,
+        "planned_s": 1660.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8804201737371335,
+        "branches": 666,
+        "prefix_limit_s": 2062.5
+       },
+       "hot day": {
+        "first_rejected_s": 1807.5,
+        "planned_s": 1805.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880494003382255,
+        "branches": 724,
+        "prefix_limit_s": 2186.25
+       },
+       "worn hot": {
+        "first_rejected_s": 1545.0,
+        "planned_s": 1540.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8812124638265546,
+        "branches": 619,
+        "prefix_limit_s": 1958.125
+       },
+       "motor out": {
+        "first_rejected_s": 1550.0,
+        "planned_s": 1545.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881546874930028,
+        "branches": 651,
+        "prefix_limit_s": 2161.875
+       },
+       "pack out": {
+        "first_rejected_s": 1487.5,
+        "planned_s": 1485.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8800672931535765,
+        "branches": 626,
+        "prefix_limit_s": 2161.875
+       }
+      },
+      "planned_s": 1485.0,
+      "cases_s": {
+       "new": 1930.0,
+       "worn": 1660.0,
+       "hot day": 1805.0,
+       "worn hot": 1540.0,
+       "motor out": 1545.0,
+       "pack out": 1485.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "hot_5_102_0.0001": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6097507368718781,
+    "series": 102,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 96.80179650290908,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.878005894975025,
+     "controllers": 9.6,
+     "wiring": 1.4478005894975023,
+     "gears": 12.71752556385972
+    },
+    "kg": 278.8733705634648,
+    "margin_kg": 1.1266294365352305,
+    "capacity_Nm": 44.45470289056741,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 7170.236683206779,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 510,
+     "kg": 96.80179650290908,
+     "cells_kg": 50.235,
+     "parts": {
+      "tab joints, tab board": 1.275,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.354908437390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.566568750000001,
+      "aluminium side walls": 7.738659772565744,
+      "aerogel, mica paper": 5.1511275,
+      "shield over tabs and under cells": 1.5554211315275475,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.0251109114249741,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 428.40000000000003,
+     "min_V": 293.76
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36917.35077155334,
+      21891.477436612222,
+      23428.821099000423
+     ],
+     "mild_W": [
+      35071.22261943608,
+      20592.527607714834,
+      22026.37842213552
+     ],
+     "fault_W": [
+      42167.82602816576,
+      26760.924917421973
+     ],
+     "bus_W": [
+      37417.35077155334,
+      22391.477436612222,
+      23928.821099000423,
+      42667.82602816576,
+      27260.924917421973
+     ],
+     "reduction_pct": [
+      19.809783350184375,
+      16.75412619741109,
+      26.20250509495309,
+      22.43018076826173,
+      28.629579272007366
+     ],
+     "strict_pct": 16.75412619741109,
+     "weakest": "loiter",
+     "normal_kWh": 11.30832541024979,
+     "energy_cut_pct": 17.307629278267555,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1904.1423370213665,
+        1570.3027154702634,
+        1534.5603868946623
+       ],
+       [
+        1804.3787655229517,
+        1483.4952445040585,
+        1449.453377515754
+       ]
+      ],
+      "copper": [
+       [
+        1681.1345734458478,
+        829.7012700635423,
+        1003.6676444873639
+       ],
+       [
+        1681.1345734458475,
+        818.2802120310217,
+        988.6738327317588
+       ]
+      ],
+      "iron": [
+       [
+        2639.5825206750305,
+        2176.803445485983,
+        2127.256295610642
+       ],
+       [
+        2501.2870926456003,
+        2056.468175075036,
+        2009.2782590028824
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1481290.081101471,
+     "quadratic_J": 2424.437419321773,
+     "torque_margin_Nm": 0.1549611230610708,
+     "esc_margin_W": 19060.275549904327,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2040.0,
+        "planned_s": 2035.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881159867664355,
+        "branches": 817,
+        "prefix_limit_s": 2423.125
+       },
+       "worn": {
+        "first_rejected_s": 1757.5,
+        "planned_s": 1755.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8800139202359496,
+        "branches": 704,
+        "prefix_limit_s": 2171.25
+       },
+       "hot day": {
+        "first_rejected_s": 1892.5,
+        "planned_s": 1890.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8804830141264297,
+        "branches": 758,
+        "prefix_limit_s": 2281.25
+       },
+       "worn hot": {
+        "first_rejected_s": 1620.0,
+        "planned_s": 1615.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881339157136266,
+        "branches": 649,
+        "prefix_limit_s": 2043.75
+       },
+       "motor out": {
+        "first_rejected_s": 1632.5,
+        "planned_s": 1630.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8813313830678613,
+        "branches": 684,
+        "prefix_limit_s": 2260.0
+       },
+       "pack out": {
+        "first_rejected_s": 1567.5,
+        "planned_s": 1565.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.882003413398362,
+        "branches": 658,
+        "prefix_limit_s": 2260.0
+       }
+      },
+      "planned_s": 1565.0,
+      "cases_s": {
+       "new": 2035.0,
+       "worn": 1755.0,
+       "hot day": 1890.0,
+       "worn hot": 1615.0,
+       "motor out": 1630.0,
+       "pack out": 1565.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37522.48152324046,
+      23093.54405799726,
+      24531.54727240229
+     ],
+     "mild_W": [
+      35645.21602297668,
+      21927.549358200173,
+      23064.19689103423
+     ],
+     "fault_W": [
+      42858.51756500598,
+      28020.1550374494
+     ],
+     "bus_W": [
+      38022.48152324046,
+      23593.54405799726,
+      25031.54727240229,
+      43358.51756500598,
+      28520.1550374494
+     ],
+     "reduction_pct": [
+      18.512909972495983,
+      12.285145240285688,
+      22.801651002450985,
+      21.174508224218336,
+      25.332853877254436
+     ],
+     "strict_pct": 12.285145240285688,
+     "weakest": "loiter",
+     "normal_kWh": 11.841208004770333,
+     "energy_cut_pct": 13.410913941679258,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1930.5169538913747,
+        1609.6230050772865,
+        1581.1270882213678
+       ],
+       [
+        1829.371539279293,
+        1525.2507161301933,
+        1497.0925778073395
+       ]
+      ],
+      "copper": [
+       [
+        1691.960791144799,
+        883.7557374826384,
+        1040.9547564278091
+       ],
+       [
+        1691.960791144799,
+        883.6007703291823,
+        1020.5663500619944
+       ]
+      ],
+      "iron": [
+       [
+        2676.1438513728594,
+        2231.310478461751,
+        2191.8085344205538
+       ],
+       [
+        2535.9328685772575,
+        2114.3509346271917,
+        2075.3172299052953
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1516670.4444365075,
+     "quadratic_J": 2424.437419321773,
+     "torque_margin_Nm": 0.009720581444689458,
+     "esc_margin_W": 18934.2144744916,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1905.0,
+        "planned_s": 1900.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.882175368852879,
+        "branches": 763,
+        "prefix_limit_s": 2279.375
+       },
+       "worn": {
+        "first_rejected_s": 1637.5,
+        "planned_s": 1635.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.88252458625691,
+        "branches": 656,
+        "prefix_limit_s": 2042.5
+       },
+       "hot day": {
+        "first_rejected_s": 1782.5,
+        "planned_s": 1780.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880756849992328,
+        "branches": 714,
+        "prefix_limit_s": 2165.0
+       },
+       "worn hot": {
+        "first_rejected_s": 1522.5,
+        "planned_s": 1520.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8809496400466914,
+        "branches": 610,
+        "prefix_limit_s": 1939.375
+       },
+       "motor out": {
+        "first_rejected_s": 1527.5,
+        "planned_s": 1525.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881522534551098,
+        "branches": 642,
+        "prefix_limit_s": 2140.0
+       },
+       "pack out": {
+        "first_rejected_s": 1462.5,
+        "planned_s": 1460.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8814690932252347,
+        "branches": 616,
+        "prefix_limit_s": 2140.0
+       }
+      },
+      "planned_s": 1460.0,
+      "cases_s": {
+       "new": 1900.0,
+       "worn": 1635.0,
+       "hot day": 1780.0,
+       "worn hot": 1520.0,
+       "motor out": 1525.0,
+       "pack out": 1460.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "hot_5_102_0.008": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6176507368718781,
+    "series": 102,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 96.80179650290908,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.941205894975025,
+     "controllers": 9.6,
+     "wiring": 1.4541205894975027,
+     "gears": 12.71752556385972
+    },
+    "kg": 278.9428905634648,
+    "margin_kg": 1.0571094365352192,
+    "capacity_Nm": 45.224303335387155,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 7170.236683206779,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 510,
+     "kg": 96.80179650290908,
+     "cells_kg": 50.235,
+     "parts": {
+      "tab joints, tab board": 1.275,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.354908437390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.566568750000001,
+      "aluminium side walls": 7.738659772565744,
+      "aerogel, mica paper": 5.1511275,
+      "shield over tabs and under cells": 1.5554211315275475,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.0251109114249741,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 428.40000000000003,
+     "min_V": 293.76
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36915.865206433315,
+      21902.068847064264,
+      23435.077905364687
+     ],
+     "mild_W": [
+      35067.94528299809,
+      20601.802367705503,
+      22031.42495503443
+     ],
+     "fault_W": [
+      42155.53224236054,
+      26761.34438993639
+     ],
+     "bus_W": [
+      37415.865206433315,
+      22402.068847064264,
+      23935.077905364687,
+      42655.53224236054,
+      27261.34438993639
+     ],
+     "reduction_pct": [
+      19.8129671081567,
+      16.714750000803345,
+      26.183208839868954,
+      22.45253078773436,
+      28.628481072664236
+     ],
+     "strict_pct": 16.714750000803345,
+     "weakest": "loiter",
+     "normal_kWh": 11.312659886783873,
+     "energy_cut_pct": 17.275933326175807,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1904.1423370213665,
+        1570.3027154702634,
+        1534.5603868946623
+       ],
+       [
+        1804.3787655229517,
+        1483.4952445040585,
+        1449.453377515754
+       ]
+      ],
+      "copper": [
+       [
+        1645.4502765287723,
+        812.0897671291069,
+        982.3634759825559
+       ],
+       [
+        1645.4502765287718,
+        800.9111361053322,
+        967.6879276420614
+       ]
+      ],
+      "iron": [
+       [
+        2673.781252472077,
+        2205.006358872462,
+        2154.8172704797144
+       ],
+       [
+        2533.694053124686,
+        2083.1120109913945,
+        2035.3106969914863
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1478696.363301209,
+     "quadratic_J": 2372.9755398895886,
+     "torque_margin_Nm": 0.924561567880815,
+     "esc_margin_W": 19060.275549904327,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2040.0,
+        "planned_s": 2035.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8804171405540018,
+        "branches": 817,
+        "prefix_limit_s": 2422.5
+       },
+       "worn": {
+        "first_rejected_s": 1755.0,
+        "planned_s": 1750.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8818193438533286,
+        "branches": 703,
+        "prefix_limit_s": 2170.625
+       },
+       "hot day": {
+        "first_rejected_s": 1890.0,
+        "planned_s": 1885.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881839507553744,
+        "branches": 757,
+        "prefix_limit_s": 2280.0
+       },
+       "worn hot": {
+        "first_rejected_s": 1620.0,
+        "planned_s": 1615.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8806491315304763,
+        "branches": 649,
+        "prefix_limit_s": 2042.5
+       },
+       "motor out": {
+        "first_rejected_s": 1632.5,
+        "planned_s": 1630.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880686220266495,
+        "branches": 684,
+        "prefix_limit_s": 2258.75
+       },
+       "pack out": {
+        "first_rejected_s": 1567.5,
+        "planned_s": 1565.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881346791801108,
+        "branches": 658,
+        "prefix_limit_s": 2258.75
+       }
+      },
+      "planned_s": 1565.0,
+      "cases_s": {
+       "new": 2035.0,
+       "worn": 1750.0,
+       "hot day": 1885.0,
+       "worn hot": 1615.0,
+       "motor out": 1630.0,
+       "pack out": 1565.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37521.239850146725,
+      23103.694290466843,
+      24537.84895683309
+     ],
+     "mild_W": [
+      35642.15776041924,
+      21936.18753887973,
+      23069.422071650228
+     ],
+     "fault_W": [
+      42846.39343509807,
+      28020.351530344487
+     ],
+     "bus_W": [
+      38021.239850146725,
+      23603.694290466843,
+      25037.84895683309,
+      43346.39343509807,
+      28520.351530344487
+     ],
+     "reduction_pct": [
+      18.515571038347556,
+      12.247409232305785,
+      22.78221634151423,
+      21.196549810416755,
+      25.33233944934581
+     ],
+     "strict_pct": 12.247409232305785,
+     "weakest": "loiter",
+     "normal_kWh": 11.845371563098116,
+     "energy_cut_pct": 13.380467832616072,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1930.5169538913747,
+        1609.6230050772865,
+        1581.1270882213678
+       ],
+       [
+        1829.371539279293,
+        1525.2507161301933,
+        1497.0925778073395
+       ]
+      ],
+      "copper": [
+       [
+        1656.0466934890073,
+        864.9968572379358,
+        1018.8591198307496
+       ],
+       [
+        1656.0466934890073,
+        864.8451794665456,
+        998.9034842602749
+       ]
+      ],
+      "iron": [
+       [
+        2710.816275934911,
+        2260.2195911760364,
+        2220.2058554484097
+       ],
+       [
+        2568.7887036756088,
+        2141.7447061693892,
+        2102.205276323018
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1514005.0249011673,
+     "quadratic_J": 2372.975539889588,
+     "torque_margin_Nm": 0.7793210262644337,
+     "esc_margin_W": 18934.2144744916,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1905.0,
+        "planned_s": 1900.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881538576694191,
+        "branches": 763,
+        "prefix_limit_s": 2278.75
+       },
+       "worn": {
+        "first_rejected_s": 1637.5,
+        "planned_s": 1635.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8819308875596574,
+        "branches": 656,
+        "prefix_limit_s": 2041.25
+       },
+       "hot day": {
+        "first_rejected_s": 1782.5,
+        "planned_s": 1780.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880123333061314,
+        "branches": 714,
+        "prefix_limit_s": 2163.75
+       },
+       "worn hot": {
+        "first_rejected_s": 1522.5,
+        "planned_s": 1520.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8803566730438006,
+        "branches": 610,
+        "prefix_limit_s": 1938.75
+       },
+       "motor out": {
+        "first_rejected_s": 1527.5,
+        "planned_s": 1525.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8809682891547523,
+        "branches": 642,
+        "prefix_limit_s": 2139.375
+       },
+       "pack out": {
+        "first_rejected_s": 1462.5,
+        "planned_s": 1460.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880923987597444,
+        "branches": 616,
+        "prefix_limit_s": 2139.375
+       }
+      },
+      "planned_s": 1460.0,
+      "cases_s": {
+       "new": 1900.0,
+       "worn": 1635.0,
+       "hot day": 1780.0,
+       "worn hot": 1520.0,
+       "motor out": 1525.0,
+       "pack out": 1460.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "hot_5_101_0.0001": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6097507368718781,
+    "series": 101,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 96.10604791445255,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.878005894975025,
+     "controllers": 9.6,
+     "wiring": 1.4478005894975023,
+     "gears": 12.71752556385972
+    },
+    "kg": 278.17762197500826,
+    "margin_kg": 1.822378024991755,
+    "capacity_Nm": 44.45470289056741,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 7170.236683206779,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 505,
+     "kg": 96.10604791445255,
+     "cells_kg": 49.7425,
+     "parts": {
+      "tab joints, tab board": 1.2625,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.354908437390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.502190625000001,
+      "aluminium side walls": 7.662790559109217,
+      "aerogel, mica paper": 5.10062625,
+      "shield over tabs and under cells": 1.5554211315275475,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.0251109114249741,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 424.20000000000005,
+     "min_V": 290.88
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36917.35077155334,
+      21891.477436612222,
+      23428.821099000423
+     ],
+     "mild_W": [
+      35071.22261943608,
+      20592.527607714834,
+      22026.37842213552
+     ],
+     "fault_W": [
+      42167.82602816576,
+      26760.924917421973
+     ],
+     "bus_W": [
+      37417.35077155334,
+      22391.477436612222,
+      23928.821099000423,
+      42667.82602816576,
+      27260.924917421973
+     ],
+     "reduction_pct": [
+      19.809783350184375,
+      16.75412619741109,
+      26.20250509495309,
+      22.43018076826173,
+      28.629579272007366
+     ],
+     "strict_pct": 16.75412619741109,
+     "weakest": "loiter",
+     "normal_kWh": 11.30832541024979,
+     "energy_cut_pct": 17.307629278267555,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1904.1423370213665,
+        1570.3027154702634,
+        1534.5603868946623
+       ],
+       [
+        1804.3787655229517,
+        1483.4952445040585,
+        1449.453377515754
+       ]
+      ],
+      "copper": [
+       [
+        1681.1345734458478,
+        829.7012700635423,
+        1003.6676444873639
+       ],
+       [
+        1681.1345734458475,
+        818.2802120310217,
+        988.6738327317588
+       ]
+      ],
+      "iron": [
+       [
+        2639.5825206750305,
+        2176.803445485983,
+        2127.256295610642
+       ],
+       [
+        2501.2870926456003,
+        2056.468175075036,
+        2009.2782590028824
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1481290.081101471,
+     "quadratic_J": 2424.437419321773,
+     "torque_margin_Nm": 0.1549611230610708,
+     "esc_margin_W": 19060.275549904327,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2012.5,
+        "planned_s": 2010.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.88090727710383,
+        "branches": 806,
+        "prefix_limit_s": 2398.75
+       },
+       "worn": {
+        "first_rejected_s": 1730.0,
+        "planned_s": 1725.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8824261547292975,
+        "branches": 693,
+        "prefix_limit_s": 2149.375
+       },
+       "hot day": {
+        "first_rejected_s": 1865.0,
+        "planned_s": 1860.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8812732522311073,
+        "branches": 747,
+        "prefix_limit_s": 2258.125
+       },
+       "worn hot": {
+        "first_rejected_s": 1595.0,
+        "planned_s": 1590.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8817713083033576,
+        "branches": 639,
+        "prefix_limit_s": 2022.5
+       },
+       "motor out": {
+        "first_rejected_s": 1607.5,
+        "planned_s": 1605.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.882268610452809,
+        "branches": 674,
+        "prefix_limit_s": 2235.625
+       },
+       "pack out": {
+        "first_rejected_s": 1545.0,
+        "planned_s": 1540.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8802054026552395,
+        "branches": 649,
+        "prefix_limit_s": 2235.625
+       }
+      },
+      "planned_s": 1540.0,
+      "cases_s": {
+       "new": 2010.0,
+       "worn": 1725.0,
+       "hot day": 1860.0,
+       "worn hot": 1590.0,
+       "motor out": 1605.0,
+       "pack out": 1540.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37522.48152324046,
+      23093.54405799726,
+      24531.54727240229
+     ],
+     "mild_W": [
+      35645.21602297668,
+      21927.549358200173,
+      23064.19689103423
+     ],
+     "fault_W": [
+      42858.51756500598,
+      28020.1550374494
+     ],
+     "bus_W": [
+      38022.48152324046,
+      23593.54405799726,
+      25031.54727240229,
+      43358.51756500598,
+      28520.1550374494
+     ],
+     "reduction_pct": [
+      18.512909972495983,
+      12.285145240285688,
+      22.801651002450985,
+      21.174508224218336,
+      25.332853877254436
+     ],
+     "strict_pct": 12.285145240285688,
+     "weakest": "loiter",
+     "normal_kWh": 11.841208004770333,
+     "energy_cut_pct": 13.410913941679258,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1930.5169538913747,
+        1609.6230050772865,
+        1581.1270882213678
+       ],
+       [
+        1829.371539279293,
+        1525.2507161301933,
+        1497.0925778073395
+       ]
+      ],
+      "copper": [
+       [
+        1691.960791144799,
+        883.7557374826384,
+        1040.9547564278091
+       ],
+       [
+        1691.960791144799,
+        883.6007703291823,
+        1020.5663500619944
+       ]
+      ],
+      "iron": [
+       [
+        2676.1438513728594,
+        2231.310478461751,
+        2191.8085344205538
+       ],
+       [
+        2535.9328685772575,
+        2114.3509346271917,
+        2075.3172299052953
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1516670.4444365075,
+     "quadratic_J": 2424.437419321773,
+     "torque_margin_Nm": 0.009720581444689458,
+     "esc_margin_W": 18934.2144744916,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1880.0,
+        "planned_s": 1875.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881048539858159,
+        "branches": 753,
+        "prefix_limit_s": 2256.25
+       },
+       "worn": {
+        "first_rejected_s": 1615.0,
+        "planned_s": 1610.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881339988415278,
+        "branches": 647,
+        "prefix_limit_s": 2021.25
+       },
+       "hot day": {
+        "first_rejected_s": 1757.5,
+        "planned_s": 1755.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8803586133283723,
+        "branches": 704,
+        "prefix_limit_s": 2142.5
+       },
+       "worn hot": {
+        "first_rejected_s": 1497.5,
+        "planned_s": 1495.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8822508090319223,
+        "branches": 600,
+        "prefix_limit_s": 1919.375
+       },
+       "motor out": {
+        "first_rejected_s": 1505.0,
+        "planned_s": 1500.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8807911458693845,
+        "branches": 633,
+        "prefix_limit_s": 2116.875
+       },
+       "pack out": {
+        "first_rejected_s": 1440.0,
+        "planned_s": 1435.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880204244733486,
+        "branches": 607,
+        "prefix_limit_s": 2116.875
+       }
+      },
+      "planned_s": 1435.0,
+      "cases_s": {
+       "new": 1875.0,
+       "worn": 1610.0,
+       "hot day": 1755.0,
+       "worn hot": 1495.0,
+       "motor out": 1500.0,
+       "pack out": 1435.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  },
+  "hot_5_101_0.008": {
+   "layout": {
+    "body": "stretch",
+    "phase": 26.25,
+    "tip": 123.0,
+    "loading": 0.11,
+    "ratio": 8.0,
+    "motor": 0.6176507368718781,
+    "series": 101,
+    "packs": 5,
+    "yaw_offset": 0.0,
+    "esc": 1.2,
+    "cu": 6.5,
+    "fe": 0.5,
+    "friction": 0.03,
+    "kit": 1.0,
+    "blade": "shapes/optimized_high/FX 63-137 (C)|46",
+    "cross": "debit"
+   },
+   "hardware": {
+    "components_kg": {
+     "pilot": 95.0,
+     "parachute": 9.5,
+     "body": 17.776810252195734,
+     "systems": 5.0,
+     "battery": 96.10604791445255,
+     "booms": 9.848485121498456,
+     "fork": 1.9790850170237189,
+     "kit": 1.0,
+     "blades": 13.32386162150552,
+     "motors": 4.941205894975025,
+     "controllers": 9.6,
+     "wiring": 1.4541205894975027,
+     "gears": 12.71752556385972
+    },
+    "kg": 278.2471419750082,
+    "margin_kg": 1.7528580249918004,
+    "capacity_Nm": 45.224303335387155,
+    "rating_allowance": {
+     "dynamic_rpm_kg": 0.09819994414841894,
+     "charged_kg": 0.6147665104551017,
+     "friction_scale": 1.0684468526526325
+    },
+    "rating_W": 26400.0,
+    "shaft_rating_W": 7170.236683206779,
+    "trim": {
+     "peak": 1.334,
+     "induced": 1.154436968206662,
+     "heat": 1.3329196194315704,
+     "residual": 5.329070518200751e-15
+    },
+    "peak": 1.5,
+    "pack": {
+     "n": 505,
+     "kg": 96.10604791445255,
+     "cells_kg": 49.7425,
+     "parts": {
+      "tab joints, tab board": 1.2625,
+      "monitoring board, sense wires": 3.0,
+      "power cable, mounts": 2.75,
+      "case": 3.354908437390824,
+      "two end plates, foam": 10.649999999999999,
+      "aluminium fins": 6.502190625000001,
+      "aluminium side walls": 7.662790559109217,
+      "aerogel, mica paper": 5.10062625,
+      "shield over tabs and under cells": 1.5554211315275475,
+      "vent, flame trap, hose": 2.0,
+      "fire liner, half the surface": 1.0251109114249741,
+      "shield for pilot and parachute": 0.9
+     },
+     "switches_kg": 0.6,
+     "stacks_per_pack": 3,
+     "full_V": 424.20000000000005,
+     "min_V": 290.88
+    },
+    "span_m": 4.999999997515076,
+    "blade_ratio": 0.9350289030524361,
+    "ct": 0.0058844859416025555
+   },
+   "conditions": {
+    "nominal": {
+     "hot_W": [
+      36915.865206433315,
+      21902.068847064264,
+      23435.077905364687
+     ],
+     "mild_W": [
+      35067.94528299809,
+      20601.802367705503,
+      22031.42495503443
+     ],
+     "fault_W": [
+      42155.53224236054,
+      26761.34438993639
+     ],
+     "bus_W": [
+      37415.865206433315,
+      22402.068847064264,
+      23935.077905364687,
+      42655.53224236054,
+      27261.34438993639
+     ],
+     "reduction_pct": [
+      19.8129671081567,
+      16.714750000803345,
+      26.183208839868954,
+      22.45253078773436,
+      28.628481072664236
+     ],
+     "strict_pct": 16.714750000803345,
+     "weakest": "loiter",
+     "normal_kWh": 11.312659886783873,
+     "energy_cut_pct": 17.275933326175807,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        30692.4913404111,
+        17314.67000559243,
+        18763.336772007755
+       ],
+       [
+        29084.42218782168,
+        16234.283976104718,
+        17578.972952885124
+       ]
+      ],
+      "gear": [
+       [
+        1904.1423370213665,
+        1570.3027154702634,
+        1534.5603868946623
+       ],
+       [
+        1804.3787655229517,
+        1483.4952445040585,
+        1449.453377515754
+       ]
+      ],
+      "copper": [
+       [
+        1645.4502765287723,
+        812.0897671291069,
+        982.3634759825559
+       ],
+       [
+        1645.4502765287718,
+        800.9111361053322,
+        967.6879276420614
+       ]
+      ],
+      "iron": [
+       [
+        2673.781252472077,
+        2205.006358872462,
+        2154.8172704797144
+       ],
+       [
+        2533.694053124686,
+        2083.1120109913945,
+        2035.3106969914863
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10334.614961342857,
+       8522.721028577285,
+       8328.731747172798
+      ],
+      [
+       9793.154337019294,
+       8051.578839907171,
+       7866.818708771328
+      ]
+     ],
+     "linear_J": 1478696.363301209,
+     "quadratic_J": 2372.9755398895886,
+     "torque_margin_Nm": 0.924561567880815,
+     "esc_margin_W": 19060.275549904327,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 2012.5,
+        "planned_s": 2010.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8801700131851553,
+        "branches": 806,
+        "prefix_limit_s": 2397.5
+       },
+       "worn": {
+        "first_rejected_s": 1730.0,
+        "planned_s": 1725.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8817211106069722,
+        "branches": 693,
+        "prefix_limit_s": 2148.125
+       },
+       "hot day": {
+        "first_rejected_s": 1865.0,
+        "planned_s": 1860.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8805594347712993,
+        "branches": 747,
+        "prefix_limit_s": 2256.875
+       },
+       "worn hot": {
+        "first_rejected_s": 1595.0,
+        "planned_s": 1590.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8811104602459414,
+        "branches": 639,
+        "prefix_limit_s": 2021.875
+       },
+       "motor out": {
+        "first_rejected_s": 1607.5,
+        "planned_s": 1605.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8816384338961694,
+        "branches": 674,
+        "prefix_limit_s": 2235.0
+       },
+       "pack out": {
+        "first_rejected_s": 1542.5,
+        "planned_s": 1540.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881540738602661,
+        "branches": 648,
+        "prefix_limit_s": 2235.0
+       }
+      },
+      "planned_s": 1540.0,
+      "cases_s": {
+       "new": 2010.0,
+       "worn": 1725.0,
+       "hot day": 1860.0,
+       "worn hot": 1590.0,
+       "motor out": 1605.0,
+       "pack out": 1540.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    },
+    "envelope": {
+     "hot_W": [
+      37521.239850146725,
+      23103.694290466843,
+      24537.84895683309
+     ],
+     "mild_W": [
+      35642.15776041924,
+      21936.18753887973,
+      23069.422071650228
+     ],
+     "fault_W": [
+      42846.39343509807,
+      28020.351530344487
+     ],
+     "bus_W": [
+      38021.239850146725,
+      23603.694290466843,
+      25037.84895683309,
+      43346.39343509807,
+      28520.351530344487
+     ],
+     "reduction_pct": [
+      18.515571038347556,
+      12.247409232305785,
+      22.78221634151423,
+      21.196549810416755,
+      25.33233944934581
+     ],
+     "strict_pct": 12.247409232305785,
+     "weakest": "loiter",
+     "normal_kWh": 11.845371563098116,
+     "energy_cut_pct": 13.380467832616072,
+     "pass_17": false,
+     "parts_W": {
+      "shaft": [
+       [
+        31223.85992683143,
+        18368.854836975584,
+        19717.65689333256
+       ],
+       [
+        29587.95082397533,
+        17404.3469371136,
+        18471.220733259597
+       ]
+      ],
+      "gear": [
+       [
+        1930.5169538913747,
+        1609.6230050772865,
+        1581.1270882213678
+       ],
+       [
+        1829.371539279293,
+        1525.2507161301933,
+        1497.0925778073395
+       ]
+      ],
+      "copper": [
+       [
+        1656.0466934890073,
+        864.9968572379358,
+        1018.8591198307496
+       ],
+       [
+        1656.0466934890073,
+        864.8451794665456,
+        998.9034842602749
+       ]
+      ],
+      "iron": [
+       [
+        2710.816275934911,
+        2260.2195911760364,
+        2220.2058554484097
+       ],
+       [
+        2568.7887036756088,
+        2141.7447061693892,
+        2102.205276323018
+       ]
+      ]
+     },
+     "rpm": [
+      [
+       10477.761565882334,
+       8736.12947255566,
+       8581.469643324073
+      ],
+      [
+       9928.801073382388,
+       8278.204083931949,
+       8125.377526832159
+      ]
+     ],
+     "linear_J": 1514005.0249011673,
+     "quadratic_J": 2372.975539889588,
+     "torque_margin_Nm": 0.7793210262644337,
+     "esc_margin_W": 18934.2144744916,
+     "defects": {},
+     "time": {
+      "by_case": {
+       "new": {
+        "first_rejected_s": 1880.0,
+        "planned_s": 1875.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8804259110216095,
+        "branches": 753,
+        "prefix_limit_s": 2255.0
+       },
+       "worn": {
+        "first_rejected_s": 1615.0,
+        "planned_s": 1610.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.880753995326418,
+        "branches": 647,
+        "prefix_limit_s": 2020.625
+       },
+       "hot day": {
+        "first_rejected_s": 1755.0,
+        "planned_s": 1750.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881851522484493,
+        "branches": 703,
+        "prefix_limit_s": 2141.875
+       },
+       "worn hot": {
+        "first_rejected_s": 1497.5,
+        "planned_s": 1495.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881672911094125,
+        "branches": 600,
+        "prefix_limit_s": 1918.75
+       },
+       "motor out": {
+        "first_rejected_s": 1505.0,
+        "planned_s": 1500.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.8802468703128166,
+        "branches": 633,
+        "prefix_limit_s": 2116.25
+       },
+       "pack out": {
+        "first_rejected_s": 1437.5,
+        "planned_s": 1435.0,
+        "limit": "voltage",
+        "last_endpoint_cell_V": 2.881541873962316,
+        "branches": 606,
+        "prefix_limit_s": 2116.25
+       }
+      },
+      "planned_s": 1435.0,
+      "cases_s": {
+       "new": 1875.0,
+       "worn": 1610.0,
+       "hot day": 1750.0,
+       "worn hot": 1495.0,
+       "motor out": 1500.0,
+       "pack out": 1435.0
+      },
+      "limiting_case": "pack out",
+      "limit": "voltage"
+     }
+    }
+   }
+  }
+ },
+ "seconds": 3.3885153000010177
+}

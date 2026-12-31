@@ -1,0 +1,374 @@
+{
+ "A": {
+  "label": "one pair in front",
+  "aircraft": {
+   "layout": "multicopter",
+   "airframe": "nominal",
+   "gross": 280,
+   "designs": 554,
+   "n": 8,
+   "rotors": "coax",
+   "span": 0.0,
+   "wing_area": 0.0,
+   "trim": "peak",
+   "D": 2.0121337769740655,
+   "vtip": 140.0,
+   "motor": 1.0,
+   "gear": 1.0,
+   "cells": 600,
+   "series": 100,
+   "parallel": 1,
+   "cooling_kg": 0.0,
+   "coolant_g": 0,
+   "battery_kg": 96.12359556564832,
+   "masses": {
+    "pilot": 95.0,
+    "body": 17.776810252195734,
+    "systems": 5.0,
+    "rotor": 13.32386162150552,
+    "drive": 33.42724743915195,
+    "booms": 9.848485121498456,
+    "parachute": 9.5,
+    "battery": 96.12359556564832
+   },
+   "minutes": 30.166666666666668,
+   "limit": "voltage (pack out)",
+   "cases": {
+    "new": [
+     38.166666666666664,
+     "energy"
+    ],
+    "worn": [
+     33.166666666666664,
+     "voltage"
+    ],
+    "hot day": [
+     36.166666666666664,
+     "voltage"
+    ],
+    "worn hot": [
+     31.5,
+     "voltage"
+    ],
+    "motor out": [
+     30.5,
+     "voltage"
+    ],
+    "pack out": [
+     30.166666666666668,
+     "voltage"
+    ]
+   },
+   "hover": 44161.607232352355,
+   "loiter": 25212.121500794925,
+   "v_loiter": 18.0
+  },
+  "hot": {
+   "hover": 46516.72237517027,
+   "loiter": 26419.28609457465,
+   "cruise": 32153.270221511975,
+   "v_loiter": 19.0,
+   "v_cruise": 30.0
+  },
+  "mild": {
+   "hover": 44161.607232352355,
+   "loiter": 25212.121500794925,
+   "cruise": 30058.43502828361,
+   "v_loiter": 18.0,
+   "v_cruise": 28.0
+  },
+  "packs": 6,
+  "motor_multiplier": 1.1807805024178932,
+  "cells_kg": 59.1,
+  "cells_budget_kg": 59.60762016501033,
+  "housing_kg": 35.31597540063798,
+  "extra_switches_kg": 1.2,
+  "heat_sink_J_K": 14.254627473347549,
+  "ua_W_K": 0.04499487789807577,
+  "wiring_ohm": 0.0011383709519136409,
+  "per_mm": {
+   "housing_kg": 1.0339735199999964,
+   "heat_sink_J_K": 0.7593750000000004,
+   "ua_W_K": 0.003699685714285715
+  }
+ },
+ "B": {
+  "label": "two pairs in front, rear rotors raised",
+  "aircraft": {
+   "layout": "multicopter",
+   "airframe": "nominal",
+   "gross": 280,
+   "designs": 508,
+   "n": 8,
+   "rotors": "coax",
+   "span": 0.0,
+   "wing_area": 0.0,
+   "trim": "peak",
+   "D": 1.911527088075362,
+   "vtip": 140.0,
+   "motor": 1.0,
+   "gear": 1.0,
+   "cells": 606,
+   "series": 101,
+   "parallel": 1,
+   "cooling_kg": 0.0,
+   "coolant_g": 0,
+   "battery_kg": 96.49042803893786,
+   "masses": {
+    "pilot": 95.0,
+    "body": 17.776810252195734,
+    "systems": 5.0,
+    "rotor": 11.720310753325098,
+    "drive": 33.26618035237338,
+    "booms": 11.24627060316795,
+    "parachute": 9.5,
+    "battery": 96.49042803893786
+   },
+   "minutes": 26.666666666666668,
+   "limit": "voltage (pack out)",
+   "cases": {
+    "new": [
+     34.166666666666664,
+     "voltage"
+    ],
+    "worn": [
+     29.666666666666668,
+     "voltage"
+    ],
+    "hot day": [
+     32.166666666666664,
+     "heat"
+    ],
+    "worn hot": [
+     28.0,
+     "voltage"
+    ],
+    "motor out": [
+     26.833333333333332,
+     "voltage"
+    ],
+    "pack out": [
+     26.666666666666668,
+     "voltage"
+    ]
+   },
+   "hover": 45709.889973423036,
+   "loiter": 28434.798273355387,
+   "v_loiter": 20.0
+  },
+  "hot": {
+   "hover": 48150.73667367692,
+   "loiter": 29868.15821896682,
+   "cruise": 35326.53277928627,
+   "v_loiter": 21.0,
+   "v_cruise": 30.0
+  },
+  "mild": {
+   "hover": 45709.889973423036,
+   "loiter": 28434.798273355387,
+   "cruise": 33010.50811846942,
+   "v_loiter": 20.0,
+   "v_cruise": 28.0
+  },
+  "packs": 6,
+  "motor_multiplier": 1.179431875015785,
+  "cells_kg": 59.691,
+  "cells_budget_kg": 59.81882852776328,
+  "housing_kg": 35.47159951117458,
+  "extra_switches_kg": 1.2,
+  "heat_sink_J_K": 14.254627473347549,
+  "ua_W_K": 0.04454938405750076,
+  "wiring_ohm": 0.0011383709519136409,
+  "per_mm": {
+   "housing_kg": 1.0390360199999975,
+   "heat_sink_J_K": 0.7593750000000004,
+   "ua_W_K": 0.0036630551626591207
+  }
+ },
+ "H": {
+  "label": "heavy stack, one pair in front",
+  "aircraft": {
+   "layout": "multicopter",
+   "airframe": "nominal",
+   "gross": 280,
+   "designs": 540,
+   "n": 8,
+   "rotors": "coax",
+   "span": 0.0,
+   "wing_area": 0.0,
+   "trim": "peak",
+   "D": 2.0121337769740655,
+   "vtip": 140.0,
+   "motor": 1.0,
+   "gear": 1.0,
+   "cells": 505,
+   "series": 101,
+   "parallel": 1,
+   "cooling_kg": 0.0,
+   "coolant_g": 0,
+   "battery_kg": 96.12359556564832,
+   "masses": {
+    "pilot": 95.0,
+    "body": 17.776810252195734,
+    "systems": 5.0,
+    "rotor": 13.32386162150552,
+    "drive": 33.42724743915195,
+    "booms": 9.848485121498456,
+    "parachute": 9.5,
+    "battery": 96.12359556564832
+   },
+   "minutes": 23.0,
+   "limit": "voltage (pack out)",
+   "cases": {
+    "new": [
+     30.333333333333332,
+     "voltage"
+    ],
+    "worn": [
+     26.166666666666668,
+     "voltage"
+    ],
+    "hot day": [
+     28.666666666666668,
+     "voltage"
+    ],
+    "worn hot": [
+     24.666666666666668,
+     "voltage"
+    ],
+    "motor out": [
+     23.666666666666668,
+     "voltage"
+    ],
+    "pack out": [
+     23.0,
+     "voltage"
+    ]
+   },
+   "hover": 44161.607232352355,
+   "loiter": 25212.121500794925,
+   "v_loiter": 18.0
+  },
+  "hot": {
+   "hover": 46516.72237517027,
+   "loiter": 26419.28609457465,
+   "cruise": 32153.270221511975,
+   "v_loiter": 19.0,
+   "v_cruise": 30.0
+  },
+  "mild": {
+   "hover": 44161.607232352355,
+   "loiter": 25212.121500794925,
+   "cruise": 30058.43502828361,
+   "v_loiter": 18.0,
+   "v_cruise": 28.0
+  },
+  "packs": 5,
+  "motor_multiplier": 1.1807805024178932,
+  "cells_kg": 49.7425,
+  "cells_budget_kg": 49.760047651195755,
+  "housing_kg": 45.76354791445256,
+  "extra_switches_kg": 0.6,
+  "heat_sink_J_K": 25.244520922174843,
+  "ua_W_K": 0.05381584531621843,
+  "wiring_ohm": 0.0011383709519136409,
+  "per_mm": {
+   "housing_kg": 1.1281750999999929,
+   "heat_sink_J_K": 1.2150000000000034,
+   "ua_W_K": 0.003700926449787839
+  }
+ },
+ "R": {
+  "label": "heavy stack, rear rotors raised",
+  "aircraft": {
+   "layout": "multicopter",
+   "airframe": "nominal",
+   "gross": 280,
+   "designs": 487,
+   "n": 8,
+   "rotors": "coax",
+   "span": 0.0,
+   "wing_area": 0.0,
+   "trim": "peak",
+   "D": 1.911527088075362,
+   "vtip": 140.0,
+   "motor": 1.0,
+   "gear": 1.0,
+   "cells": 505,
+   "series": 101,
+   "parallel": 1,
+   "cooling_kg": 0.0,
+   "coolant_g": 0,
+   "battery_kg": 96.49042803893786,
+   "masses": {
+    "pilot": 95.0,
+    "body": 17.776810252195734,
+    "systems": 5.0,
+    "rotor": 11.720310753325098,
+    "drive": 33.26618035237338,
+    "booms": 11.24627060316795,
+    "parachute": 9.5,
+    "battery": 96.49042803893786
+   },
+   "minutes": 19.666666666666668,
+   "limit": "heat (pack out)",
+   "cases": {
+    "new": [
+     26.833333333333332,
+     "voltage"
+    ],
+    "worn": [
+     23.166666666666668,
+     "voltage"
+    ],
+    "hot day": [
+     25.0,
+     "heat"
+    ],
+    "worn hot": [
+     21.666666666666668,
+     "voltage"
+    ],
+    "motor out": [
+     20.5,
+     "heat"
+    ],
+    "pack out": [
+     19.666666666666668,
+     "heat"
+    ]
+   },
+   "hover": 45709.889973423036,
+   "loiter": 28434.798273355387,
+   "v_loiter": 20.0
+  },
+  "hot": {
+   "hover": 48150.73667367692,
+   "loiter": 29868.15821896682,
+   "cruise": 35326.53277928627,
+   "v_loiter": 21.0,
+   "v_cruise": 30.0
+  },
+  "mild": {
+   "hover": 45709.889973423036,
+   "loiter": 28434.798273355387,
+   "cruise": 33010.50811846942,
+   "v_loiter": 20.0,
+   "v_cruise": 28.0
+  },
+  "packs": 5,
+  "motor_multiplier": 1.179431875015785,
+  "cells_kg": 49.7425,
+  "cells_budget_kg": 50.126880124485304,
+  "housing_kg": 45.76354791445256,
+  "extra_switches_kg": 0.6,
+  "heat_sink_J_K": 25.244520922174843,
+  "ua_W_K": 0.05381584531621843,
+  "wiring_ohm": 0.0011383709519136409,
+  "per_mm": {
+   "housing_kg": 1.1281750999999929,
+   "heat_sink_J_K": 1.2150000000000034,
+   "ua_W_K": 0.003700926449787839
+  }
+ }
+}

@@ -1,0 +1,770 @@
+{
+ "guarantee_class": "CONDITIONAL_INDEPENDENT_CHANNELS",
+ "uniform_audits": 0,
+ "zero_error_fdp_floor_95": 1.0,
+ "independent_physical_observations": 0,
+ "claim": "Conditional engineering simulation only. Shared model biases, no statistical guarantee.",
+ "sweep": {
+  "candidate": {
+   "0": {
+    "planned_s": 1515.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1965.0,
+     "worn": 1690.0,
+     "hot day": 1840.0,
+     "worn hot": 1575.0,
+     "motor out": 1580.0,
+     "pack out": 1515.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "5": {
+    "planned_s": 1515.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1965.0,
+     "worn": 1690.0,
+     "hot day": 1840.0,
+     "worn hot": 1575.0,
+     "motor out": 1580.0,
+     "pack out": 1515.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "10": {
+    "planned_s": 1515.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1965.0,
+     "worn": 1690.0,
+     "hot day": 1840.0,
+     "worn hot": 1575.0,
+     "motor out": 1580.0,
+     "pack out": 1515.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "20": {
+    "planned_s": 1515.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1960.0,
+     "worn": 1690.0,
+     "hot day": 1835.0,
+     "worn hot": 1575.0,
+     "motor out": 1575.0,
+     "pack out": 1515.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "25": {
+    "planned_s": 1515.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1960.0,
+     "worn": 1690.0,
+     "hot day": 1835.0,
+     "worn hot": 1570.0,
+     "motor out": 1575.0,
+     "pack out": 1515.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "40": {
+    "planned_s": 1510.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1960.0,
+     "worn": 1685.0,
+     "hot day": 1835.0,
+     "worn hot": 1570.0,
+     "motor out": 1575.0,
+     "pack out": 1510.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "50": {
+    "planned_s": 1510.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1960.0,
+     "worn": 1685.0,
+     "hot day": 1835.0,
+     "worn hot": 1570.0,
+     "motor out": 1575.0,
+     "pack out": 1510.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "75": {
+    "planned_s": 1510.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1955.0,
+     "worn": 1685.0,
+     "hot day": 1830.0,
+     "worn hot": 1570.0,
+     "motor out": 1570.0,
+     "pack out": 1510.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "100": {
+    "planned_s": 1505.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1955.0,
+     "worn": 1680.0,
+     "hot day": 1830.0,
+     "worn hot": 1565.0,
+     "motor out": 1570.0,
+     "pack out": 1505.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "125": {
+    "planned_s": 1505.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1950.0,
+     "worn": 1680.0,
+     "hot day": 1825.0,
+     "worn hot": 1565.0,
+     "motor out": 1570.0,
+     "pack out": 1505.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "150": {
+    "planned_s": 1500.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1950.0,
+     "worn": 1675.0,
+     "hot day": 1825.0,
+     "worn hot": 1560.0,
+     "motor out": 1565.0,
+     "pack out": 1500.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "175": {
+    "planned_s": 1500.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1945.0,
+     "worn": 1675.0,
+     "hot day": 1820.0,
+     "worn hot": 1560.0,
+     "motor out": 1565.0,
+     "pack out": 1500.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "200": {
+    "planned_s": 1495.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1945.0,
+     "worn": 1670.0,
+     "hot day": 1820.0,
+     "worn hot": 1555.0,
+     "motor out": 1560.0,
+     "pack out": 1495.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "225": {
+    "planned_s": 1495.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1940.0,
+     "worn": 1670.0,
+     "hot day": 1815.0,
+     "worn hot": 1555.0,
+     "motor out": 1560.0,
+     "pack out": 1495.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "250": {
+    "planned_s": 1495.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1940.0,
+     "worn": 1670.0,
+     "hot day": 1815.0,
+     "worn hot": 1550.0,
+     "motor out": 1555.0,
+     "pack out": 1495.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "300": {
+    "planned_s": 1490.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1935.0,
+     "worn": 1665.0,
+     "hot day": 1810.0,
+     "worn hot": 1550.0,
+     "motor out": 1550.0,
+     "pack out": 1490.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "350": {
+    "planned_s": 1485.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1925.0,
+     "worn": 1660.0,
+     "hot day": 1805.0,
+     "worn hot": 1545.0,
+     "motor out": 1550.0,
+     "pack out": 1485.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "400": {
+    "planned_s": 1480.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1920.0,
+     "worn": 1655.0,
+     "hot day": 1800.0,
+     "worn hot": 1540.0,
+     "motor out": 1545.0,
+     "pack out": 1480.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "500": {
+    "planned_s": 1470.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1910.0,
+     "worn": 1645.0,
+     "hot day": 1790.0,
+     "worn hot": 1530.0,
+     "motor out": 1535.0,
+     "pack out": 1470.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "600": {
+    "planned_s": 1460.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1900.0,
+     "worn": 1635.0,
+     "hot day": 1780.0,
+     "worn hot": 1520.0,
+     "motor out": 1525.0,
+     "pack out": 1460.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "700": {
+    "planned_s": 1450.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1890.0,
+     "worn": 1625.0,
+     "hot day": 1770.0,
+     "worn hot": 1515.0,
+     "motor out": 1520.0,
+     "pack out": 1450.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "800": {
+    "planned_s": 1445.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1880.0,
+     "worn": 1615.0,
+     "hot day": 1765.0,
+     "worn hot": 1505.0,
+     "motor out": 1510.0,
+     "pack out": 1445.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "1000": {
+    "planned_s": 1425.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1860.0,
+     "worn": 1600.0,
+     "hot day": 1745.0,
+     "worn hot": 1490.0,
+     "motor out": 1490.0,
+     "pack out": 1425.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "1200": {
+    "planned_s": 1410.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1840.0,
+     "worn": 1580.0,
+     "hot day": 1725.0,
+     "worn hot": 1470.0,
+     "motor out": 1475.0,
+     "pack out": 1410.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "1500": {
+    "planned_s": 1380.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1810.0,
+     "worn": 1555.0,
+     "hot day": 1700.0,
+     "worn hot": 1450.0,
+     "motor out": 1450.0,
+     "pack out": 1380.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "1800": {
+    "planned_s": 1355.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1785.0,
+     "worn": 1530.0,
+     "hot day": 1675.0,
+     "worn hot": 1425.0,
+     "motor out": 1425.0,
+     "pack out": 1355.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "2000": {
+    "planned_s": 1340.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1765.0,
+     "worn": 1515.0,
+     "hot day": 1655.0,
+     "worn hot": 1410.0,
+     "motor out": 1410.0,
+     "pack out": 1340.0
+    },
+    "floor_after_wire_V": 299.52
+   }
+  },
+  "low_loss": {
+   "0": {
+    "planned_s": 1640.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2105.0,
+     "worn": 1815.0,
+     "hot day": 1970.0,
+     "worn hot": 1695.0,
+     "motor out": 1700.0,
+     "pack out": 1640.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "5": {
+    "planned_s": 1640.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2105.0,
+     "worn": 1815.0,
+     "hot day": 1970.0,
+     "worn hot": 1695.0,
+     "motor out": 1700.0,
+     "pack out": 1640.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "10": {
+    "planned_s": 1640.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2105.0,
+     "worn": 1815.0,
+     "hot day": 1970.0,
+     "worn hot": 1695.0,
+     "motor out": 1695.0,
+     "pack out": 1640.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "20": {
+    "planned_s": 1635.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2100.0,
+     "worn": 1815.0,
+     "hot day": 1970.0,
+     "worn hot": 1695.0,
+     "motor out": 1695.0,
+     "pack out": 1635.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "25": {
+    "planned_s": 1635.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2100.0,
+     "worn": 1815.0,
+     "hot day": 1970.0,
+     "worn hot": 1695.0,
+     "motor out": 1695.0,
+     "pack out": 1635.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "40": {
+    "planned_s": 1635.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2100.0,
+     "worn": 1810.0,
+     "hot day": 1965.0,
+     "worn hot": 1690.0,
+     "motor out": 1695.0,
+     "pack out": 1635.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "50": {
+    "planned_s": 1635.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2100.0,
+     "worn": 1810.0,
+     "hot day": 1965.0,
+     "worn hot": 1690.0,
+     "motor out": 1695.0,
+     "pack out": 1635.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "75": {
+    "planned_s": 1630.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2095.0,
+     "worn": 1810.0,
+     "hot day": 1965.0,
+     "worn hot": 1690.0,
+     "motor out": 1690.0,
+     "pack out": 1630.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "100": {
+    "planned_s": 1630.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2090.0,
+     "worn": 1805.0,
+     "hot day": 1960.0,
+     "worn hot": 1685.0,
+     "motor out": 1690.0,
+     "pack out": 1630.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "125": {
+    "planned_s": 1625.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2090.0,
+     "worn": 1805.0,
+     "hot day": 1960.0,
+     "worn hot": 1685.0,
+     "motor out": 1685.0,
+     "pack out": 1625.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "150": {
+    "planned_s": 1625.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2085.0,
+     "worn": 1800.0,
+     "hot day": 1955.0,
+     "worn hot": 1680.0,
+     "motor out": 1685.0,
+     "pack out": 1625.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "175": {
+    "planned_s": 1620.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2085.0,
+     "worn": 1800.0,
+     "hot day": 1950.0,
+     "worn hot": 1680.0,
+     "motor out": 1680.0,
+     "pack out": 1620.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "200": {
+    "planned_s": 1620.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2080.0,
+     "worn": 1795.0,
+     "hot day": 1950.0,
+     "worn hot": 1675.0,
+     "motor out": 1680.0,
+     "pack out": 1620.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "225": {
+    "planned_s": 1615.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2075.0,
+     "worn": 1795.0,
+     "hot day": 1945.0,
+     "worn hot": 1675.0,
+     "motor out": 1675.0,
+     "pack out": 1615.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "250": {
+    "planned_s": 1615.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2075.0,
+     "worn": 1790.0,
+     "hot day": 1945.0,
+     "worn hot": 1670.0,
+     "motor out": 1675.0,
+     "pack out": 1615.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "300": {
+    "planned_s": 1610.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2070.0,
+     "worn": 1785.0,
+     "hot day": 1940.0,
+     "worn hot": 1665.0,
+     "motor out": 1670.0,
+     "pack out": 1610.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "350": {
+    "planned_s": 1605.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2060.0,
+     "worn": 1780.0,
+     "hot day": 1935.0,
+     "worn hot": 1660.0,
+     "motor out": 1665.0,
+     "pack out": 1605.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "400": {
+    "planned_s": 1600.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2055.0,
+     "worn": 1775.0,
+     "hot day": 1930.0,
+     "worn hot": 1655.0,
+     "motor out": 1660.0,
+     "pack out": 1600.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "500": {
+    "planned_s": 1590.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2045.0,
+     "worn": 1765.0,
+     "hot day": 1920.0,
+     "worn hot": 1645.0,
+     "motor out": 1650.0,
+     "pack out": 1590.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "600": {
+    "planned_s": 1580.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2035.0,
+     "worn": 1755.0,
+     "hot day": 1910.0,
+     "worn hot": 1640.0,
+     "motor out": 1640.0,
+     "pack out": 1580.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "700": {
+    "planned_s": 1570.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2020.0,
+     "worn": 1745.0,
+     "hot day": 1900.0,
+     "worn hot": 1630.0,
+     "motor out": 1630.0,
+     "pack out": 1570.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "800": {
+    "planned_s": 1560.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 2010.0,
+     "worn": 1735.0,
+     "hot day": 1885.0,
+     "worn hot": 1620.0,
+     "motor out": 1620.0,
+     "pack out": 1560.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "1000": {
+    "planned_s": 1540.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1990.0,
+     "worn": 1715.0,
+     "hot day": 1865.0,
+     "worn hot": 1600.0,
+     "motor out": 1605.0,
+     "pack out": 1540.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "1200": {
+    "planned_s": 1525.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1965.0,
+     "worn": 1695.0,
+     "hot day": 1850.0,
+     "worn hot": 1585.0,
+     "motor out": 1585.0,
+     "pack out": 1525.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "1500": {
+    "planned_s": 1495.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1935.0,
+     "worn": 1665.0,
+     "hot day": 1820.0,
+     "worn hot": 1555.0,
+     "motor out": 1560.0,
+     "pack out": 1495.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "1800": {
+    "planned_s": 1470.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1905.0,
+     "worn": 1640.0,
+     "hot day": 1790.0,
+     "worn hot": 1530.0,
+     "motor out": 1535.0,
+     "pack out": 1470.0
+    },
+    "floor_after_wire_V": 299.52
+   },
+   "2000": {
+    "planned_s": 1450.0,
+    "limiting_case": "pack out",
+    "limit": "voltage",
+    "cases_s": {
+     "new": 1885.0,
+     "worn": 1620.0,
+     "hot day": 1770.0,
+     "worn hot": 1515.0,
+     "motor out": 1515.0,
+     "pack out": 1450.0
+    },
+    "floor_after_wire_V": 299.52
+   }
+  }
+ },
+ "seconds": 33.1504037999548
+}

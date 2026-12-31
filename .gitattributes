@@ -1,0 +1,2 @@
+# evidence files are hash-pinned: keep their exact bytes
+docs/memory/** -text

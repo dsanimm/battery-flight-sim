@@ -1,0 +1,43 @@
+{
+ "domain": "sa88_fixed_endurance",
+ "pack_path": "C:/Users/dsani/.t3/projects/battery-flight-sim/docs/memory/sim-agent/endurance_pack.yaml",
+ "adapter": "endurance_check:build_experiment",
+ "engine": "simple",
+ "seeds": [
+  104
+ ],
+ "alpha": 0.1,
+ "budget_hours": 2.0,
+ "budget_usd": 0.0,
+ "pass_criterion": "Hard conditions, all matched, improvement greater than .02 times reference after 10 s, no regressions under fixed stresses. No physical promotion.",
+ "falsify_criterion": "Missing hard case, adverse or nominal time miss, regression or unreliable result blocks promotion. Test 17 percent separately.",
+ "frozen_on": "2026-12-30",
+ "core_sha": {
+  "__init__.py": "e3b0c44298fc1c14",
+  "campaign.py": "d18b07485a57d401",
+  "claim_compiler.py": "b2cbbff702fa6c35",
+  "eprocess_engine.py": "e83b4d24246d7e4b",
+  "map_elites_lab.py": "101823afb3ca56cf",
+  "memory_store.py": "5ebfb96ae6c7924d",
+  "qos_scheduler.py": "6bf169cd034201d6",
+  "safe_expr.py": "35b49916152861dc",
+  "schemas.py": "61c11fe916bb3071",
+  "vv_kernel.py": "1fb9ab0d0c9da977"
+ },
+ "pack_sha256": "b1b461a3f742cf23b2b8a2eb3fe66575601fce062d5438cd96f8467bc2f606ac",
+ "inputs": {
+  "endurance_retained.json": "bb8dfaf1bb621082d04b188bdc5b7279a953d122a21409d6bd2961582df198ef",
+  "endurance_finalists.json": "9f06cea6945b2e3600dc6696f82604c7629127153ec27af22829775853d354c7",
+  "endurance_shapes.json": "47534d3aaa69c7273309fb4d2df45b3fd63e88e25ea56f5b744655bbc9547313",
+  "aero_polars.json": "fc3ce5d6ad4407bdf2cd2d1a8cdb905f4c66d54edf0a3175236e05bb72c190b6",
+  "aircraft.json": "c88ba33be003c637d8975e89137f249a94a9deb42c73e703e7094a67870d2586",
+  "sa88_batlib.json": "0d317dbcf6f01883882ef8fdb3ed819052aeff1ca21bdc4acdb967bce08f5c07",
+  "p45b_ecm.csv": "18ba1d8e8d1ec1af97bfc14ff8137b8699f6b62b16ec4b46baa882af19c8009e"
+ },
+ "evaluator": "Deterministic external paired replay with SciPy and NumPy. No binomial sampler or post-closure population inference.",
+ "guarantee_class": "CONDITIONAL_INDEPENDENT_CHANNELS",
+ "uniform_audits": 0,
+ "zero_error_fdp_floor_95": 1.0,
+ "independent_physical_observations": 0,
+ "claim": "Conditional engineering simulation only. Shared model biases, no statistical guarantee."
+}

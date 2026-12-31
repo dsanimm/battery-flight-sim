@@ -1,0 +1,642 @@
+{
+  "mode": "ISOLATED_SEARCH",
+  "problem_anchor": "Reduce bus power from H at the same service and nominal 280 kg cap, and complete the 25 minute stressed plan. A clean sheet result is a test hypothesis.",
+  "hard_constraints": {
+    "fixed_configuration": "95 kg pilot, open airframe, parachute, five 101s heavy SA88 packs, 90% retirement, width at most 5 m. Verified in the input model only.",
+    "power": "At least a 17% reduction at all three hot speeds and both loaded motor-out points. Evaluate applied multipliers, not just normal energy.",
+    "mass_and_thrust": "280 kg or less by the installed component ledger, rotor CT cap and nominal torque sizing. Check hot peak torque separately.",
+    "mission": "Stressed baseline in all six scenarios, including reserve, hold, approach, retry and each one-out. The searched duration is a model check at sampled times.",
+    "installed_performance": "Real combined component mass, drag, thrust at late voltage, drive thermal ratings, control after failure, vibration and structure.",
+    "cell_and_fire": "Ageing, thermal model and clamped fire-propagation tests must be supported before operation."
+  },
+  "quantifier_lock": "Compare at the same hot-duty speeds (hover, 19 m/s loiter, 30 m/s diversion). Strict target is at least 17% less net bus power in every phase, including failure multipliers. Also show integrated normal energy including the hold, and actual mission feasibility separately. No swapping stored energy for power, free added hardware, shortening a leg or assuming flight qualification.",
+  "common_verifier": "H baseline 46.517/26.419/32.153 kW. Charge mass, torque, losses and drag together. Simulate 75 s takeoff, 1320 s planned loiter plus 180 s hold, 105 s landing at +10%, 60 s retry climb and second landing, or 15 s isolation, 180 s diversion, 105 s landing at +10%. Use the six project cases, 2.88 V after wiring, 20% normal and 5% final reserves, 60 C, 25 C start and 35 C hot air. Flag unsupported inputs, structural, thermal, trim and control evidence. A model result alone cannot pass hardware feasibility.",
+  "verbatim_solver_contract": "Problem: Cut electrical bus power by 17% on our heavy SA88 open multicopter and still complete the stressed 25-minute plan. Preserve the 95 kg pilot, parachute, open frame, 280 kg gross cap, 5 m multicopter envelope, five 101s heavy packs (505 cells and 96.106 kg installed), 90% retirement, normal retry, diversion after one motor or one pack loss, and existing fire-test requirement. Looser alternatives are separate diagnostics. Quantifier lock: Compare at the same hot-duty speeds (hover, 19 m/s loiter, 30 m/s diversion). Strict target is at least 17% less net bus power in every phase, including failure multipliers. Also show integrated normal energy including the hold, and actual mission feasibility separately. No swapping stored energy for power, free added hardware, shortening a leg or assuming flight qualification. Verifier: H baseline 46.517/26.419/32.153 kW. Charge mass, torque, losses and drag together. Simulate 75 s takeoff, 1320 s planned loiter plus 180 s hold, 105 s landing at +10%, 60 s retry climb and second landing, or 15 s isolation, 180 s diversion, 105 s landing at +10%. Use the six project cases, 2.88 V after wiring, 20% normal and 5% final reserves, 60 C, 25 C start and 35 C hot air. Flag unsupported inputs, structural, thermal, trim and control evidence. A model result alone cannot pass hardware feasibility.",
+  "impossibility_check": {
+    "is_impossible": false,
+    "reason": "There are feasible numerical witnesses. No evidence establishes the complete hardware requirement or proves it impossible."
+  },
+  "scope": "VERIFIED on individual model checks means the stated numerical criterion held in the original screening model only. Known violations are explicit. No actual system has been qualified. The paired alternative changes both H and the proposal. The published static pair and independent review are not physical validation.",
+  "perspectives": [
+    {
+      "lever": "representation",
+      "operator": "Rotate from hub coordinates to interacting disk flows",
+      "poles": [
+        "macroscopic",
+        "inverse",
+        "local geometry"
+      ],
+      "forbidden_dominant_mechanism": "Improving motor or controller efficiency",
+      "core_invariant": "A change in projected area only helps through measured forces and induced velocity at fixed net lift and yaw."
+    },
+    {
+      "lever": "objective",
+      "operator": "Invert the phase caps into a minimax component loss budget",
+      "poles": [
+        "microscopic",
+        "adversarial",
+        "continuous"
+      ],
+      "forbidden_dominant_mechanism": "Assuming a better wake",
+      "core_invariant": "Every loss and peak torque requirement must fit the same installed machine, over the entire duty."
+    },
+    {
+      "lever": "isolation",
+      "operator": "Change scale from lifting members to total suspended weight",
+      "poles": [
+        "global",
+        "constructive",
+        "discrete load paths"
+      ],
+      "forbidden_dominant_mechanism": "Free drop-in powertrain or aerodynamics upgrades",
+      "core_invariant": "Only net vertical support displaces rotor thrust. Removed structure can be credited once and must still take flight and landing loads."
+    }
+  ],
+  "isolation": "Three separate foreground searches received one identical contract with different allowed mechanisms. The numerical experiment tested explicit joint specifications as hypotheses. No mechanism from a failed design was admitted to a verified design.",
+  "ordinary_shortcuts_excluded": [
+    "More stored energy, a lighter fire enclosure or earlier cell cutoffs presented as reduced power.",
+    "Dropping payload, relaxing the reserve or shortening a mission leg.",
+    "Adding advertised percentage gains from dissimilar rigs or unweighed extra components."
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "question": "Which work is worth removing?",
+      "hidden": "The largest instantaneous load and the largest integrated load need different interventions. The H loiter and hold take 81.7% of the stressed normal bus energy.",
+      "perspective_notes": [
+        "Count ideal power with one projected disc per stack when comparing a static rig.",
+        "Invert the bus caps to find motor efficiency floors at unchanged shaft demand.",
+        "Separate transit lift from hover lift and compare equivalent weight relief."
+      ],
+      "move_37": {
+        "timing": "Apply a differential upper/lower speed schedule only in intact hover and withdraw credit on a motor loss.",
+        "representation": "Use three bus ceilings and two failure ratios instead of a single Wh/kg target.",
+        "reverse": "Give the drive supplier the permissible loss at each rotor shaft point and ask for a measured map.",
+        "remove": "Drop equal speed for both rotors in a stack. Keep yaw, net lift, thermal and emergency constraints.",
+        "transfer": "Use electrical feeder loss allocation. Account for copper, speed-dependent and parasitic losses at the same current and speed rather than multiplying nameplate efficiencies."
+      },
+      "interaction": "A hypothetical 5% hover-only reduction saves 0.91% normal energy. Reducing only loiter by 29% reaches the time goal, with no improvement in the other phases. A sum of independent energy savings cannot certify a maximum load.",
+      "ordinary": "Keep the installed drive and tune the speed split.",
+      "upstream": "Lower shaft demand before trying to remove nearly all electrical losses. With H aerodynamics, loiter requires 95.17% DC-to-shaft efficiency for 17%.",
+      "cases": [
+        "reference",
+        "split",
+        "uniform17",
+        "loiter29"
+      ],
+      "within_day": "Integrate an existing fixed-thrust current trace with the mission times. If the measured change occurs only at hover, it cannot close the diversion or loiter gaps.",
+      "assumption_at_risk": "Equal bus power reduction across phases is not implied by a static test.",
+      "decision": "Keep the split as a diagnostic. Spend effort on shaft demand and losses during loiter."
+    },
+    {
+      "round": 2,
+      "question": "Can the same eight rotors move less disturbed air?",
+      "hidden": "The projected union of rotor discs need not equal recovered wake area.",
+      "perspective_notes": [
+        "Offsetting the tiers in azimuth increases projected union without proving independent inflow or control.",
+        "Extra motors may lower the one-out multiplier but add permanent turning losses.",
+        "Support arms and a seat immersed in wash produce downward force."
+      ],
+      "move_37": {
+        "timing": "Change the thrust allocation with forward speed only after the wake tilts. Keep the measured hover trim available.",
+        "representation": "Write a rotor-to-rotor influence matrix for each speed and seek minimum power at fixed force and moments.",
+        "reverse": "Measure the vertical load on the supports separately from motor thrust to reveal how much thrust is spent pushing on the frame.",
+        "remove": "Evaluate a 45 degree offset between the two four-rotor tiers without assuming directly aligned hubs. Price the extra supports, separation, yaw and single-fault trim before claiming credit.",
+        "transfer": "Use antenna-array constrained weighting as a solver pattern. Require a measured influence matrix, power cost and yaw constraints for the rotor system. No phase cancellation of aerodynamic energy is assumed."
+      },
+      "interaction": "Forcing the wake factor to one at every point saves 17.92% in energy but just 12.00% in the weakest phase. Even removing all frame download on its own only saves 5.11% there. These are diagnostic changes to separate terms.",
+      "ordinary": "Streamline the existing frame from 0.60 to 0.48 m² of drag area. It saves 1.84% energy on its own.",
+      "upstream": "Reduce the structure exposed to downwash, and verify installed drag and download together.",
+      "cases": [
+        "clean_air",
+        "zero_download",
+        "drag_only"
+      ],
+      "within_day": "Use existing installed versus isolated thrust and arm-force data to bound net gain. If the full wake-removal calculation already misses diversion, reject a wake-only explanation under this model.",
+      "assumption_at_risk": "Disc overlap alone does not determine forward rotor interference. A real layout can alter drag, trim and profile power as well.",
+      "decision": "Do not assign a 17% credit to geometry. Measure installed forces."
+    },
+    {
+      "round": 3,
+      "question": "Can an existing structural member carry lift during loiter?",
+      "hidden": "The lifting surface adds drag, wake exposure and mass. An offloaded rotor still has to carry the aircraft at rest.",
+      "perspective_notes": [
+        "Use the sign of arm loading in rotor wash to distinguish useful lift from download.",
+        "Find the power benefit needed to justify a variable-pitch linkage and its failure modes.",
+        "Compare a lifting cross-member with removing dead weight from the body and booms."
+      ],
+      "move_37": {
+        "timing": "Allow aerodynamic support in translation only. Check hover and loss of the support separately.",
+        "representation": "Express the target as net vertical force after drag and installed mass. Keep a separate hover balance.",
+        "reverse": "Use the existing boom as a pressure surface instead of bolting a separate wing onto it.",
+        "remove": "Drop the assumption of zero useful body lift. Keep the open seat, rotor envelope, pilot, parachute and heavy containment.",
+        "transfer": "Apply the structural load-path idea of a stressed skin. Credit a displaced boom only once, after showing that the same member takes bending, landing and vibration loads."
+      },
+      "interaction": "A 20% lift share at 19 m/s implies about 3.07 m² at CL 0.9. Even without a mass cost it saves 20.32% normal energy and zero hover power. The wing-weight proxy leaves an 8.88 kg excess after credit for all booms. A smaller 1.5% lift fairing has a narrow nominal result, lost in the paired sensitivity.",
+      "ordinary": "Try a lighter frame with 20 kg removed, 0.45 m² drag and 2% download. It still misses the hover cap.",
+      "upstream": "Remove the source of downward force before claiming useful lift in its wake.",
+      "cases": [
+        "lifting_brace_free",
+        "lifting_brace_mass",
+        "light_frame",
+        "lifting_fairing"
+      ],
+      "within_day": "Compare the mass budget with the existing members and calculate required net lift and drag from actual available area. Reject any forecast that spends all boom mass twice or needs static wing lift.",
+      "assumption_at_risk": "A lifting brace may have negative installed lift or require more structure to meet the same load cases.",
+      "decision": "Use the lifting fairing only as an unverified translation experiment. It cannot carry the hover target alone."
+    },
+    {
+      "round": 4,
+      "question": "What does a lower tip speed actually cost?",
+      "hidden": "A slow rotor needs more shaft torque and blade area. A gearbox changes motor speed, copper loss, controller mass and its own friction simultaneously.",
+      "perspective_notes": [
+        "Keep the projected rotor footprint fixed when trading chord for speed.",
+        "Spend mass on motor torque after charging the gearbox and controller.",
+        "Require the blade, hub and pitch mechanism to fit the same installation as the rest of the structure."
+      ],
+      "move_37": {
+        "timing": "Use a fixed reduction and let forward rotor speed come from the fixed-pitch inflow relation. Check hotter, thinner air separately.",
+        "representation": "Work in output RPM, torque and total bus-to-shaft loss per channel rather than motor peak kW per kg.",
+        "reverse": "Size the allowable drive mass after blades and containment have been charged. Reject any channel heavier than the residual.",
+        "remove": "Release direct drive as an architectural assumption, retaining independent motors and single-motor trim.",
+        "transfer": "Use robot joint sizing at several load points. Translate the gearbox friction torque back through the motor and charge the associated winding loss. Require a continuous thermal map and include cable and bearing mass."
+      },
+      "interaction": "The 92 m/s design clears 17.32% with rotor mass frozen. Repricing the wider blades adds 9.24 kg. Even with smaller motors it exceeds the cap by 7.35 kg and misses hot torque by 3.14 Nm. Optimising failed-motor trim for power can increase peak hardware mass.",
+      "ordinary": "Retune diameter, gearing, loading and motor mass with the original component coefficients. The best nominal grid result saves 7.83% in every phase.",
+      "upstream": "Combine lower shaft drag and lower installed download in one complete, weighed drive specification and compare against the ordinary loss map.",
+      "cases": [
+        "slow_unpriced",
+        "slow_priced",
+        "power_trim",
+        "grid_stock",
+        "grid_fairing",
+        "drive_target"
+      ],
+      "within_day": "Read a complete supplier mass breakdown and loss map at the required output RPM and torque. A matching motor at another speed or a gearbox quoted without the bearings cannot close the balance.",
+      "assumption_at_risk": "The relative blade mass law and gearbox regression are extrapolations. Standard drive losses and the most optimistic drag estimates need not coexist.",
+      "decision": "Carry real installation mass and a second hot-air RPM calculation into the last comparison."
+    },
+    {
+      "round": 5,
+      "question": "Which measurements would overturn a 17% result?",
+      "hidden": "The same few watts of loiter slack cannot be spent separately on every tolerance. Relative improvement does not ensure an absolute battery margin.",
+      "perspective_notes": [
+        "Do not infer dynamic control from static trim, especially after motor loss.",
+        "Stress the minimum across all phases, paired model alternatives and the final low-voltage landing.",
+        "Check installation mass and fixed-protection endurance in the same disturbance draw."
+      ],
+      "move_37": {
+        "timing": "Start each allowed emergency or retry at every applicable 0.625 s integration time instead of assuming only a final failure.",
+        "representation": "Use simultaneous caps on whole-aircraft bus demand, installed mass and late voltage. Keep energy saving and battery duration distinct.",
+        "reverse": "Replay predicted late pack-loss voltage and load on a qualified ground-test record. Ask if the drive can still provide thrust at that voltage.",
+        "remove": "Remove the untested assumption that a voltage accepted by the battery model also supplies rated thrust. Keep the original floor and a separate 315 V diagnostic.",
+        "transfer": "Borrow a shared tolerance budget from precision assembly. Give three uncertainties 40% each of their separate allowances and test singles, all pairs and the triple against the same loss limit."
+      },
+      "interaction": "In the corrected 6:1 case every pair of small increases in profile drag, download and gearbox friction retains at least 17.10%. All three together fall to 16.89%. An additive tolerance model predicts the direction but individual or pairwise acceptance alone does not prove joint compliance. Motor torque squares, wake effects and the minimum over fault times also change the binding leg. In a further check the 8:1 reference-loading point misses on a coarse grid. Refining the settings gives a 17.08% witness at 125.7 m/s, but a shared accessory load of 250 W defeats it. A grid maximum is not a physical bound.",
+      "ordinary": "Compare the paid 6:1 and 8:1 cases against the same airframe with ordinary loss coefficients. Also test an 8:1 design retaining H loading.",
+      "upstream": "Specify complete measured channel losses plus installed rotor and frame forces. A single high-efficiency component cannot satisfy that specification alone.",
+      "cases": [
+        "ordinary_loss",
+        "bench",
+        "grid_bench",
+        "grid_matched",
+        "balanced",
+        "fine",
+        "uniform29",
+        "uniform30"
+      ],
+      "within_day": "First inspect existing thrust-versus-voltage records and weighed drive assemblies. Reject a proposal unable to supply the required output near its simulated late minimum or exceeding its installed loss and mass budgets. A missing curve is an open question. For the 8:1, 120 m/s setting the model requires 2.28 kW per rotor near 1000 rpm at 19 m/s while permitting 457 W of total loss at zero accessories. A measured excess or unavailable thrust at 295 V would reject the assumed map.",
+      "assumption_at_risk": "The assumed motor, blade, gearbox and airframe improvements must coexist at temperature and low voltage. No pack fire or flight safety evidence is supplied.",
+      "decision": "No hardware selection. The paired and fixed power tests answer different questions. A performance claim needs verified drive, installed force, auxiliary, pack and control data."
+    }
+  ],
+  "archive_axes": [
+    "scope of hardware change",
+    "location of power benefit"
+  ],
+  "accumulated_red_team_attacks": [
+    {
+      "id": "A1",
+      "question": "Compare minimum across phases and motor losses with energy and duration separately."
+    },
+    {
+      "id": "A2",
+      "question": "Reprice rotor area with a relative helicopter blade-weight correlation and check torque, hardware room and hover control."
+    },
+    {
+      "id": "A3",
+      "question": "Stress-test constant thrust coefficient by increasing hot rotor RPM by sqrt(1.225/1.10) and also charge gearbox friction torque to copper loss. Both changes together use a paired H of 46.161/26.398/31.925 kW. These are sensitivities."
+    },
+    {
+      "id": "A4",
+      "question": "Verify if a motor can deliver thrust at low bus voltage. The 315 V case is illustrative only."
+    },
+    {
+      "id": "A5",
+      "question": "The 96 paired draws perturb machine, wiring and losses, not probabilities. There are no measured full-scale component maps, forward motor-out control, motor heat, structure or fire-test data. Changing three of blade drag, download and gear losses by 40% of their separate tolerances together drops the 6:1 low-motor-loss sensitivity below 17%, though all pairs clear it."
+    },
+    {
+      "id": "A6",
+      "question": "Include fixed accessory power separately and avoid double counting."
+    }
+  ],
+  "review_mode": "BLIND_VERIFIED",
+  "blind_judge_receipt": {
+    "subagent_executed": true,
+    "provenance_stripped": true,
+    "anonymized_payloads": [
+      "Problem: Cut electrical bus power by 17% on our heavy SA88 open multicopter and still complete the stressed 25-minute plan. Preserve the 95 kg pilot, parachute, open frame, 280 kg gross cap, 5 m multicopter envelope, five 101s heavy packs (505 cells and 96.106 kg installed), 90% retirement, normal retry, diversion after one motor or one pack loss, and existing fire-test requirement. Looser alternatives are separate diagnostics. Quantifier lock: Compare at the same hot-duty speeds (hover, 19 m/s loiter, 30 m/s diversion). Strict target is at least 17% less net bus power in every phase, including failure multipliers. Also show integrated normal energy including the hold, and actual mission feasibility separately. No swapping stored energy for power, free added hardware, shortening a leg or assuming flight qualification. Verifier: H baseline 46.517/26.419/32.153 kW. Charge mass, torque, losses and drag together. Simulate 75 s takeoff, 1320 s planned loiter plus 180 s hold, 105 s landing at +10%, 60 s retry climb and second landing, or 15 s isolation, 180 s diversion, 105 s landing at +10%. Use the six project cases, 2.88 V after wiring, 20% normal and 5% final reserves, 60 C, 25 C start and 35 C hot air. Flag unsupported inputs, structural, thermal, trim and control evidence. A model result alone cannot pass hardware feasibility.\n\nA1. Compare minimum across phases and motor losses with energy and duration separately. A2. Reprice rotor area with a relative helicopter blade-weight correlation and check torque, hardware room and hover control. A3. Stress-test constant thrust coefficient by increasing hot rotor RPM by sqrt(1.225/1.10) and also charge gearbox friction torque to copper loss. Both changes together use a paired H of 46.161/26.398/31.925 kW. These are sensitivities. A4. Verify if a motor can deliver thrust at low bus voltage. The 315 V case is illustrative only. A5. The 96 paired draws perturb machine, wiring and losses, not probabilities. There are no measured full-scale component maps, forward motor-out control, motor heat, structure or fire-test data. Changing three of blade drag, download and gear losses by 40% of their separate tolerances together drops the 6:1 low-motor-loss sensitivity below 17%, though all pairs clear it.\n\nCandidate 1. Differential upper/lower rotor speeds with a 5% hover allowance, no credit in translation or motor loss. 44.191/26.419/32.153 kW, 0% minimum reduction, 0.91% energy reduction, 1095 s.\n\nCandidate 2. Prescribe unit wake factors at all speeds on the installed airframe. 36.911/21.847/28.296 kW, 12.00% minimum, 17.92% energy, 1535 s. No mechanism specified to achieve this flow.\n\nCandidate 3. A lifting brace offloads 20% in translation. 46.517/19.850/27.239 kW, 20.32% energy, 1510 s ignoring overweight. Mass proxy including replacement of booms gives 288.88 kg. No hover lift.\n\nCandidate 4. Remove 20 kg from frame, 2% download and 0.45 m² drag area. 39.376/21.864/25.637 kW, 15.35% minimum, 16.90% energy, 1525 s. Structure unverified.\n\nCandidate 5. Change drive ratio, rotor speed, loading and motor allocation only at stock component coefficients. 8:1, 100 m/s tip speed, 279.68 kg. 40.677/24.350/29.341 kW, 7.83% minimum, 8.69% energy, 1290 s.\n\nCandidate 6. 8:1, 108 m/s, loading 0.11, 280.00 kg. Blade profile coefficient 0.008 vs 0.010, 2% vs 5% download, drag area 0.48 vs 0.60 m², 1 kg kit, 1.2 kg controllers. Ordinary losses. 38.422/22.202/25.415 kW, 15.96% minimum, 16.23% energy, 1520 s. With both model changes 14.37%, 1480 s.\n\nCandidate 7. 6:1, 120 m/s, loading 0.10, 0.9 kg motor, 1.572 kg gearbox each. Same 0.008, 2%, 0.48 m², kit and controllers. 279.58 kg. Turning loss coefficient of gearbox 0.015 vs 0.03 of peak shaft W at hover speed, ordinary motor losses. 38.208/21.830/24.930 kW, 17.37% minimum, 17.46% energy, 1555 s. With both model changes 16.07%, 1525 s.\n\nCandidate 8. 6:1, 120 m/s, loading 0.10, 0.9 kg motor, 1.572 kg gearbox each. Same 0.008, 2%, 0.48 m², kit and controllers. 279.58 kg. Gear coefficient 0.02. Both motor loss coefficients at optimistic end of project estimates, 5 vs 6.5 torque-squared and 0.40 vs 0.50 speed. 37.512/21.432/24.460 kW, 18.88% minimum, 18.97% energy, 1605 s. Both model changes give 37.850/21.768/24.736 kW, 17.54% minimum, 17.62% energy, 1570 s, 0/14646 failures in dense timing check, 295.23 V minimum late pack-loss landing, 1135 s at 315 V. Three of 96 cases meet all modeled criteria in that sensitivity, one also meets original fixed caps. Predicted peak blade loading 0.149 nominal vs 0.127 reference. Hot torque margin 4.56 Nm nominal.\n\nCandidate 9. 8:1, 108 m/s, loading 0.11, 0.737 kg motor, 1.723 kg gearbox each, same 0.008, 2%, 0.48 m², kit and controllers. Gear loss 0.02, motor coefficients 5 and 0.40. 280.00 kg. 36.910/21.124/24.271 kW, 20.04% minimum, 20.16% energy, 1640 s. Both model changes give 37.220/21.423/24.480 kW, 18.85% minimum, 18.94% energy, 1610 s, 0/14646 failures, 298.06 V late pack-loss landing, 1170 s at 315 V. Ten of 96 meet joint modeled criteria. Peak blade loading 0.171 nominal, nominal hot torque margin 0.83 Nm.\n\nCandidate 10. Shape a lifting fairing carrying 1.5% in translation. Gear 6:1 at 120 m/s with ordinary motor losses, gear coefficient 0.02. Same 0.008, 2%, 0.48 m² and controllers. Kit 1.3 kg, installed 279.88 kg. 38.495/21.667/24.923 kW, 17.25% minimum, 17.85% energy, 1565 s. Both model changes give 15.84%. No evidence of net lift through rotor wash.\n\nCandidate 11. 6:1, 92 m/s, 0.008, 2% download, drag area 0.50 m², 1 kg kit, standard loss coefficients. At unchanged rotor mass, 17.32% minimum. Including blade size penalty, 287.35 kg even with resized motors, 16.70% minimum and 17.03% energy. Hot torque shortfall 3.14 Nm.\n\nCandidate 12. Limit effective blade loading to the reference range. 8:1, 128 m/s, loading 0.08, same 0.008, 2%, 0.48 m², kit and controllers. Gear 0.02, motor coefficients 5 and 0.40. 279.68 kg. 38.102/21.564/24.556 kW, 18.09% minimum, 18.33% energy, 1580 s. With both model changes 16.61%, 1545 s.",
+      "Problem: Cut electrical bus power by 17% on our heavy SA88 open multicopter and still complete the stressed 25-minute plan. Preserve the 95 kg pilot, parachute, open frame, 280 kg gross cap, 5 m multicopter envelope, five 101s heavy packs (505 cells and 96.106 kg installed), 90% retirement, normal retry, diversion after one motor or one pack loss, and existing fire-test requirement. Looser alternatives are separate diagnostics. Quantifier lock: Compare at the same hot-duty speeds (hover, 19 m/s loiter, 30 m/s diversion). Strict target is at least 17% less net bus power in every phase, including failure multipliers. Also show integrated normal energy including the hold, and actual mission feasibility separately. No swapping stored energy for power, free added hardware, shortening a leg or assuming flight qualification. Verifier: H baseline 46.517/26.419/32.153 kW. Charge mass, torque, losses and drag together. Simulate 75 s takeoff, 1320 s planned loiter plus 180 s hold, 105 s landing at +10%, 60 s retry climb and second landing, or 15 s isolation, 180 s diversion, 105 s landing at +10%. Use the six project cases, 2.88 V after wiring, 20% normal and 5% final reserves, 60 C, 25 C start and 35 C hot air. Flag unsupported inputs, structural, thermal, trim and control evidence. A model result alone cannot pass hardware feasibility.\n\nA1. Compare minimum across phases and motor losses with energy and duration separately. A2. Reprice rotor area with a relative helicopter blade-weight correlation and check torque, hardware room and hover control. A3. Stress-test constant thrust coefficient by increasing hot rotor RPM by sqrt(1.225/1.10) and also charge gearbox friction torque to copper loss. Both changes together use a paired H of 46.161/26.398/31.925 kW. These are sensitivities. A4. Verify if a motor can deliver thrust at low bus voltage. The 315 V case is illustrative only. A5. The 96 paired draws perturb machine, wiring and losses, not probabilities. There are no measured full-scale component maps, forward motor-out control, motor heat, structure or fire-test data. Changing three of blade drag, download and gear losses by 40% of their separate tolerances together drops the 6:1 low-motor-loss sensitivity below 17%, though all pairs clear it.\n\nExisting findings and objections. Missing full-scale maps, mass and thermal verification, low-voltage thrust, loaded flight control and physical containment remain unresolved. Prior high loading and torque shortfalls motivate checking these two extra settings. Relative savings when the baseline is worse can coexist with exceeding the original caps. A6. Fixed auxiliaries are unmetered. Supplementary loads are sensitivities and cannot be double counted. They do not replace original constraints.\n\nCandidate 13. 8:1, 120 m/s, loading 0.10, 0.720 kg motor, 1.617 kg gearbox, 1.2 kg controller each. Profile drag coefficient 0.008, 2% download, 0.48 m² drag area, 1 kg extra, gear loss coefficient 0.02 of peak shaft W at hover speed, low motor coefficients 5 and 0.40 together vs 6.5 and 0.50. 278.36 kg, 4.01 Nm nominal hot margin, max nominal effective loading 0.149 vs 0.127 reference. 37.362/21.416/24.399 kW, 18.94% minimum, 19.07% energy, 1610 s. With both changes 37.715/21.760/24.689 kW, 17.57% minimum, 17.70% energy, 1570 s, 295.44 V late landing and 1140 s at 315 V. Eight of 96 fulfill joint modeled criteria and passed dense timing. Three of those also under original absolute caps. Adding 500 W to both proposal and comparator leaves a 17.24% minimum, 1000 W leaves 16.93%.\n\nCandidate 14. 8:1, 125.7 m/s, loading 0.084, 0.685 kg motor, 1.584 kg gearbox, 1.2 kg controller each. Profile drag coefficient 0.008, 2% download, 0.48 m² drag area, 1 kg extra, gear loss coefficient 0.02 of peak shaft W at hover speed, low motor coefficients 5 and 0.40 vs 6.5 and 0.50. 279.49 kg, 2.03 Nm nominal hot margin, effective loading 0.12729 vs 0.12742 reference. 37.894/21.500/24.486 kW, 18.54% minimum, 18.60% energy, 1590 s. With both changes 38.276/21.867/24.814 kW, 17.08% minimum, 17.15% energy, 1555 s, 294.29 V late landing, 1120 s at 315 V. Two of 96 fulfill joint modeled criteria and passed dense timing, neither also under original fixed caps. Adding 250 W common load leaves 16.99% minimum."
+    ],
+    "reviews": [
+      {
+        "round": 1,
+        "task_id": "node:delegated-task:command%3Amcp%3A3fead970-5b84-4c3f-ae03-0c3580210ca2%3Adelegate-task%3A30712ed2-3cd8-4f9e-a1fb-a7d2c8b56827",
+        "model": "gpt-6.3-astra",
+        "read_only": true,
+        "status": "completed",
+        "judgment": "## Stage 1 — Blind feasibility review\n\nEnergy savings include the hold. Duration is modeled mission capability against the 1,500 s requirement. Baseline normal energy is approximately 13.47 kWh.\n\n| # | Verdict | Scope / gain | Energy saved / duration | Decisive finding |\n|---|---|---|---|---|\n| 1 | FAIL | settings / hover | 0.91% / 1095 s | Zero translation and motor-loss improvement (A1). |\n| 2 | FAIL | airframe / multiphase | 17.92% / 1535 s | Even idealized wake factors yield only 12.00% minimum (A1). |\n| 3 | FAIL | airframe / translation | 20.32% / 1510 s* | Zero hover improvement and 288.88 kg gross mass (A1, A2). |\n| 4 | FAIL | airframe / multiphase | 16.90% / 1525 s | Minimum reduction reaches only 15.35% (A1). |\n| 5 | FAIL | drive / multiphase | 8.69% / 1290 s | Minimum reduction is 7.83%, with insufficient endurance (A1). |\n| 6 | FAIL | integrated / multiphase | 16.23% / 1520 s | Nominal minimum is 15.96%, falling to 14.37% under sensitivity (A1, A3). |\n| 7 | NEEDS_GROUNDING | integrated / multiphase | 17.46% / 1555 s | Nominal 17.37% depends on unverified gearbox losses and RPM assumptions. Sensitivity yields 16.07% (A3, A5). |\n| 8 | NEEDS_GROUNDING | integrated / multiphase | 18.97% / 1605 s | Sensitivity clears 17.54%, but combined aerodynamic and gearbox deviations erase compliance (A5). |\n| 9 | NEEDS_GROUNDING | integrated / multiphase | 20.16% / 1640 s | Only 0.83 Nm nominal hot torque margin with elevated blade loading and unverified low-voltage thrust (A2, A4). |\n| 10 | NEEDS_GROUNDING | integrated / multiphase | 17.85% / 1565 s | Required net fairing lift is unsupported. Sensitivity yields 15.84% (A3, A5). |\n| 11 | FAIL | integrated / multiphase | 17.03% / unspecified | Repriced mass exceeds cap by 7.35 kg, with 3.14 Nm torque deficit (A2). |\n| 12 | NEEDS_GROUNDING | integrated / multiphase | 18.33% / 1580 s | Reference-range loading leaves compliance dependent on unresolved modeling assumptions. Sensitivity yields 16.61% (A3). |\n\n*Overweight configuration.\n\nA3 sensitivities and the illustrative 315 V threshold are diagnostic. Neither establishes a locked hardware violation independently. No candidate demonstrates complete six-case hardware feasibility, including thermal, structural, control and fire-test requirements.\n\n## Stage 2 — Pareto\n\n**EMPTY FRONTIER. No selection.** Zero PASS, seven FAIL, five NEEDS_GROUNDING.\n\n**Cheapest decisive falsification:** Hot-bench test the proposed drives for candidates 8 and 9 at required landing thrust and RPM near their respective 295.23 V and 298.06 V pack-loss minima. Measure delivered torque, electrical input, gearbox losses and temperatures. Failure to sustain required thrust immediately invalidates the corresponding modeled mission."
+      },
+      {
+        "round": 2,
+        "task_id": "node:delegated-task:command%3Amcp%3A3fead970-5b84-4c3f-ae03-0c3580210ca2%3Adelegate-task%3A5af386dd-b9f8-4d64-a38b-20a42102d118",
+        "model": "gpt-6.3-astra",
+        "read_only": true,
+        "status": "completed",
+        "judgment": "| Option | Stage 1 | Change scope | Benefit |\n|---|---|---|---|\n| 13 | NEEDS_GROUNDING | Integrated | Multiphase |\n| 14 | NEEDS_GROUNDING | Integrated | Multiphase |\n\n**13 — A2/A4.** Effective loading reaches 0.149 versus the 0.127 reference. Required thrust at 295.44 V remains unverified. The combined sensitivity retains 17.57% minimum savings, 17.70% normal energy savings including hold, and 1,570 s modeled endurance.\n\n**14 — A6.** Just 250 W of common auxiliary load reduces minimum savings to 16.99%. Actual auxiliary consumption is unmetered. The combined sensitivity retains 17.08% minimum savings, 17.15% normal energy savings including hold, and 1,555 s modeled endurance.\n\nBoth nominally clear the modeled mission target. Neither establishes hardware feasibility, including fault control, thermal performance, structure and fire containment. The illustrative voltage and auxiliary sensitivities alone cannot establish hard failures.\n\n**Stage 2 — EMPTY FRONTIER. No selection.**\n\n**Most decisive test:** Run matched full-scale, hot-duty propulsion tests across all three operating points and failure loads, including late-landing voltage near 294–295 V. Meter total bus power, auxiliaries, thrust, torque and temperatures simultaneously."
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "id": "Candidate 1",
+      "simulation_key": "split",
+      "review_round": 1,
+      "stage1_verdict": "FAIL",
+      "archive_niche": [
+        "settings",
+        "hover"
+      ],
+      "violated_constraints": [
+        "Unchanged loiter, diversion and motor-loss demand. Eligible hover savings are too small."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "UNVERIFIED/ASSUMED",
+        "mass_and_thrust": "UNVERIFIED/ASSUMED",
+        "mission": "UNVERIFIED/ASSUMED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 1. Differential upper/lower rotor speeds with a 5% hover allowance, no credit in translation or motor loss. 44.191/26.419/32.153 kW, 0% minimum reduction, 0.91% energy reduction, 1095 s.",
+      "known_shortfall": [
+        "power",
+        "hot torque at fixed RPM",
+        "duration"
+      ]
+    },
+    {
+      "id": "Candidate 2",
+      "simulation_key": "clean_air",
+      "review_round": 1,
+      "stage1_verdict": "FAIL",
+      "archive_niche": [
+        "airframe",
+        "multiphase"
+      ],
+      "violated_constraints": [
+        "The diagnostic wake factor of one still misses the diversion power cap."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "UNVERIFIED/ASSUMED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "VERIFIED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 2. Prescribe unit wake factors at all speeds on the installed airframe. 36.911/21.847/28.296 kW, 12.00% minimum, 17.92% energy, 1535 s. No mechanism specified to achieve this flow.",
+      "known_shortfall": [
+        "power"
+      ]
+    },
+    {
+      "id": "Candidate 3",
+      "simulation_key": "lifting_brace_mass",
+      "review_round": 1,
+      "stage1_verdict": "FAIL",
+      "archive_niche": [
+        "airframe",
+        "translation"
+      ],
+      "violated_constraints": [
+        "Static hover demand remains unchanged. Estimated weight exceeds the gross limit."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "UNVERIFIED/ASSUMED",
+        "mass_and_thrust": "UNVERIFIED/ASSUMED",
+        "mission": "UNVERIFIED/ASSUMED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 3. A lifting brace offloads 20% in translation. 46.517/19.850/27.239 kW, 20.32% energy, 1510 s ignoring overweight. Mass proxy including replacement of booms gives 288.88 kg. No hover lift.",
+      "known_shortfall": [
+        "power",
+        "mass",
+        "hot torque at fixed RPM"
+      ]
+    },
+    {
+      "id": "Candidate 4",
+      "simulation_key": "light_frame",
+      "review_round": 1,
+      "stage1_verdict": "FAIL",
+      "archive_niche": [
+        "airframe",
+        "multiphase"
+      ],
+      "violated_constraints": [
+        "The 20 kg structural change still misses 17% in hover."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "UNVERIFIED/ASSUMED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "VERIFIED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 4. Remove 20 kg from frame, 2% download and 0.45 m² drag area. 39.376/21.864/25.637 kW, 15.35% minimum, 16.90% energy, 1525 s. Structure unverified.",
+      "known_shortfall": [
+        "power"
+      ]
+    },
+    {
+      "id": "Candidate 5",
+      "simulation_key": "grid_stock",
+      "review_round": 1,
+      "stage1_verdict": "FAIL",
+      "archive_niche": [
+        "drive",
+        "multiphase"
+      ],
+      "violated_constraints": [
+        "Retuning on the original component estimates leaves the weakest saving at 7.83% and duration at 1290 seconds."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "UNVERIFIED/ASSUMED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "UNVERIFIED/ASSUMED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 5. Change drive ratio, rotor speed, loading and motor allocation only at stock component coefficients. 8:1, 100 m/s tip speed, 279.68 kg. 40.677/24.350/29.341 kW, 7.83% minimum, 8.69% energy, 1290 s.",
+      "known_shortfall": [
+        "power",
+        "duration"
+      ]
+    },
+    {
+      "id": "Candidate 6",
+      "simulation_key": "grid_fairing",
+      "review_round": 1,
+      "stage1_verdict": "FAIL",
+      "archive_niche": [
+        "integrated",
+        "multiphase"
+      ],
+      "violated_constraints": [
+        "The nominal minimum cut is 15.96%. Under the additional sensitivities the time also misses the goal."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "UNVERIFIED/ASSUMED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "VERIFIED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 6. 8:1, 108 m/s, loading 0.11, 280.00 kg. Blade profile coefficient 0.008 vs 0.010, 2% vs 5% download, drag area 0.48 vs 0.60 m², 1 kg kit, 1.2 kg controllers. Ordinary losses. 38.422/22.202/25.415 kW, 15.96% minimum, 16.23% energy, 1520 s. With both model changes 14.37%, 1480 s.",
+      "known_shortfall": [
+        "power"
+      ]
+    },
+    {
+      "id": "Candidate 7",
+      "simulation_key": "drive_target",
+      "review_round": 1,
+      "stage1_verdict": "NEEDS_GROUNDING",
+      "archive_niche": [
+        "integrated",
+        "multiphase"
+      ],
+      "unverified_claims": [
+        "The assumed 1.5% turning loss and hot RPM are unsupported. The paired sensitivity falls to 16.07%."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "VERIFIED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "VERIFIED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 7. 6:1, 120 m/s, loading 0.10, 0.9 kg motor, 1.572 kg gearbox each. Same 0.008, 2%, 0.48 m², kit and controllers. 279.58 kg. Turning loss coefficient of gearbox 0.015 vs 0.03 of peak shaft W at hover speed, ordinary motor losses. 38.208/21.830/24.930 kW, 17.37% minimum, 17.46% energy, 1555 s. With both model changes 16.07%, 1525 s.",
+      "known_shortfall": []
+    },
+    {
+      "id": "Candidate 8",
+      "simulation_key": "bench",
+      "review_round": 1,
+      "stage1_verdict": "NEEDS_GROUNDING",
+      "archive_niche": [
+        "integrated",
+        "multiphase"
+      ],
+      "unverified_claims": [
+        "Simultaneous small increases in aerodynamic and gearbox losses erase the margin. Full-scale maps are missing."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "VERIFIED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "VERIFIED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 8. 6:1, 120 m/s, loading 0.10, 0.9 kg motor, 1.572 kg gearbox each. Same 0.008, 2%, 0.48 m², kit and controllers. 279.58 kg. Gear coefficient 0.02. Both motor loss coefficients at optimistic end of project estimates, 5 vs 6.5 torque-squared and 0.40 vs 0.50 speed. 37.512/21.432/24.460 kW, 18.88% minimum, 18.97% energy, 1605 s. Both model changes give 37.850/21.768/24.736 kW, 17.54% minimum, 17.62% energy, 1570 s, 0/14646 failures in dense timing check, 295.23 V minimum late pack-loss landing, 1135 s at 315 V. Three of 96 cases meet all modeled criteria in that sensitivity, one also meets original fixed caps. Predicted peak blade loading 0.149 nominal vs 0.127 reference. Hot torque margin 4.56 Nm nominal.",
+      "known_shortfall": []
+    },
+    {
+      "id": "Candidate 9",
+      "simulation_key": "grid_bench",
+      "review_round": 1,
+      "stage1_verdict": "NEEDS_GROUNDING",
+      "archive_niche": [
+        "integrated",
+        "multiphase"
+      ],
+      "unverified_claims": [
+        "Nominal torque margin is 0.83 Nm. High loading and low-voltage thrust are unverified."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "VERIFIED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "VERIFIED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 9. 8:1, 108 m/s, loading 0.11, 0.737 kg motor, 1.723 kg gearbox each, same 0.008, 2%, 0.48 m², kit and controllers. Gear loss 0.02, motor coefficients 5 and 0.40. 280.00 kg. 36.910/21.124/24.271 kW, 20.04% minimum, 20.16% energy, 1640 s. Both model changes give 37.220/21.423/24.480 kW, 18.85% minimum, 18.94% energy, 1610 s, 0/14646 failures, 298.06 V late pack-loss landing, 1170 s at 315 V. Ten of 96 meet joint modeled criteria. Peak blade loading 0.171 nominal, nominal hot torque margin 0.83 Nm.",
+      "known_shortfall": []
+    },
+    {
+      "id": "Candidate 10",
+      "simulation_key": "lifting_fairing",
+      "review_round": 1,
+      "stage1_verdict": "NEEDS_GROUNDING",
+      "archive_niche": [
+        "integrated",
+        "multiphase"
+      ],
+      "unverified_claims": [
+        "Positive installed lift is unverified. The paired sensitivity gives 15.84%."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "VERIFIED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "VERIFIED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 10. Shape a lifting fairing carrying 1.5% in translation. Gear 6:1 at 120 m/s with ordinary motor losses, gear coefficient 0.02. Same 0.008, 2%, 0.48 m² and controllers. Kit 1.3 kg, installed 279.88 kg. 38.495/21.667/24.923 kW, 17.25% minimum, 17.85% energy, 1565 s. Both model changes give 15.84%. No evidence of net lift through rotor wash.",
+      "known_shortfall": []
+    },
+    {
+      "id": "Candidate 11",
+      "simulation_key": "slow_priced",
+      "review_round": 1,
+      "stage1_verdict": "FAIL",
+      "archive_niche": [
+        "integrated",
+        "multiphase"
+      ],
+      "violated_constraints": [
+        "Charging the blade area leaves 7.35 kg excess and insufficient torque."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "UNVERIFIED/ASSUMED",
+        "mass_and_thrust": "UNVERIFIED/ASSUMED",
+        "mission": "UNVERIFIED/ASSUMED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 11. 6:1, 92 m/s, 0.008, 2% download, drag area 0.50 m², 1 kg kit, standard loss coefficients. At unchanged rotor mass, 17.32% minimum. Including blade size penalty, 287.35 kg even with resized motors, 16.70% minimum and 17.03% energy. Hot torque shortfall 3.14 Nm.",
+      "known_shortfall": [
+        "power",
+        "mass",
+        "hot torque at fixed RPM"
+      ]
+    },
+    {
+      "id": "Candidate 12",
+      "simulation_key": "grid_matched",
+      "review_round": 1,
+      "stage1_verdict": "NEEDS_GROUNDING",
+      "archive_niche": [
+        "integrated",
+        "multiphase"
+      ],
+      "unverified_claims": [
+        "With the matched loading the paired sensitivity reaches 16.61%. Component losses and rotor tuning are unverified."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "VERIFIED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "VERIFIED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 12. Limit effective blade loading to the reference range. 8:1, 128 m/s, loading 0.08, same 0.008, 2%, 0.48 m², kit and controllers. Gear 0.02, motor coefficients 5 and 0.40. 279.68 kg. 38.102/21.564/24.556 kW, 18.09% minimum, 18.33% energy, 1580 s. With both model changes 16.61%, 1545 s.",
+      "known_shortfall": []
+    },
+    {
+      "id": "Candidate 13",
+      "simulation_key": "balanced",
+      "review_round": 2,
+      "stage1_verdict": "NEEDS_GROUNDING",
+      "archive_niche": [
+        "integrated",
+        "multiphase"
+      ],
+      "unverified_claims": [
+        "Forward effective loading exceeds H. Required thrust at 295.44 V is unverified."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "VERIFIED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "VERIFIED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 13. 8:1, 120 m/s, loading 0.10, 0.720 kg motor, 1.617 kg gearbox, 1.2 kg controller each. Profile drag coefficient 0.008, 2% download, 0.48 m² drag area, 1 kg extra, gear loss coefficient 0.02 of peak shaft W at hover speed, low motor coefficients 5 and 0.40 together vs 6.5 and 0.50. 278.36 kg, 4.01 Nm nominal hot margin, max nominal effective loading 0.149 vs 0.127 reference. 37.362/21.416/24.399 kW, 18.94% minimum, 19.07% energy, 1610 s. With both changes 37.715/21.760/24.689 kW, 17.57% minimum, 17.70% energy, 1570 s, 295.44 V late landing and 1140 s at 315 V. Eight of 96 fulfill joint modeled criteria and passed dense timing. Three of those also under original absolute caps. Adding 500 W to both proposal and comparator leaves a 17.24% minimum, 1000 W leaves 16.93%.",
+      "known_shortfall": []
+    },
+    {
+      "id": "Candidate 14",
+      "simulation_key": "fine",
+      "review_round": 2,
+      "stage1_verdict": "NEEDS_GROUNDING",
+      "archive_niche": [
+        "integrated",
+        "multiphase"
+      ],
+      "unverified_claims": [
+        "An extra 250 W common load defeats the target. Actual accessory consumption is unknown."
+      ],
+      "model_check": {
+        "fixed_configuration": "VERIFIED",
+        "power": "VERIFIED",
+        "mass_and_thrust": "VERIFIED",
+        "mission": "VERIFIED",
+        "installed_performance": "UNVERIFIED/ASSUMED",
+        "cell_and_fire": "UNVERIFIED/ASSUMED"
+      },
+      "evidence": "Candidate 14. 8:1, 125.7 m/s, loading 0.084, 0.685 kg motor, 1.584 kg gearbox, 1.2 kg controller each. Profile drag coefficient 0.008, 2% download, 0.48 m² drag area, 1 kg extra, gear loss coefficient 0.02 of peak shaft W at hover speed, low motor coefficients 5 and 0.40 vs 6.5 and 0.50. 279.49 kg, 2.03 Nm nominal hot margin, effective loading 0.12729 vs 0.12742 reference. 37.894/21.500/24.486 kW, 18.54% minimum, 18.60% energy, 1590 s. With both changes 38.276/21.867/24.814 kW, 17.08% minimum, 17.15% energy, 1555 s, 294.29 V late landing, 1120 s at 315 V. Two of 96 fulfill joint modeled criteria and passed dense timing, neither also under original fixed caps. Adding 250 W common load leaves 16.99% minimum.",
+      "known_shortfall": []
+    }
+  ],
+  "frontier_label": "BLIND_VERIFIED screening judgments only. No independently qualified hardware.",
+  "stage2_pareto_frontier": [],
+  "synthesis": {
+    "type": "EMPTY_FRONTIER",
+    "empty_frontier_reported": true,
+    "reason": "Seven miss hard criteria. Seven require measured evidence. No base for a verified transplant."
+  },
+  "final_recommendation": {
+    "selected_id": null,
+    "summary": "No qualified design. Check installed mass, matched thrust, losses, temperature and low-voltage capability before carrying any proposed gain into the flight plan."
+  },
+  "artifacts": [
+    "power_cases.json",
+    "power_missions.json",
+    "power_endings.json",
+    "power_worlds.json",
+    "power_grid.npz",
+    "power_sweep.json"
+  ],
+  "notes": "Hypothesis generation only. A measurement request can falsify a design. A missing curve is not a pass. No change to any lab or flight criterion.",
+  "simulation_scope": {
+    "approach": "Deterministic exploratory calculation with the project aircraft and calibrated cell proxy. The 96 cases share input draws and are not independent validation samples.",
+    "guarantee_class": "CONDITIONAL_INDEPENDENT_CHANNELS",
+    "physical_audits": 0,
+    "zero_error_fdp_floor_95": null,
+    "qualification": "None. No false discovery guarantee. The model parity checks, hardware assumptions and measured cell fits answer different questions."
+  }
+}

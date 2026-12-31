@@ -1,0 +1,6693 @@
+{
+ "guarantee_class": "CONDITIONAL_INDEPENDENT_CHANNELS",
+ "uniform_audits": 0,
+ "zero_error_fdp_floor_95": 1.0,
+ "independent_physical_observations": 0,
+ "claim": "Conditional engineering simulation only. Shared model biases, no statistical guarantee.",
+ "budget_usd": 0,
+ "history": {
+  "first": {
+   "six": {
+    "source": "first",
+    "kg": 279.8703046454863,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -995.0,
+    "provisional": true,
+    "seconds": [
+     555.0,
+     540.0
+    ],
+    "eligibility": [
+     {
+      "shaft_torque_Nm": -0.4984182115323037
+     },
+     {
+      "shaft_torque_Nm": -1.1357916475420708
+     }
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED"
+     },
+     "envelope": {
+      "status": "REJECTED"
+     },
+     "both": {
+      "status": "REJECTED"
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "six"
+   },
+   "fork": {
+    "source": "first",
+    "kg": 286.2345606024658,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 0.0,
+    "provisional": true,
+    "seconds": [
+     1570.0,
+     1535.0
+    ],
+    "eligibility": [
+     {
+      "gross_kg": -6.23456060246582
+     },
+     {
+      "gross_kg": -6.23456060246582
+     }
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED"
+     },
+     "envelope": {
+      "status": "REJECTED"
+     },
+     "both": {
+      "status": "REJECTED"
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "fork"
+   },
+   "Hgear": {
+    "source": "first",
+    "kg": 279.82333920401305,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -520.0,
+    "provisional": true,
+    "seconds": [
+     1025.0,
+     1015.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": -10.0,
+      "delta_l1": 56.56235018609414,
+      "delta_l2": 0.03379894657860309,
+      "stressed_gain": -123.1922982653455,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": -10.0,
+      "delta_l1": 56.577753379277304,
+      "delta_l2": 0.03379894657860309,
+      "stressed_gain": -123.22310465171182,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": -10.0,
+      "delta_l1": 56.577753379277304,
+      "delta_l2": 0.03379894657860309,
+      "stressed_gain": -123.22310465171182,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "Hgear"
+   },
+   "middle": {
+    "source": "first",
+    "kg": 279.8281713238707,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -350.0,
+    "provisional": true,
+    "seconds": [
+     1210.0,
+     1185.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 175.0,
+      "delta_l1": 52.43494611077181,
+      "delta_l2": 0.034606826077226024,
+      "stressed_gain": 70.06089412630193,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 160.0,
+      "delta_l1": 52.46142953859792,
+      "delta_l2": 0.034606826077226024,
+      "stressed_gain": 55.0079272706497,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 160.0,
+      "delta_l1": 52.46142953859792,
+      "delta_l2": 0.034606826077226024,
+      "stressed_gain": 55.0079272706497,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "middle"
+   },
+   "matched": {
+    "source": "first",
+    "kg": 279.89896817999966,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -120.0,
+    "provisional": true,
+    "seconds": [
+     1435.0,
+     1415.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 400.0,
+      "delta_l1": 46.55627878681506,
+      "delta_l2": 0.02434319620063703,
+      "stressed_gain": 306.8387560339686,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 390.0,
+      "delta_l1": 46.57164803908383,
+      "delta_l2": 0.02434319620063703,
+      "stressed_gain": 296.8080175294311,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 390.0,
+      "delta_l1": 46.57164803908383,
+      "delta_l2": 0.02434319620063703,
+      "stressed_gain": 296.8080175294311,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "matched"
+   },
+   "cells": {
+    "source": "first",
+    "kg": 279.8238900638258,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 75.0,
+    "provisional": true,
+    "seconds": [
+     1635.0,
+     1610.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 600.0,
+      "delta_l1": 47.82633637169161,
+      "delta_l2": 0.04709083936651586,
+      "stressed_gain": 504.25314557788374,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 585.0,
+      "delta_l1": 47.85606751232767,
+      "delta_l2": 0.04709083936651586,
+      "stressed_gain": 489.19368329661165,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 585.0,
+      "delta_l1": 47.85606751232767,
+      "delta_l2": 0.04709083936651586,
+      "stressed_gain": 489.19368329661165,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "cells"
+   },
+   "slow": {
+    "source": "first",
+    "kg": 279.87750795434664,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 40.0,
+    "provisional": true,
+    "seconds": [
+     1600.0,
+     1575.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 565.0,
+      "delta_l1": 46.024731144495185,
+      "delta_l2": 0.045655430841004985,
+      "stressed_gain": 472.8592268493276,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 550.0,
+      "delta_l1": 46.054679873813676,
+      "delta_l2": 0.045655430841004985,
+      "stressed_gain": 457.7993293906906,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 550.0,
+      "delta_l1": 46.054679873813676,
+      "delta_l2": 0.045655430841004985,
+      "stressed_gain": 457.7993293906906,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "slow"
+   },
+   "joint": {
+    "source": "first",
+    "kg": 279.8150327591249,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 170.0,
+    "provisional": true,
+    "seconds": [
+     1730.0,
+     1705.0
+    ],
+    "eligibility": [
+     {
+      "shaft_torque_Nm": -2.2133362714436373
+     },
+     {
+      "shaft_torque_Nm": -2.956938613455037
+     }
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED"
+     },
+     "envelope": {
+      "status": "REJECTED"
+     },
+     "both": {
+      "status": "REJECTED"
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "joint"
+   },
+   "wide": {
+    "source": "first",
+    "kg": 279.8219357301513,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 155.0,
+    "provisional": true,
+    "seconds": [
+     1715.0,
+     1690.0
+    ],
+    "eligibility": [
+     {
+      "shaft_torque_Nm": -0.20672730609740597
+     },
+     {
+      "shaft_torque_Nm": -0.475074148966371
+     }
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED"
+     },
+     "envelope": {
+      "status": "REJECTED"
+     },
+     "both": {
+      "status": "REJECTED"
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "wide"
+   },
+   "narrow": {
+    "source": "first",
+    "kg": 279.87057921440874,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 125.0,
+    "provisional": true,
+    "seconds": [
+     1690.0,
+     1660.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 655.0,
+      "delta_l1": 49.07812179156447,
+      "delta_l2": 0.06542794541114581,
+      "stressed_gain": 556.7129005260488,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 635.0,
+      "delta_l1": 49.12931285629637,
+      "delta_l2": 0.06542794541114581,
+      "stressed_gain": 536.610518396585,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 635.0,
+      "delta_l1": 49.12931285629637,
+      "delta_l2": 0.06542794541114581,
+      "stressed_gain": 536.610518396585,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "narrow"
+   },
+   "six_to_one": {
+    "source": "first",
+    "kg": 279.8955081215276,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 60.0,
+    "provisional": true,
+    "seconds": [
+     1620.0,
+     1595.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 585.0,
+      "delta_l1": 47.67887052379772,
+      "delta_l2": 0.07504146747293888,
+      "stressed_gain": 489.4921760174587,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 570.0,
+      "delta_l1": 47.72809569932692,
+      "delta_l2": 0.07504146747293888,
+      "stressed_gain": 474.39372566640026,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 570.0,
+      "delta_l1": 47.72809569932692,
+      "delta_l2": 0.07504146747293888,
+      "stressed_gain": 474.39372566640026,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "six_to_one"
+   },
+   "low_loss": {
+    "source": "first",
+    "kg": 279.8150327591249,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 300.0,
+    "provisional": true,
+    "seconds": [
+     1865.0,
+     1835.0
+    ],
+    "eligibility": [
+     {
+      "shaft_torque_Nm": -1.6758013992904637
+     },
+     {
+      "shaft_torque_Nm": -2.4194037413018563
+     }
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED"
+     },
+     "envelope": {
+      "status": "REJECTED"
+     },
+     "both": {
+      "status": "REJECTED"
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "low_loss"
+   }
+  },
+  "retest": {
+   "wide60": {
+    "source": "retest",
+    "kg": 279.9099357301513,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 155.0,
+    "provisional": true,
+    "seconds": [
+     1710.0,
+     1690.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 675.0,
+      "delta_l1": 47.30444847512719,
+      "delta_l2": 0.06952563547507296,
+      "stressed_gain": 580.2520517787955,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 665.0,
+      "delta_l1": 47.34329521545613,
+      "delta_l2": 0.06952563547507296,
+      "stressed_gain": 570.1743582981376,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 665.0,
+      "delta_l1": 47.34329521545613,
+      "delta_l2": 0.06952563547507296,
+      "stressed_gain": 570.1743582981376,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "SHORTLIST",
+    "key": "wide60"
+   },
+   "shorter": {
+    "source": "retest",
+    "kg": 279.64728417066834,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 140.0,
+    "provisional": true,
+    "seconds": [
+     1700.0,
+     1675.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 665.0,
+      "delta_l1": 47.54816206532435,
+      "delta_l2": 0.068065241423544,
+      "stressed_gain": 569.7675453865043,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 650.0,
+      "delta_l1": 47.59257147176425,
+      "delta_l2": 0.068065241423544,
+      "stressed_gain": 554.6787265736244,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 650.0,
+      "delta_l1": 47.59257147176425,
+      "delta_l2": 0.068065241423544,
+      "stressed_gain": 554.6787265736244,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "shorter"
+   },
+   "speed_loss": {
+    "source": "retest",
+    "kg": 276.29096817999965,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -5.0,
+    "provisional": true,
+    "seconds": [
+     1555.0,
+     1530.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 520.0,
+      "delta_l1": 48.331043179545865,
+      "delta_l2": 0.056130500642641926,
+      "stressed_gain": 423.225652639623,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 505.0,
+      "delta_l1": 48.366481575442585,
+      "delta_l2": 0.056130500642641926,
+      "stressed_gain": 408.15477584782957,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 505.0,
+      "delta_l1": 48.366481575442585,
+      "delta_l2": 0.056130500642641926,
+      "stressed_gain": 408.15477584782957,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "speed_loss"
+   }
+  },
+  "retained": {
+   "H_direct": {
+    "source": "retained",
+    "kg": 279.91025484094627,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -835.0,
+    "provisional": true,
+    "seconds": [
+     720.0,
+     700.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": -315.0,
+      "delta_l1": 0.0,
+      "delta_l2": 0.0,
+      "stressed_gain": -315.0,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": -325.0,
+      "delta_l1": 0.0,
+      "delta_l2": 0.0,
+      "stressed_gain": -325.0,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": -325.0,
+      "delta_l1": 0.0,
+      "delta_l2": 0.0,
+      "stressed_gain": -325.0,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "H_direct"
+   },
+   "H_moderate": {
+    "source": "retained",
+    "kg": 279.89584704816,
+    "incumbent": "H",
+    "status": "TRADEOFF",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -415.0,
+    "provisional": true,
+    "seconds": [
+     1135.0,
+     1120.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 100.0,
+      "delta_l1": 59.28264602609148,
+      "delta_l2": 0.1122084684565659,
+      "stressed_gain": -18.789708989096084,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 95.0,
+      "delta_l1": 59.33550524140479,
+      "delta_l2": 0.1122084684565659,
+      "stressed_gain": -23.895427419722704,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 95.0,
+      "delta_l1": 59.33550524140479,
+      "delta_l2": 0.1122084684565659,
+      "stressed_gain": -23.895427419722704,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "H_moderate"
+   },
+   "H_high": {
+    "source": "retained",
+    "kg": 279.9931674680956,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -330.0,
+    "provisional": true,
+    "seconds": [
+     1215.0,
+     1205.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 180.0,
+      "delta_l1": 58.170498625245465,
+      "delta_l2": 0.07832430002416403,
+      "stressed_gain": 63.502354149460736,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 180.0,
+      "delta_l1": 58.20679379674503,
+      "delta_l2": 0.07832430002416403,
+      "stressed_gain": 63.42976380646161,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 180.0,
+      "delta_l1": 58.20679379674503,
+      "delta_l2": 0.07832430002416403,
+      "stressed_gain": 63.42976380646161,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "H_high"
+   },
+   "H_stock_frame": {
+    "source": "retained",
+    "kg": 279.91084091324007,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -330.0,
+    "provisional": true,
+    "seconds": [
+     1215.0,
+     1205.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 180.0,
+      "delta_l1": 57.58232316998557,
+      "delta_l2": 0.08208980467147592,
+      "stressed_gain": 64.6711740506859,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 180.0,
+      "delta_l1": 57.620994071744086,
+      "delta_l2": 0.08208980467147592,
+      "stressed_gain": 64.59383224716888,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 180.0,
+      "delta_l1": 57.620994071744086,
+      "delta_l2": 0.08208980467147592,
+      "stressed_gain": 64.59383224716888,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "H_stock_frame"
+   },
+   "H_slack": {
+    "source": "retained",
+    "kg": 278.9505343830886,
+    "incumbent": "H",
+    "status": "TRADEOFF",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -390.0,
+    "provisional": true,
+    "seconds": [
+     1175.0,
+     1145.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 140.0,
+      "delta_l1": 54.544625905608996,
+      "delta_l2": 0.06728070056574349,
+      "stressed_gain": 30.77618678765052,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 120.0,
+      "delta_l1": 54.61818592210155,
+      "delta_l2": 0.06728070056574349,
+      "stressed_gain": 10.629066754665402,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 120.0,
+      "delta_l1": 54.61818592210155,
+      "delta_l2": 0.06728070056574349,
+      "stressed_gain": 10.629066754665402,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "H_slack"
+   },
+   "medium_direct": {
+    "source": "retained",
+    "kg": 279.9097802027392,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -510.0,
+    "provisional": true,
+    "seconds": [
+     1040.0,
+     1025.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": 5.0,
+      "delta_l1": 0.0,
+      "delta_l2": 0.0,
+      "stressed_gain": 5.0,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": 0.0,
+      "delta_l1": 0.0,
+      "delta_l2": 0.0,
+      "stressed_gain": 0.0,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": 0.0,
+      "delta_l1": 0.0,
+      "delta_l2": 0.0,
+      "stressed_gain": 0.0,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "medium_direct"
+   },
+   "medium_moderate": {
+    "source": "retained",
+    "kg": 279.9573382223391,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -250.0,
+    "provisional": true,
+    "seconds": [
+     1310.0,
+     1285.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 275.0,
+      "delta_l1": 55.156998682098106,
+      "delta_l2": 0.10878032389639879,
+      "stressed_gain": 164.468441988011,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 260.0,
+      "delta_l1": 55.24276709821145,
+      "delta_l2": 0.10878032389639879,
+      "stressed_gain": 149.29690515578432,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 260.0,
+      "delta_l1": 55.24276709821145,
+      "delta_l2": 0.10878032389639879,
+      "stressed_gain": 149.29690515578432,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "medium_moderate"
+   },
+   "medium_high": {
+    "source": "retained",
+    "kg": 279.99328319254573,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -175.0,
+    "provisional": true,
+    "seconds": [
+     1385.0,
+     1360.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 350.0,
+      "delta_l1": 52.216118314827895,
+      "delta_l2": 0.07625014914618196,
+      "stressed_gain": 245.41526307205186,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 335.0,
+      "delta_l1": 52.27276474710916,
+      "delta_l2": 0.07625014914618196,
+      "stressed_gain": 230.30197020748932,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 335.0,
+      "delta_l1": 52.27276474710916,
+      "delta_l2": 0.07625014914618196,
+      "stressed_gain": 230.30197020748932,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "medium_high"
+   },
+   "medium_stock_frame": {
+    "source": "retained",
+    "kg": 279.7896609655039,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -175.0,
+    "provisional": true,
+    "seconds": [
+     1375.0,
+     1360.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 340.0,
+      "delta_l1": 55.21551532572759,
+      "delta_l2": 0.07904708665957755,
+      "stressed_gain": 229.41087517522567,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 335.0,
+      "delta_l1": 55.25321820225227,
+      "delta_l2": 0.07904708665957755,
+      "stressed_gain": 224.3354694221763,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 335.0,
+      "delta_l1": 55.25321820225227,
+      "delta_l2": 0.07904708665957755,
+      "stressed_gain": 224.3354694221763,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "medium_stock_frame"
+   },
+   "medium_slack": {
+    "source": "retained",
+    "kg": 278.9078584856327,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -225.0,
+    "provisional": true,
+    "seconds": [
+     1335.0,
+     1310.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 300.0,
+      "delta_l1": 51.70018787340033,
+      "delta_l2": 0.06739063654334576,
+      "stressed_gain": 196.46484298011265,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 285.0,
+      "delta_l1": 51.75025255093985,
+      "delta_l2": 0.06739063654334576,
+      "stressed_gain": 181.3647136250336,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 285.0,
+      "delta_l1": 51.75025255093985,
+      "delta_l2": 0.06739063654334576,
+      "stressed_gain": 181.3647136250336,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "medium_slack"
+   },
+   "optimized_direct": {
+    "source": "retained",
+    "kg": 279.85120490965227,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -105.0,
+    "provisional": true,
+    "seconds": [
+     1450.0,
+     1430.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 415.0,
+      "delta_l1": 0.0,
+      "delta_l2": 0.0,
+      "stressed_gain": 415.0,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 405.0,
+      "delta_l1": 0.0,
+      "delta_l2": 0.0,
+      "stressed_gain": 405.0,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 405.0,
+      "delta_l1": 0.0,
+      "delta_l2": 0.0,
+      "stressed_gain": 405.0,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "optimized_direct"
+   },
+   "optimized_moderate": {
+    "source": "retained",
+    "kg": 279.9817953379421,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 85.0,
+    "provisional": true,
+    "seconds": [
+     1645.0,
+     1620.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 610.0,
+      "delta_l1": 49.908177744756735,
+      "delta_l2": 0.10173786520174591,
+      "stressed_gain": 509.98016878008303,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 595.0,
+      "delta_l1": 49.9738571407616,
+      "delta_l2": 0.10173786520174591,
+      "stressed_gain": 494.8488099880733,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 595.0,
+      "delta_l1": 49.9738571407616,
+      "delta_l2": 0.10173786520174591,
+      "stressed_gain": 494.8488099880733,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "optimized_moderate"
+   },
+   "optimized_high": {
+    "source": "retained",
+    "kg": 279.95829036796465,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 160.0,
+    "provisional": true,
+    "seconds": [
+     1720.0,
+     1695.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 685.0,
+      "delta_l1": 47.54617582015166,
+      "delta_l2": 0.07085097930643676,
+      "stressed_gain": 589.7659464010839,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 670.0,
+      "delta_l1": 47.589126968291424,
+      "delta_l2": 0.07085097930643676,
+      "stressed_gain": 574.6800441048043,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 670.0,
+      "delta_l1": 47.589126968291424,
+      "delta_l2": 0.07085097930643676,
+      "stressed_gain": 574.6800441048043,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "SHORTLIST",
+    "key": "optimized_high"
+   },
+   "optimized_stock_frame": {
+    "source": "retained",
+    "kg": 279.45429634534906,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 140.0,
+    "provisional": true,
+    "seconds": [
+     1695.0,
+     1675.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 660.0,
+      "delta_l1": 49.191729601949966,
+      "delta_l2": 0.07602766943013108,
+      "stressed_gain": 561.4644854572398,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 650.0,
+      "delta_l1": 49.23062045963385,
+      "delta_l2": 0.07602766943013108,
+      "stressed_gain": 551.386703741872,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 650.0,
+      "delta_l1": 49.23062045963385,
+      "delta_l2": 0.07602766943013108,
+      "stressed_gain": 551.386703741872,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "optimized_stock_frame"
+   },
+   "optimized_slack": {
+    "source": "retained",
+    "kg": 278.9291597935105,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 105.0,
+    "provisional": true,
+    "seconds": [
+     1665.0,
+     1640.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 630.0,
+      "delta_l1": 47.0180015296501,
+      "delta_l2": 0.062491930093086456,
+      "stressed_gain": 535.8390130805136,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 615.0,
+      "delta_l1": 47.055933134828614,
+      "delta_l2": 0.062491930093086456,
+      "stressed_gain": 520.7631498701566,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 615.0,
+      "delta_l1": 47.055933134828614,
+      "delta_l2": 0.062491930093086456,
+      "stressed_gain": 520.7631498701566,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "optimized_slack"
+   },
+   "priced": {
+    "source": "retained",
+    "kg": 279.9999817533559,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 160.0,
+    "provisional": true,
+    "seconds": [
+     1720.0,
+     1695.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 685.0,
+      "delta_l1": 47.07000060454778,
+      "delta_l2": 0.07440744386211358,
+      "stressed_gain": 590.7111839031802,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 670.0,
+      "delta_l1": 47.115837188177736,
+      "delta_l2": 0.07440744386211358,
+      "stressed_gain": 575.6195107359202,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 670.0,
+      "delta_l1": 47.115837188177736,
+      "delta_l2": 0.07440744386211358,
+      "stressed_gain": 575.6195107359202,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "SHORTLIST",
+    "key": "priced"
+   },
+   "robust17": {
+    "source": "retained",
+    "kg": 278.8704385532382,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 105.0,
+    "provisional": true,
+    "seconds": [
+     1660.0,
+     1640.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 625.0,
+      "delta_l1": 46.899232881860186,
+      "delta_l2": 0.062435332333247176,
+      "stressed_gain": 531.0766635716132,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 615.0,
+      "delta_l1": 46.93411798756152,
+      "delta_l2": 0.062435332333247176,
+      "stressed_gain": 521.0068933602105,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 615.0,
+      "delta_l1": 46.93411798756152,
+      "delta_l2": 0.062435332333247176,
+      "stressed_gain": 521.0068933602105,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "robust17"
+   },
+   "loss17": {
+    "source": "retained",
+    "kg": 279.9999817533559,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 290.0,
+    "provisional": true,
+    "seconds": [
+     1850.0,
+     1825.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 815.0,
+      "delta_l1": 76.69394875955507,
+      "delta_l2": 0.15899026466263586,
+      "stressed_gain": 661.2941219515646,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 800.0,
+      "delta_l1": 76.7527136103627,
+      "delta_l2": 0.15899026466263586,
+      "stressed_gain": 646.1765922499493,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 800.0,
+      "delta_l1": 76.7527136103627,
+      "delta_l2": 0.15899026466263586,
+      "stressed_gain": 646.1765922499493,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "SHORTLIST",
+    "key": "loss17"
+   },
+   "loss_slack": {
+    "source": "retained",
+    "kg": 278.9187931910516,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 235.0,
+    "provisional": true,
+    "seconds": [
+     1795.0,
+     1770.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 760.0,
+      "delta_l1": 77.07582991146079,
+      "delta_l2": 0.13618443342531503,
+      "stressed_gain": 605.5759713102278,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 745.0,
+      "delta_l1": 77.1253643949497,
+      "delta_l2": 0.13618443342531503,
+      "stressed_gain": 590.47690234325,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 745.0,
+      "delta_l1": 77.1253643949497,
+      "delta_l2": 0.13618443342531503,
+      "stressed_gain": 590.47690234325,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "SHORTLIST",
+    "key": "loss_slack"
+   },
+   "highest_cut": {
+    "source": "retained",
+    "kg": 279.42182635979225,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -340.0,
+    "provisional": true,
+    "seconds": [
+     1220.0,
+     1195.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 185.0,
+      "delta_l1": 45.82165343798787,
+      "delta_l2": 0.08340871607709949,
+      "stressed_gain": 93.18987569187006,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 170.0,
+      "delta_l1": 45.87949210702217,
+      "delta_l2": 0.08340871607709949,
+      "stressed_gain": 78.07419835380145,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 170.0,
+      "delta_l1": 45.87949210702217,
+      "delta_l2": 0.08340871607709949,
+      "stressed_gain": 78.07419835380145,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "highest_cut"
+   },
+   "slack_5": {
+    "source": "retained",
+    "kg": 278.80936101292326,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 30.0,
+    "provisional": true,
+    "seconds": [
+     1585.0,
+     1565.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 550.0,
+      "delta_l1": 48.532112472802424,
+      "delta_l2": 0.08694472094299249,
+      "stressed_gain": 452.76188561250916,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 540.0,
+      "delta_l1": 48.58044183623053,
+      "delta_l2": 0.08694472094299249,
+      "stressed_gain": 442.66522688565294,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 540.0,
+      "delta_l1": 48.58044183623053,
+      "delta_l2": 0.08694472094299249,
+      "stressed_gain": 442.66522688565294,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "slack_5"
+   },
+   "ratio_5": {
+    "source": "retained",
+    "kg": 279.8240731664589,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 80.0,
+    "provisional": true,
+    "seconds": [
+     1635.0,
+     1615.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 600.0,
+      "delta_l1": 49.3628507045178,
+      "delta_l2": 0.09558554921471686,
+      "stressed_gain": 501.08312749253497,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 590.0,
+      "delta_l1": 49.420236001438475,
+      "delta_l2": 0.09558554921471686,
+      "stressed_gain": 490.9683568986936,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 590.0,
+      "delta_l1": 49.420236001438475,
+      "delta_l2": 0.09558554921471686,
+      "stressed_gain": 490.9683568986936,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "ratio_5"
+   },
+   "slack_6": {
+    "source": "retained",
+    "kg": 278.88769516743184,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 65.0,
+    "provisional": true,
+    "seconds": [
+     1620.0,
+     1600.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 585.0,
+      "delta_l1": 47.36854811339025,
+      "delta_l2": 0.07886203422586756,
+      "stressed_gain": 490.10517970476775,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 575.0,
+      "delta_l1": 47.413122671339934,
+      "delta_l2": 0.07886203422586756,
+      "stressed_gain": 480.0160305888684,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 575.0,
+      "delta_l1": 47.413122671339934,
+      "delta_l2": 0.07886203422586756,
+      "stressed_gain": 480.0160305888684,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "slack_6"
+   },
+   "ratio_6": {
+    "source": "retained",
+    "kg": 279.9106221246769,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 120.0,
+    "provisional": true,
+    "seconds": [
+     1680.0,
+     1655.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 645.0,
+      "delta_l1": 49.1824189277632,
+      "delta_l2": 0.08875280917832769,
+      "stressed_gain": 546.4576565261169,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 630.0,
+      "delta_l1": 49.239715499585394,
+      "delta_l2": 0.08875280917832769,
+      "stressed_gain": 531.3430633824726,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 630.0,
+      "delta_l1": 49.239715499585394,
+      "delta_l2": 0.08875280917832769,
+      "stressed_gain": 531.3430633824726,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "ratio_6"
+   },
+   "slack_7": {
+    "source": "retained",
+    "kg": 278.8672888273711,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 90.0,
+    "provisional": true,
+    "seconds": [
+     1645.0,
+     1625.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 610.0,
+      "delta_l1": 47.769565163517655,
+      "delta_l2": 0.06740171980241316,
+      "stressed_gain": 514.3260662333598,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 600.0,
+      "delta_l1": 47.81003014735258,
+      "delta_l2": 0.06740171980241316,
+      "stressed_gain": 504.24513626569,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 600.0,
+      "delta_l1": 47.81003014735258,
+      "delta_l2": 0.06740171980241316,
+      "stressed_gain": 504.24513626569,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "slack_7"
+   },
+   "ratio_7": {
+    "source": "retained",
+    "kg": 279.9879549051074,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 145.0,
+    "provisional": true,
+    "seconds": [
+     1705.0,
+     1680.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 670.0,
+      "delta_l1": 47.7041864074502,
+      "delta_l2": 0.07868574153921061,
+      "stressed_gain": 574.4342557020212,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 655.0,
+      "delta_l1": 47.75220902302844,
+      "delta_l2": 0.07868574153921061,
+      "stressed_gain": 559.3382104708647,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 655.0,
+      "delta_l1": 47.75220902302844,
+      "delta_l2": 0.07868574153921061,
+      "stressed_gain": 559.3382104708647,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "ratio_7"
+   },
+   "slack_8": {
+    "source": "retained",
+    "kg": 278.965527916129,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 110.0,
+    "provisional": true,
+    "seconds": [
+     1665.0,
+     1645.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 630.0,
+      "delta_l1": 49.24427499104363,
+      "delta_l2": 0.06551675356711442,
+      "stressed_gain": 531.3804165107786,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 620.0,
+      "delta_l1": 49.27731152698154,
+      "delta_l2": 0.06551675356711442,
+      "stressed_gain": 521.3143434389027,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 620.0,
+      "delta_l1": 49.27731152698154,
+      "delta_l2": 0.06551675356711442,
+      "stressed_gain": 521.3143434389027,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "slack_8"
+   },
+   "ratio_8": {
+    "source": "retained",
+    "kg": 279.9686569704236,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 160.0,
+    "provisional": true,
+    "seconds": [
+     1720.0,
+     1695.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 685.0,
+      "delta_l1": 47.413746511674,
+      "delta_l2": 0.06946986810398822,
+      "stressed_gain": 590.033567240444,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 670.0,
+      "delta_l1": 47.45591361396702,
+      "delta_l2": 0.06946986810398822,
+      "stressed_gain": 574.949233035858,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 670.0,
+      "delta_l1": 47.45591361396702,
+      "delta_l2": 0.06946986810398822,
+      "stressed_gain": 574.949233035858,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "SHORTLIST",
+    "key": "ratio_8"
+   },
+   "string_101": {
+    "source": "retained",
+    "kg": 279.2386470425436,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 100.0,
+    "provisional": true,
+    "seconds": [
+     1660.0,
+     1635.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 625.0,
+      "delta_l1": 46.25041875566905,
+      "delta_l2": 0.07493786465535086,
+      "stressed_gain": 532.3492867593512,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 610.0,
+      "delta_l1": 46.29373841197716,
+      "delta_l2": 0.07493786465535086,
+      "stressed_gain": 517.262647446735,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 610.0,
+      "delta_l1": 46.29373841197716,
+      "delta_l2": 0.07493786465535086,
+      "stressed_gain": 517.262647446735,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "string_101"
+   },
+   "string_103": {
+    "source": "retained",
+    "kg": 279.45233792724963,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 135.0,
+    "provisional": true,
+    "seconds": [
+     1690.0,
+     1670.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 655.0,
+      "delta_l1": 46.645749343640354,
+      "delta_l2": 0.0730470707672461,
+      "stressed_gain": 561.5624071711848,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 645.0,
+      "delta_l1": 46.687439362398365,
+      "delta_l2": 0.0730470707672461,
+      "stressed_gain": 551.4790271336688,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 645.0,
+      "delta_l1": 46.687439362398365,
+      "delta_l2": 0.0730470707672461,
+      "stressed_gain": 551.4790271336688,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "string_103"
+   },
+   "string_104": {
+    "source": "retained",
+    "kg": 279.9475750990466,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 155.0,
+    "provisional": true,
+    "seconds": [
+     1715.0,
+     1690.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 680.0,
+      "delta_l1": 47.49428451535922,
+      "delta_l2": 0.07413864884300443,
+      "stressed_gain": 584.8631536715956,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 665.0,
+      "delta_l1": 47.54308848898492,
+      "delta_l2": 0.07413864884300443,
+      "stressed_gain": 569.7655457243442,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 665.0,
+      "delta_l1": 47.54308848898492,
+      "delta_l2": 0.07413864884300443,
+      "stressed_gain": 569.7655457243442,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "SHORTLIST",
+    "key": "string_104"
+   },
+   "string_105": {
+    "source": "retained",
+    "kg": 279.7572231968963,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 155.0,
+    "provisional": true,
+    "seconds": [
+     1715.0,
+     1690.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 680.0,
+      "delta_l1": 47.731348285618225,
+      "delta_l2": 0.07080830912824361,
+      "stressed_gain": 584.3956868105071,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 665.0,
+      "delta_l1": 47.774086416435296,
+      "delta_l2": 0.07080830912824361,
+      "stressed_gain": 569.3102105488729,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 665.0,
+      "delta_l1": 47.774086416435296,
+      "delta_l2": 0.07080830912824361,
+      "stressed_gain": 569.3102105488729,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "SHORTLIST",
+    "key": "string_105"
+   }
+  },
+  "local": {
+   "straight_103": {
+    "source": "local",
+    "kg": 278.5159751602712,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -15.0,
+    "provisional": true,
+    "seconds": [
+     1585.0,
+     1520.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 550.0,
+      "delta_l1": 54.73649355696264,
+      "delta_l2": 0.07955719732524812,
+      "stressed_gain": 440.3678984914242,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 495.0,
+      "delta_l1": 54.96154248348812,
+      "delta_l2": 0.07955719732524812,
+      "stressed_gain": 384.91780063837325,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 495.0,
+      "delta_l1": 54.96154248348812,
+      "delta_l2": 0.07955719732524812,
+      "stressed_gain": 384.91780063837325,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "straight_103"
+   },
+   "straight_104": {
+    "source": "local",
+    "kg": 279.21172374872776,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 10.0,
+    "provisional": true,
+    "seconds": [
+     1610.0,
+     1545.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 575.0,
+      "delta_l1": 54.73649355696264,
+      "delta_l2": 0.07955719732524812,
+      "stressed_gain": 465.3678984914242,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 520.0,
+      "delta_l1": 54.96154248348812,
+      "delta_l2": 0.07955719732524812,
+      "stressed_gain": 409.91780063837325,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 520.0,
+      "delta_l1": 54.96154248348812,
+      "delta_l2": 0.07955719732524812,
+      "stressed_gain": 409.91780063837325,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "straight_104"
+   },
+   "straight_105": {
+    "source": "local",
+    "kg": 279.9074723371843,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 35.0,
+    "provisional": true,
+    "seconds": [
+     1635.0,
+     1570.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 600.0,
+      "delta_l1": 54.73649355696264,
+      "delta_l2": 0.07955719732524812,
+      "stressed_gain": 490.3678984914242,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 545.0,
+      "delta_l1": 54.96154248348812,
+      "delta_l2": 0.07955719732524812,
+      "stressed_gain": 434.91780063837325,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 545.0,
+      "delta_l1": 54.96154248348812,
+      "delta_l2": 0.07955719732524812,
+      "stressed_gain": 434.91780063837325,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "straight_105"
+   },
+   "thin_104": {
+    "source": "local",
+    "kg": 280.01551820096694,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 80.0,
+    "provisional": true,
+    "seconds": [
+     1670.0,
+     1615.0
+    ],
+    "eligibility": [
+     {
+      "gross_kg": -0.015518200966937457
+     },
+     {
+      "gross_kg": -0.015518200966937457,
+      "shaft_torque_Nm": -0.050009142492044134
+     }
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED"
+     },
+     "envelope": {
+      "status": "REJECTED"
+     },
+     "both": {
+      "status": "REJECTED"
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "thin_104"
+   },
+   "offset_103": {
+    "source": "local",
+    "kg": 279.67176961251033,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 50.0,
+    "provisional": true,
+    "seconds": [
+     1640.0,
+     1585.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 605.0,
+      "delta_l1": 51.4182060629995,
+      "delta_l2": 0.07488724966904875,
+      "stressed_gain": 502.0138133746629,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 560.0,
+      "delta_l1": 51.63365086845661,
+      "delta_l2": 0.07488724966904875,
+      "stressed_gain": 456.5829237637487,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 560.0,
+      "delta_l1": 51.63365086845661,
+      "delta_l2": 0.07488724966904875,
+      "stressed_gain": 456.5829237637487,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "offset_103"
+   },
+   "center_102": {
+    "source": "local",
+    "kg": 278.93532271919264,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 15.0,
+    "provisional": true,
+    "seconds": [
+     1615.0,
+     1550.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 580.0,
+      "delta_l1": 51.77783950310833,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 476.29475902530675,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 525.0,
+      "delta_l1": 51.988255856779936,
+      "delta_l2": 0.07478098423828954,
+      "stressed_gain": 420.87392631796354,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 525.0,
+      "delta_l1": 51.988255856779936,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 420.87392631796354,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "center_102"
+   },
+   "swept_102": {
+    "source": "local",
+    "kg": 278.7785805467057,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 20.0,
+    "provisional": true,
+    "seconds": [
+     1610.0,
+     1555.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 575.0,
+      "delta_l1": 51.11449991685653,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 472.62435565501545,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 530.0,
+      "delta_l1": 51.32830252128541,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 427.1967504461577,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 530.0,
+      "delta_l1": 51.32830252128541,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 427.1967504461577,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_102"
+   },
+   "center_103": {
+    "source": "local",
+    "kg": 279.76499883764916,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 40.0,
+    "provisional": true,
+    "seconds": [
+     1635.0,
+     1575.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 600.0,
+      "delta_l1": 51.77783950310833,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 496.29475902530675,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 550.0,
+      "delta_l1": 51.988255856779936,
+      "delta_l2": 0.07478098423828954,
+      "stressed_gain": 445.87392631796354,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 550.0,
+      "delta_l1": 51.988255856779936,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 445.87392631796354,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "center_103"
+   },
+   "swept_103": {
+    "source": "local",
+    "kg": 279.60825666516223,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 45.0,
+    "provisional": true,
+    "seconds": [
+     1635.0,
+     1580.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 600.0,
+      "delta_l1": 51.11449991685653,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 497.62435565501545,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 555.0,
+      "delta_l1": 51.32830252128541,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 452.1967504461577,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 555.0,
+      "delta_l1": 51.32830252128541,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 452.1967504461577,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "swept_103"
+   },
+   "seven": {
+    "source": "local",
+    "kg": 280.06507608194266,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 45.0,
+    "provisional": true,
+    "seconds": [
+     1635.0,
+     1580.0
+    ],
+    "eligibility": [
+     {
+      "gross_kg": -0.06507608194266368
+     },
+     {
+      "gross_kg": -0.06507608194266368
+     }
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED"
+     },
+     "envelope": {
+      "status": "REJECTED"
+     },
+     "both": {
+      "status": "REJECTED"
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "seven"
+   },
+   "control_104": {
+    "source": "local",
+    "kg": 279.6089053848237,
+    "incumbent": "H",
+    "status": "TRADEOFF",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -380.0,
+    "provisional": true,
+    "seconds": [
+     1230.0,
+     1155.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 195.0,
+      "delta_l1": 60.29663376241365,
+      "delta_l2": 0.08322685836358615,
+      "stressed_gain": 74.24027875844554,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 130.0,
+      "delta_l1": 60.54316541654816,
+      "delta_l2": 0.08322685836358619,
+      "stressed_gain": 8.747215450176503,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 130.0,
+      "delta_l1": 60.54316541654816,
+      "delta_l2": 0.08322685836358619,
+      "stressed_gain": 8.747215450176503,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "control_104"
+   },
+   "swept_low": {
+    "source": "local",
+    "kg": 279.60825666516223,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 175.0,
+    "provisional": true,
+    "seconds": [
+     1765.0,
+     1710.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 730.0,
+      "delta_l1": 83.57565602245573,
+      "delta_l2": 0.1566714864011471,
+      "stressed_gain": 562.5353449822862,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 685.0,
+      "delta_l1": 83.90887945720947,
+      "delta_l2": 0.1566714864011471,
+      "stressed_gain": 516.8688981127788,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 685.0,
+      "delta_l1": 83.90887945720947,
+      "delta_l2": 0.1566714864011471,
+      "stressed_gain": 516.8688981127788,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "swept_low"
+   },
+   "offset_low": {
+    "source": "local",
+    "kg": 279.67176961251033,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 180.0,
+    "provisional": true,
+    "seconds": [
+     1775.0,
+     1715.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 740.0,
+      "delta_l1": 84.06210140710363,
+      "delta_l2": 0.1600154907458307,
+      "stressed_gain": 571.5557662043011,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 690.0,
+      "delta_l1": 84.39716327975103,
+      "delta_l2": 0.1600154907458306,
+      "stressed_gain": 520.8856424590062,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 690.0,
+      "delta_l1": 84.39716327975103,
+      "delta_l2": 0.1600154907458307,
+      "stressed_gain": 520.8856424590062,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "offset_low"
+   }
+  },
+  "trimmed": {
+   "straight_104_neutral": {
+    "source": "trimmed",
+    "kg": 279.21172374872776,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -330.0,
+    "provisional": true,
+    "seconds": [
+     1425.0,
+     1205.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 390.0,
+      "delta_l1": 60.76431605733152,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": 268.31225349068643,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 180.0,
+      "delta_l1": 62.649470424631225,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": 54.541944756087055,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 180.0,
+      "delta_l1": 62.649470424631225,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": 54.541944756087055,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "straight_104_neutral"
+   },
+   "straight_104_debit": {
+    "source": "trimmed",
+    "kg": 279.21172374872776,
+    "incumbent": "H",
+    "status": "TRADEOFF",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -460.0,
+    "provisional": false,
+    "seconds": [
+     1285.0,
+     1075.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 250.0,
+      "delta_l1": 62.100567848607824,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": 125.63974990813387,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 50.0,
+      "delta_l1": 64.1084099723686,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": -78.3759343393877,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 50.0,
+      "delta_l1": 64.1084099723686,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": -78.3759343393877,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "straight_104_debit"
+   },
+   "straight_105_neutral": {
+    "source": "trimmed",
+    "kg": 279.9074723371843,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -310.0,
+    "provisional": true,
+    "seconds": [
+     1450.0,
+     1225.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 415.0,
+      "delta_l1": 60.76431605733152,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": 293.31225349068643,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 200.0,
+      "delta_l1": 62.649470424631225,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": 74.54194475608705,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 200.0,
+      "delta_l1": 62.649470424631225,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": 74.54194475608705,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "straight_105_neutral"
+   },
+   "straight_105_debit": {
+    "source": "trimmed",
+    "kg": 279.9074723371843,
+    "incumbent": "H",
+    "status": "TRADEOFF",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -440.0,
+    "provisional": false,
+    "seconds": [
+     1310.0,
+     1095.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 275.0,
+      "delta_l1": 62.100567848607824,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": 150.63974990813387,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 70.0,
+      "delta_l1": 64.1084099723686,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": -58.37593433938769,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 70.0,
+      "delta_l1": 64.1084099723686,
+      "delta_l2": 0.07955719732524809,
+      "stressed_gain": -58.37593433938769,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "straight_105_debit"
+   },
+   "offset_103_neutral": {
+    "source": "trimmed",
+    "kg": 279.67176961251033,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -235.0,
+    "provisional": true,
+    "seconds": [
+     1510.0,
+     1300.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 475.0,
+      "delta_l1": 55.876325839301195,
+      "delta_l2": 0.07488724966904875,
+      "stressed_gain": 363.09757382205953,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 275.0,
+      "delta_l1": 57.620229155415124,
+      "delta_l2": 0.07488724966904872,
+      "stressed_gain": 159.60976718983167,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 275.0,
+      "delta_l1": 57.620229155415124,
+      "delta_l2": 0.07488724966904875,
+      "stressed_gain": 159.60976718983167,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "offset_103_neutral"
+   },
+   "offset_103_debit": {
+    "source": "trimmed",
+    "kg": 279.67176961251033,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -335.0,
+    "provisional": false,
+    "seconds": [
+     1400.0,
+     1200.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 365.0,
+      "delta_l1": 56.76082601645371,
+      "delta_l2": 0.07488724966904875,
+      "stressed_gain": 251.32857346775447,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 175.0,
+      "delta_l1": 58.57141062468341,
+      "delta_l2": 0.07488724966904875,
+      "stressed_gain": 57.70740425129508,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 175.0,
+      "delta_l1": 58.57141062468341,
+      "delta_l2": 0.07488724966904875,
+      "stressed_gain": 57.70740425129508,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "offset_103_debit"
+   },
+   "center_102_neutral": {
+    "source": "trimmed",
+    "kg": 278.93532271919264,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -140.0,
+    "provisional": true,
+    "seconds": [
+     1600.0,
+     1395.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 565.0,
+      "delta_l1": 53.008292001356544,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 458.8338540288103,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 370.0,
+      "delta_l1": 54.65292066442991,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 260.5445967026636,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 370.0,
+      "delta_l1": 54.65292066442991,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 260.5445967026636,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "center_102_neutral"
+   },
+   "center_102_debit": {
+    "source": "trimmed",
+    "kg": 278.93532271919264,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -150.0,
+    "provisional": false,
+    "seconds": [
+     1595.0,
+     1385.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 560.0,
+      "delta_l1": 53.06971422616082,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 453.7110095792018,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 360.0,
+      "delta_l1": 54.729431434879245,
+      "delta_l2": 0.07478098423828954,
+      "stressed_gain": 250.39157516176493,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 360.0,
+      "delta_l1": 54.729431434879245,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 250.39157516176493,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "center_102_debit"
+   },
+   "swept_102_neutral": {
+    "source": "trimmed",
+    "kg": 278.7785805467057,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -260.0,
+    "provisional": true,
+    "seconds": [
+     1480.0,
+     1275.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 445.0,
+      "delta_l1": 55.50684497853032,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 333.8396655316679,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 250.0,
+      "delta_l1": 57.24347891773391,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 135.3663976532607,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 250.0,
+      "delta_l1": 57.24347891773391,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 135.3663976532607,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_102_neutral"
+   },
+   "swept_102_debit": {
+    "source": "trimmed",
+    "kg": 278.7785805467057,
+    "incumbent": "H",
+    "status": "TRADEOFF",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -365.0,
+    "provisional": false,
+    "seconds": [
+     1375.0,
+     1170.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 340.0,
+      "delta_l1": 56.38074304720884,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 227.09186939431086,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 145.0,
+      "delta_l1": 58.21102953462943,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 28.431296419469668,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 145.0,
+      "delta_l1": 58.21102953462943,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 28.431296419469668,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_102_debit"
+   },
+   "center_103_neutral": {
+    "source": "trimmed",
+    "kg": 279.76499883764916,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -115.0,
+    "provisional": true,
+    "seconds": [
+     1620.0,
+     1420.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 585.0,
+      "delta_l1": 53.008292001356544,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 478.8338540288103,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 395.0,
+      "delta_l1": 54.65292066442991,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 285.5445967026636,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 395.0,
+      "delta_l1": 54.65292066442991,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 285.5445967026636,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "center_103_neutral"
+   },
+   "center_103_debit": {
+    "source": "trimmed",
+    "kg": 279.76499883764916,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -125.0,
+    "provisional": false,
+    "seconds": [
+     1620.0,
+     1410.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 585.0,
+      "delta_l1": 53.06971422616082,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 478.7110095792018,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 385.0,
+      "delta_l1": 54.729431434879245,
+      "delta_l2": 0.07478098423828954,
+      "stressed_gain": 275.39157516176493,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 385.0,
+      "delta_l1": 54.729431434879245,
+      "delta_l2": 0.07478098423828955,
+      "stressed_gain": 275.39157516176493,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "center_103_debit"
+   },
+   "swept_103_neutral": {
+    "source": "trimmed",
+    "kg": 279.60825666516223,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -240.0,
+    "provisional": true,
+    "seconds": [
+     1500.0,
+     1295.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 55.50684497853032,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 353.8396655316679,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 270.0,
+      "delta_l1": 57.24347891773391,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 155.3663976532607,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 270.0,
+      "delta_l1": 57.24347891773391,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 155.3663976532607,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_103_neutral"
+   },
+   "swept_103_debit": {
+    "source": "trimmed",
+    "kg": 279.60825666516223,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -340.0,
+    "provisional": false,
+    "seconds": [
+     1395.0,
+     1195.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 360.0,
+      "delta_l1": 56.38074304720884,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 247.09186939431086,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 170.0,
+      "delta_l1": 58.21102953462943,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 53.43129641946967,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 170.0,
+      "delta_l1": 58.21102953462943,
+      "delta_l2": 0.07332225563573687,
+      "stressed_gain": 53.43129641946967,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_103_debit"
+   },
+   "control_104_neutral": {
+    "source": "trimmed",
+    "kg": 279.6089053848237,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -625.0,
+    "provisional": true,
+    "seconds": [
+     1085.0,
+     910.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "TRADEOFF",
+      "reason": "raw gain clears but regularization can change the decision",
+      "raw_gain": 50.0,
+      "delta_l1": 67.4272360151919,
+      "delta_l2": 0.0832268583635862,
+      "stressed_gain": -85.02092574711095,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": -115.0,
+      "delta_l1": 68.25478587494997,
+      "delta_l2": 0.08322685836358619,
+      "stressed_gain": -251.67602546662712,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "REJECTED",
+      "reason": "observed case regression beyond the cap",
+      "raw_gain": -115.0,
+      "delta_l1": 68.25478587494997,
+      "delta_l2": 0.0832268583635862,
+      "stressed_gain": -251.67602546662712,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "control_104_neutral"
+   },
+   "control_104_debit": {
+    "source": "trimmed",
+    "kg": 279.6089053848237,
+    "incumbent": "H",
+    "status": "REJECTED",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -735.0,
+    "provisional": false,
+    "seconds": [
+     935.0,
+     800.0
+    ],
+    "eligibility": [
+     {
+      "forward_support": -1.0,
+      "reaction_N": -55.009558639830686,
+      "forward_torque_Nm": -22.89701489963796
+     },
+     {
+      "forward_support": -1.0,
+      "reaction_N": -54.774950794144445,
+      "forward_torque_Nm": -24.32271663753354
+     }
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "REJECTED"
+     },
+     "envelope": {
+      "status": "REJECTED"
+     },
+     "both": {
+      "status": "REJECTED"
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "control_104_debit"
+   },
+   "swept_low_neutral": {
+    "source": "trimmed",
+    "kg": 279.60825666516223,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -130.0,
+    "provisional": true,
+    "seconds": [
+     1625.0,
+     1405.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 590.0,
+      "delta_l1": 90.93399329410053,
+      "delta_l2": 0.1566714864011471,
+      "stressed_gain": 407.8186704389966,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 380.0,
+      "delta_l1": 93.72003605783672,
+      "delta_l2": 0.1566714864011471,
+      "stressed_gain": 192.24658491152425,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 380.0,
+      "delta_l1": 93.72003605783672,
+      "delta_l2": 0.1566714864011471,
+      "stressed_gain": 192.24658491152425,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_low_neutral"
+   },
+   "swept_low_debit": {
+    "source": "trimmed",
+    "kg": 279.60825666516223,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -240.0,
+    "provisional": true,
+    "seconds": [
+     1515.0,
+     1295.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 480.0,
+      "delta_l1": 92.33498233982273,
+      "delta_l2": 0.1566714864011471,
+      "stressed_gain": 295.01669234755224,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 270.0,
+      "delta_l1": 95.26815739964144,
+      "delta_l2": 0.1566714864011471,
+      "stressed_gain": 79.15034222791483,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 270.0,
+      "delta_l1": 95.26815739964144,
+      "delta_l2": 0.1566714864011471,
+      "stressed_gain": 79.15034222791483,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_low_debit"
+   },
+   "offset_low_neutral": {
+    "source": "trimmed",
+    "kg": 279.67176961251033,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -120.0,
+    "provisional": true,
+    "seconds": [
+     1635.0,
+     1415.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 600.0,
+      "delta_l1": 91.53301319252031,
+      "delta_l2": 0.1600154907458306,
+      "stressed_gain": 416.61394263346773,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 390.0,
+      "delta_l1": 94.32938277975843,
+      "delta_l2": 0.1600154907458306,
+      "stressed_gain": 201.02120345899147,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 390.0,
+      "delta_l1": 94.32938277975843,
+      "delta_l2": 0.1600154907458306,
+      "stressed_gain": 201.02120345899147,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "offset_low_neutral"
+   },
+   "offset_low_debit": {
+    "source": "trimmed",
+    "kg": 279.67176961251033,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -235.0,
+    "provisional": true,
+    "seconds": [
+     1520.0,
+     1300.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 485.0,
+      "delta_l1": 92.95024331642207,
+      "delta_l2": 0.1600154907458306,
+      "stressed_gain": 298.7794823856642,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 275.0,
+      "delta_l1": 95.84957780367664,
+      "delta_l2": 0.1600154907458306,
+      "stressed_gain": 82.98081341115507,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 275.0,
+      "delta_l1": 95.84957780367664,
+      "delta_l2": 0.1600154907458306,
+      "stressed_gain": 82.98081341115507,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "offset_low_debit"
+   },
+   "offset_fx_neutral": {
+    "source": "trimmed",
+    "kg": 279.6759635792121,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -70.0,
+    "provisional": true,
+    "seconds": [
+     1585.0,
+     1465.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 550.0,
+      "delta_l1": 52.2455957796571,
+      "delta_l2": 0.07495245541036152,
+      "stressed_gain": 445.3589035298651,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 440.0,
+      "delta_l1": 53.593665069173525,
+      "delta_l2": 0.07495245541036157,
+      "stressed_gain": 332.66276495083224,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 440.0,
+      "delta_l1": 53.593665069173525,
+      "delta_l2": 0.07495245541036157,
+      "stressed_gain": 332.66276495083224,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "offset_fx_neutral"
+   },
+   "offset_fx_debit": {
+    "source": "trimmed",
+    "kg": 279.6759635792121,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -75.0,
+    "provisional": false,
+    "seconds": [
+     1580.0,
+     1460.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 545.0,
+      "delta_l1": 52.29073390583224,
+      "delta_l2": 0.07495245541036157,
+      "stressed_gain": 440.2686272775148,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 435.0,
+      "delta_l1": 53.64114331386305,
+      "delta_l2": 0.0749524554103616,
+      "stressed_gain": 327.5678084614532,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 435.0,
+      "delta_l1": 53.64114331386305,
+      "delta_l2": 0.0749524554103616,
+      "stressed_gain": 327.5678084614532,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "offset_fx_debit"
+   },
+   "swept_fx_neutral": {
+    "source": "trimmed",
+    "kg": 279.6187279217521,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -80.0,
+    "provisional": true,
+    "seconds": [
+     1575.0,
+     1455.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 540.0,
+      "delta_l1": 52.024861159357805,
+      "delta_l2": 0.07348448065397771,
+      "stressed_gain": 435.8033087199764,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 430.0,
+      "delta_l1": 53.309382748953034,
+      "delta_l2": 0.07348448065397767,
+      "stressed_gain": 323.234265540786,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 430.0,
+      "delta_l1": 53.309382748953034,
+      "delta_l2": 0.07348448065397771,
+      "stressed_gain": 323.234265540786,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_fx_neutral"
+   },
+   "swept_fx_debit": {
+    "source": "trimmed",
+    "kg": 279.6187279217521,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -85.0,
+    "provisional": false,
+    "seconds": [
+     1570.0,
+     1450.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 535.0,
+      "delta_l1": 52.07312017196098,
+      "delta_l2": 0.07348448065397767,
+      "stressed_gain": 430.70679069477006,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 425.0,
+      "delta_l1": 53.359318150694044,
+      "delta_l2": 0.07348448065397767,
+      "stressed_gain": 318.134394737304,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 425.0,
+      "delta_l1": 53.359318150694044,
+      "delta_l2": 0.07348448065397767,
+      "stressed_gain": 318.134394737304,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_fx_debit"
+   },
+   "center_fx_neutral": {
+    "source": "trimmed",
+    "kg": 279.78717143149163,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -95.0,
+    "provisional": true,
+    "seconds": [
+     1565.0,
+     1440.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 530.0,
+      "delta_l1": 52.7332479489139,
+      "delta_l2": 0.07512539750018941,
+      "stressed_gain": 424.3832533071718,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 415.0,
+      "delta_l1": 54.07850422575539,
+      "delta_l2": 0.07512539750018944,
+      "stressed_gain": 306.69274075348886,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 415.0,
+      "delta_l1": 54.07850422575539,
+      "delta_l2": 0.07512539750018944,
+      "stressed_gain": 306.69274075348886,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "center_fx_neutral"
+   },
+   "center_fx_debit": {
+    "source": "trimmed",
+    "kg": 279.78717143149163,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -95.0,
+    "provisional": false,
+    "seconds": [
+     1565.0,
+     1440.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 530.0,
+      "delta_l1": 52.770356920556154,
+      "delta_l2": 0.07512539750018941,
+      "stressed_gain": 424.30903536388735,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 415.0,
+      "delta_l1": 54.11594657196796,
+      "delta_l2": 0.07512539750018944,
+      "stressed_gain": 306.6178560610637,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 415.0,
+      "delta_l1": 54.11594657196796,
+      "delta_l2": 0.07512539750018944,
+      "stressed_gain": 306.6178560610637,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "center_fx_debit"
+   },
+   "offset_flat_neutral": {
+    "source": "trimmed",
+    "kg": 279.83256997650716,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -215.0,
+    "provisional": true,
+    "seconds": [
+     1555.0,
+     1320.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 520.0,
+      "delta_l1": 55.437505354794425,
+      "delta_l2": 0.07741210765057574,
+      "stressed_gain": 408.97016507511,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 295.0,
+      "delta_l1": 57.16426931253167,
+      "delta_l2": 0.07741210765057574,
+      "stressed_gain": 180.5166371596355,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 295.0,
+      "delta_l1": 57.16426931253167,
+      "delta_l2": 0.07741210765057574,
+      "stressed_gain": 180.5166371596355,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "offset_flat_neutral"
+   },
+   "offset_flat_debit": {
+    "source": "trimmed",
+    "kg": 279.83256997650716,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -290.0,
+    "provisional": false,
+    "seconds": [
+     1480.0,
+     1245.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 445.0,
+      "delta_l1": 56.05234949384939,
+      "delta_l2": 0.07741210765057574,
+      "stressed_gain": 332.74047679700004,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 220.0,
+      "delta_l1": 57.83612098388435,
+      "delta_l2": 0.07741210765057574,
+      "stressed_gain": 104.17293381693014,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 220.0,
+      "delta_l1": 57.83612098388435,
+      "delta_l2": 0.07741210765057574,
+      "stressed_gain": 104.17293381693014,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "offset_flat_debit"
+   },
+   "swept_flat_neutral": {
+    "source": "trimmed",
+    "kg": 279.7734755399763,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -225.0,
+    "provisional": true,
+    "seconds": [
+     1545.0,
+     1310.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 510.0,
+      "delta_l1": 55.15080450071347,
+      "delta_l2": 0.0759074263913234,
+      "stressed_gain": 399.5465761457904,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 285.0,
+      "delta_l1": 56.88332889971722,
+      "delta_l2": 0.07590742639132345,
+      "stressed_gain": 171.08152734778292,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 285.0,
+      "delta_l1": 56.88332889971722,
+      "delta_l2": 0.07590742639132345,
+      "stressed_gain": 171.08152734778292,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_flat_neutral"
+   },
+   "swept_flat_debit": {
+    "source": "trimmed",
+    "kg": 279.7734755399763,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -295.0,
+    "provisional": false,
+    "seconds": [
+     1475.0,
+     1240.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 440.0,
+      "delta_l1": 55.726733743729284,
+      "delta_l2": 0.07590742639132347,
+      "stressed_gain": 328.3947176597588,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 215.0,
+      "delta_l1": 57.49928314295732,
+      "delta_l2": 0.0759074263913234,
+      "stressed_gain": 99.84961886130272,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 215.0,
+      "delta_l1": 57.49928314295732,
+      "delta_l2": 0.07590742639132347,
+      "stressed_gain": 99.84961886130272,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "swept_flat_debit"
+   },
+   "center_flat_neutral": {
+    "source": "trimmed",
+    "kg": 279.9533631980985,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -140.0,
+    "provisional": true,
+    "seconds": [
+     1615.0,
+     1395.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 580.0,
+      "delta_l1": 53.615722049227635,
+      "delta_l2": 0.07773768530387995,
+      "stressed_gain": 472.613080530937,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 370.0,
+      "delta_l1": 55.271245498049716,
+      "delta_l2": 0.07773768530387998,
+      "stressed_gain": 259.3020336332928,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 370.0,
+      "delta_l1": 55.271245498049716,
+      "delta_l2": 0.07773768530387998,
+      "stressed_gain": 259.3020336332928,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "center_flat_neutral"
+   },
+   "center_flat_debit": {
+    "source": "trimmed",
+    "kg": 279.9533631980985,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -145.0,
+    "provisional": false,
+    "seconds": [
+     1615.0,
+     1390.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 580.0,
+      "delta_l1": 53.6492628705476,
+      "delta_l2": 0.07773768530387998,
+      "stressed_gain": 472.54599888829705,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 365.0,
+      "delta_l1": 55.30905222330302,
+      "delta_l2": 0.07773768530387995,
+      "stressed_gain": 254.2264201827862,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 365.0,
+      "delta_l1": 55.30905222330302,
+      "delta_l2": 0.07773768530387998,
+      "stressed_gain": 254.2264201827862,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "center_flat_debit"
+   },
+   "center_sd_neutral": {
+    "source": "trimmed",
+    "kg": 279.3075844049924,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -225.0,
+    "provisional": true,
+    "seconds": [
+     1570.0,
+     1310.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 535.0,
+      "delta_l1": 55.34815447005435,
+      "delta_l2": 0.08069194006692756,
+      "stressed_gain": 424.14230717975744,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 285.0,
+      "delta_l1": 56.85521506525228,
+      "delta_l2": 0.08069194006692756,
+      "stressed_gain": 171.12818598936158,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 285.0,
+      "delta_l1": 56.85521506525228,
+      "delta_l2": 0.08069194006692756,
+      "stressed_gain": 171.12818598936158,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "center_sd_neutral"
+   },
+   "center_sd_debit": {
+    "source": "trimmed",
+    "kg": 279.3075844049924,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -235.0,
+    "provisional": false,
+    "seconds": [
+     1565.0,
+     1300.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 530.0,
+      "delta_l1": 55.3930159993615,
+      "delta_l2": 0.0806919400669276,
+      "stressed_gain": 419.0525841211431,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 275.0,
+      "delta_l1": 56.89884444881659,
+      "delta_l2": 0.08069194006692756,
+      "stressed_gain": 161.04092722223297,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 275.0,
+      "delta_l1": 56.89884444881659,
+      "delta_l2": 0.0806919400669276,
+      "stressed_gain": 161.04092722223297,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "center_sd_debit"
+   }
+  },
+  "finalists": {
+   "balanced_neutral": {
+    "source": "finalists",
+    "kg": 279.5273842925436,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -45.0,
+    "provisional": true,
+    "seconds": [
+     1595.0,
+     1490.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 560.0,
+      "delta_l1": 51.67003207581571,
+      "delta_l2": 0.0726634577711022,
+      "stressed_gain": 456.5146089328264,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 52.903228640190534,
+      "delta_l2": 0.0726634577711022,
+      "stressed_gain": 359.04821580407673,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 52.903228640190534,
+      "delta_l2": 0.0726634577711022,
+      "stressed_gain": 359.04821580407673,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "balanced_neutral"
+   },
+   "balanced_debit": {
+    "source": "finalists",
+    "kg": 279.5273842925436,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -45.0,
+    "provisional": false,
+    "seconds": [
+     1595.0,
+     1490.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 560.0,
+      "delta_l1": 51.69865347990138,
+      "delta_l2": 0.0726634577711022,
+      "stressed_gain": 456.45736612465504,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 52.93177201823876,
+      "delta_l2": 0.07266345777110218,
+      "stressed_gain": 358.9911290479803,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 52.93177201823876,
+      "delta_l2": 0.0726634577711022,
+      "stressed_gain": 358.9911290479803,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "balanced_debit"
+   },
+   "extra_neutral": {
+    "source": "finalists",
+    "kg": 279.9591328810002,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -15.0,
+    "provisional": true,
+    "seconds": [
+     1625.0,
+     1520.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 590.0,
+      "delta_l1": 51.98541804523313,
+      "delta_l2": 0.07861742933495333,
+      "stressed_gain": 485.87192905086386,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 495.0,
+      "delta_l1": 53.22735776655684,
+      "delta_l2": 0.07861742933495332,
+      "stressed_gain": 388.3880496082164,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 495.0,
+      "delta_l1": 53.22735776655684,
+      "delta_l2": 0.07861742933495333,
+      "stressed_gain": 388.3880496082164,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "extra_neutral"
+   },
+   "extra_debit": {
+    "source": "finalists",
+    "kg": 279.9591328810002,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -20.0,
+    "provisional": false,
+    "seconds": [
+     1625.0,
+     1515.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 590.0,
+      "delta_l1": 52.01418717703879,
+      "delta_l2": 0.07861742933495332,
+      "stressed_gain": 485.8143907872525,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 490.0,
+      "delta_l1": 53.256068322461616,
+      "delta_l2": 0.0786174293349533,
+      "stressed_gain": 383.33062849640686,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 490.0,
+      "delta_l1": 53.256068322461616,
+      "delta_l2": 0.07861742933495332,
+      "stressed_gain": 383.33062849640686,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "extra_debit"
+   },
+   "light_neutral": {
+    "source": "finalists",
+    "kg": 278.6977081740871,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -70.0,
+    "provisional": true,
+    "seconds": [
+     1570.0,
+     1465.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 535.0,
+      "delta_l1": 51.67003207581571,
+      "delta_l2": 0.0726634577711022,
+      "stressed_gain": 431.5146089328264,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 440.0,
+      "delta_l1": 52.903228640190534,
+      "delta_l2": 0.0726634577711022,
+      "stressed_gain": 334.04821580407673,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 440.0,
+      "delta_l1": 52.903228640190534,
+      "delta_l2": 0.0726634577711022,
+      "stressed_gain": 334.04821580407673,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "light_neutral"
+   },
+   "light_debit": {
+    "source": "finalists",
+    "kg": 278.6977081740871,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -70.0,
+    "provisional": false,
+    "seconds": [
+     1570.0,
+     1465.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 535.0,
+      "delta_l1": 51.69865347990138,
+      "delta_l2": 0.0726634577711022,
+      "stressed_gain": 431.45736612465504,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 440.0,
+      "delta_l1": 52.93177201823876,
+      "delta_l2": 0.07266345777110218,
+      "stressed_gain": 333.9911290479803,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 440.0,
+      "delta_l1": 52.93177201823876,
+      "delta_l2": 0.0726634577711022,
+      "stressed_gain": 333.9911290479803,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "light_debit"
+   },
+   "seven_ratio_neutral": {
+    "source": "finalists",
+    "kg": 279.8073444087823,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -45.0,
+    "provisional": true,
+    "seconds": [
+     1595.0,
+     1490.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 560.0,
+      "delta_l1": 52.26418406040146,
+      "delta_l2": 0.08388007602258561,
+      "stressed_gain": 455.3038717271519,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 53.513851757155194,
+      "delta_l2": 0.08388007602258558,
+      "stressed_gain": 357.8045363336444,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 53.513851757155194,
+      "delta_l2": 0.08388007602258561,
+      "stressed_gain": 357.8045363336444,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "seven_ratio_neutral"
+   },
+   "seven_ratio_debit": {
+    "source": "finalists",
+    "kg": 279.8073444087823,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -45.0,
+    "provisional": false,
+    "seconds": [
+     1595.0,
+     1490.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 560.0,
+      "delta_l1": 52.29308376703233,
+      "delta_l2": 0.08388007602258561,
+      "stressed_gain": 455.2460723138902,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 53.542710079636194,
+      "delta_l2": 0.08388007602258558,
+      "stressed_gain": 357.7468196886824,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 53.542710079636194,
+      "delta_l2": 0.08388007602258561,
+      "stressed_gain": 357.7468196886824,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "seven_ratio_debit"
+   },
+   "mid_ratio_neutral": {
+    "source": "finalists",
+    "kg": 279.449769506417,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -40.0,
+    "provisional": true,
+    "seconds": [
+     1600.0,
+     1495.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 565.0,
+      "delta_l1": 52.200343336356475,
+      "delta_l2": 0.08267486750845408,
+      "stressed_gain": 460.4339635922701,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 470.0,
+      "delta_l1": 53.44824123507168,
+      "delta_l2": 0.08267486750845406,
+      "stressed_gain": 362.9381677948397,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 470.0,
+      "delta_l1": 53.44824123507168,
+      "delta_l2": 0.08267486750845408,
+      "stressed_gain": 362.9381677948397,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "mid_ratio_neutral"
+   },
+   "mid_ratio_debit": {
+    "source": "finalists",
+    "kg": 279.449769506417,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": -45.0,
+    "provisional": false,
+    "seconds": [
+     1600.0,
+     1490.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 565.0,
+      "delta_l1": 52.22921313980356,
+      "delta_l2": 0.08267486750845411,
+      "stressed_gain": 460.376223985376,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 53.477065717254,
+      "delta_l2": 0.08267486750845406,
+      "stressed_gain": 357.88051883047507,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 465.0,
+      "delta_l1": 53.477065717254,
+      "delta_l2": 0.08267486750845411,
+      "stressed_gain": 357.88051883047507,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "REJECTED",
+    "key": "mid_ratio_debit"
+   },
+   "balanced_hyp_neutral": {
+    "source": "finalists",
+    "kg": 279.5273842925436,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 80.0,
+    "provisional": true,
+    "seconds": [
+     1725.0,
+     1615.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 690.0,
+      "delta_l1": 84.5121116479597,
+      "delta_l2": 0.15526379865620132,
+      "stressed_gain": 520.6652491067682,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 590.0,
+      "delta_l1": 86.52639955020662,
+      "delta_l2": 0.15526379865620132,
+      "stressed_gain": 416.63667330227435,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 590.0,
+      "delta_l1": 86.52639955020662,
+      "delta_l2": 0.15526379865620132,
+      "stressed_gain": 416.63667330227435,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "balanced_hyp_neutral"
+   },
+   "balanced_hyp_debit": {
+    "source": "finalists",
+    "kg": 279.5273842925436,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 75.0,
+    "provisional": true,
+    "seconds": [
+     1725.0,
+     1610.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 690.0,
+      "delta_l1": 84.55912056556753,
+      "delta_l2": 0.15526379865620132,
+      "stressed_gain": 520.5712312715525,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 585.0,
+      "delta_l1": 86.57318712697635,
+      "delta_l2": 0.15526379865620132,
+      "stressed_gain": 411.5430981487349,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 585.0,
+      "delta_l1": 86.57318712697635,
+      "delta_l2": 0.15526379865620132,
+      "stressed_gain": 411.5430981487349,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "balanced_hyp_debit"
+   },
+   "extra_hyp_neutral": {
+    "source": "finalists",
+    "kg": 279.9591328810002,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 105.0,
+    "provisional": true,
+    "seconds": [
+     1755.0,
+     1640.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 720.0,
+      "delta_l1": 84.90627490522333,
+      "delta_l2": 0.16798596011742162,
+      "stressed_gain": 549.8514782693185,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 615.0,
+      "delta_l1": 86.93177198304573,
+      "delta_l2": 0.16798596011742167,
+      "stressed_gain": 440.8004841136737,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 615.0,
+      "delta_l1": 86.93177198304573,
+      "delta_l2": 0.16798596011742167,
+      "stressed_gain": 440.8004841136737,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "extra_hyp_neutral"
+   },
+   "extra_hyp_debit": {
+    "source": "finalists",
+    "kg": 279.9591328810002,
+    "incumbent": "H",
+    "status": "SHORTLIST",
+    "stretch_status": "INFEASIBLE_BASELINE",
+    "stretch_gap_s": 105.0,
+    "provisional": true,
+    "seconds": [
+     1755.0,
+     1640.0
+    ],
+    "eligibility": [
+     {},
+     {}
+    ],
+    "comparisons": {
+     "nominal": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 720.0,
+      "delta_l1": 84.95347321734394,
+      "delta_l2": 0.16798596011742162,
+      "stressed_gain": 549.7570816450773,
+      "uncertainty": 10.0,
+      "min_gain": 20.7
+     },
+     "envelope": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 615.0,
+      "delta_l1": 86.97877389040077,
+      "delta_l2": 0.16798596011742162,
+      "stressed_gain": 440.7064802989636,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     },
+     "both": {
+      "status": "SHORTLIST",
+      "reason": "confirm independently on untouched evidence",
+      "raw_gain": 615.0,
+      "delta_l1": 86.97877389040077,
+      "delta_l2": 0.16798596011742162,
+      "stressed_gain": 440.7064802989636,
+      "uncertainty": 10.0,
+      "min_gain": 20.5
+     }
+    },
+    "archived_status": "INCONCLUSIVE",
+    "key": "extra_hyp_debit"
+   }
+  }
+ },
+ "rated": {
+  "H": {
+   "vs_104": {
+    "nominal": {
+     "status": "REJECTED",
+     "reason": "observed case regression beyond the cap",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1620.0,
+     "after": 1035.0,
+     "raw_gain": -585.0,
+     "case_gains": {
+      "nominal/new": -625.0,
+      "nominal/worn": -565.0,
+      "nominal/hot day": -590.0,
+      "nominal/worn hot": -550.0,
+      "nominal/motor out": -600.0,
+      "nominal/pack out": -585.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 52.04996283260266,
+       "z_after": 0,
+       "delta_l1": -52.04996283260266,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785534,
+       "z_after": 0,
+       "delta_l1": 0.0,
+       "delta_l2": -0.07871943134556354
+      }
+     },
+     "delta_l1": -52.04996283260266,
+     "delta_l2": -0.07871943134556354,
+     "net_gain": -532.8713177360518,
+     "stressed_gain": -558.9356588680259,
+     "uncertainty": 10.0,
+     "min_gain": 32.4
+    },
+    "envelope": {
+     "status": "REJECTED",
+     "reason": "observed case regression beyond the cap",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1515.0,
+     "after": 1025.0,
+     "raw_gain": -490.0,
+     "case_gains": {
+      "envelope/new": -505.0,
+      "envelope/worn": -460.0,
+      "envelope/hot day": -495.0,
+      "envelope/worn hot": -460.0,
+      "envelope/motor out": -505.0,
+      "envelope/pack out": -490.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 53.29313978088352,
+       "z_after": 0,
+       "delta_l1": -53.29313978088352,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785523,
+       "z_after": 0,
+       "delta_l1": 0.0,
+       "delta_l2": -0.07871943134556349
+      }
+     },
+     "delta_l1": -53.29313978088352,
+     "delta_l2": -0.07871943134556349,
+     "net_gain": -436.6281407877709,
+     "stressed_gain": -463.31407039388546,
+     "uncertainty": 10.0,
+     "min_gain": 30.3
+    },
+    "both": {
+     "status": "REJECTED",
+     "reason": "observed case regression beyond the cap",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1515.0,
+     "after": 1025.0,
+     "raw_gain": -490.0,
+     "case_gains": {
+      "nominal/new": -625.0,
+      "nominal/worn": -565.0,
+      "nominal/hot day": -590.0,
+      "nominal/worn hot": -550.0,
+      "nominal/motor out": -600.0,
+      "nominal/pack out": -585.0,
+      "envelope/new": -505.0,
+      "envelope/worn": -460.0,
+      "envelope/hot day": -495.0,
+      "envelope/worn hot": -460.0,
+      "envelope/motor out": -505.0,
+      "envelope/pack out": -490.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 53.29313978088352,
+       "z_after": 0,
+       "delta_l1": -53.29313978088352,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785534,
+       "z_after": 0,
+       "delta_l1": 0.0,
+       "delta_l2": -0.07871943134556354
+      }
+     },
+     "delta_l1": -53.29313978088352,
+     "delta_l2": -0.07871943134556354,
+     "net_gain": -436.6281407877709,
+     "stressed_gain": -463.31407039388546,
+     "uncertainty": 10.0,
+     "min_gain": 30.3
+    }
+   },
+   "vs_H": {
+    "nominal": {
+     "status": "INCONCLUSIVE",
+     "reason": "case regression unresolved within uncertainty",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1035.0,
+     "after": 1035.0,
+     "raw_gain": 0.0,
+     "case_gains": {
+      "nominal/new": 0.0,
+      "nominal/worn": 0.0,
+      "nominal/hot day": 0.0,
+      "nominal/worn hot": 0.0,
+      "nominal/motor out": 0.0,
+      "nominal/pack out": 0.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 0,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      }
+     },
+     "delta_l1": 0.0,
+     "delta_l2": 0.0,
+     "net_gain": 0.0,
+     "stressed_gain": 0.0,
+     "uncertainty": 10.0,
+     "min_gain": 20.7
+    },
+    "envelope": {
+     "status": "INCONCLUSIVE",
+     "reason": "case regression unresolved within uncertainty",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1025.0,
+     "after": 1025.0,
+     "raw_gain": 0.0,
+     "case_gains": {
+      "envelope/new": 0.0,
+      "envelope/worn": 0.0,
+      "envelope/hot day": 0.0,
+      "envelope/worn hot": 0.0,
+      "envelope/motor out": 0.0,
+      "envelope/pack out": 0.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 0,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      }
+     },
+     "delta_l1": 0.0,
+     "delta_l2": 0.0,
+     "net_gain": 0.0,
+     "stressed_gain": 0.0,
+     "uncertainty": 10.0,
+     "min_gain": 20.5
+    },
+    "both": {
+     "status": "INCONCLUSIVE",
+     "reason": "case regression unresolved within uncertainty",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1025.0,
+     "after": 1025.0,
+     "raw_gain": 0.0,
+     "case_gains": {
+      "nominal/new": 0.0,
+      "nominal/worn": 0.0,
+      "nominal/hot day": 0.0,
+      "nominal/worn hot": 0.0,
+      "nominal/motor out": 0.0,
+      "nominal/pack out": 0.0,
+      "envelope/new": 0.0,
+      "envelope/worn": 0.0,
+      "envelope/hot day": 0.0,
+      "envelope/worn hot": 0.0,
+      "envelope/motor out": 0.0,
+      "envelope/pack out": 0.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 0,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      }
+     },
+     "delta_l1": 0.0,
+     "delta_l2": 0.0,
+     "net_gain": 0.0,
+     "stressed_gain": 0.0,
+     "uncertainty": 10.0,
+     "min_gain": 20.5
+    }
+   },
+   "stretch_gap_s": -510.0
+  },
+  "centered": {
+   "vs_104": {
+    "nominal": {
+     "status": "REJECTED",
+     "violations": [
+      "candidate/nominal/new/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/worn/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/hot day/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/worn hot/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/motor out/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/pack out/installed_kg=286.2345606024658 outside [0, 280]"
+     ]
+    },
+    "envelope": {
+     "status": "REJECTED",
+     "violations": [
+      "candidate/envelope/new/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/worn/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/hot day/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/worn hot/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/motor out/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/pack out/installed_kg=286.2345606024658 outside [0, 280]"
+     ]
+    },
+    "both": {
+     "status": "REJECTED",
+     "violations": [
+      "candidate/nominal/new/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/worn/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/hot day/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/worn hot/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/motor out/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/pack out/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/new/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/worn/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/hot day/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/worn hot/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/motor out/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/pack out/installed_kg=286.2345606024658 outside [0, 280]"
+     ]
+    }
+   },
+   "vs_H": {
+    "nominal": {
+     "status": "REJECTED",
+     "violations": [
+      "candidate/nominal/new/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/worn/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/hot day/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/worn hot/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/motor out/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/pack out/installed_kg=286.2345606024658 outside [0, 280]"
+     ]
+    },
+    "envelope": {
+     "status": "REJECTED",
+     "violations": [
+      "candidate/envelope/new/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/worn/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/hot day/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/worn hot/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/motor out/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/pack out/installed_kg=286.2345606024658 outside [0, 280]"
+     ]
+    },
+    "both": {
+     "status": "REJECTED",
+     "violations": [
+      "candidate/nominal/new/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/worn/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/hot day/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/worn hot/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/motor out/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/nominal/pack out/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/new/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/worn/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/hot day/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/worn hot/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/motor out/installed_kg=286.2345606024658 outside [0, 280]",
+      "candidate/envelope/pack out/installed_kg=286.2345606024658 outside [0, 280]"
+     ]
+    }
+   },
+   "stretch_gap_s": 0.0
+  },
+  "candidate": {
+   "vs_104": {
+    "nominal": {
+     "status": "INCONCLUSIVE",
+     "reason": "case regression unresolved within uncertainty",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1620.0,
+     "after": 1620.0,
+     "raw_gain": 0.0,
+     "case_gains": {
+      "nominal/new": 0.0,
+      "nominal/worn": 0.0,
+      "nominal/hot day": 0.0,
+      "nominal/worn hot": 0.0,
+      "nominal/motor out": 0.0,
+      "nominal/pack out": 0.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 52.04996283260266,
+       "z_after": 52.04996283260266,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785534,
+       "z_after": 0.28056983327785534,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      }
+     },
+     "delta_l1": 0.0,
+     "delta_l2": 0.0,
+     "net_gain": 0.0,
+     "stressed_gain": 0.0,
+     "uncertainty": 10.0,
+     "min_gain": 32.4
+    },
+    "envelope": {
+     "status": "INCONCLUSIVE",
+     "reason": "case regression unresolved within uncertainty",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1515.0,
+     "after": 1515.0,
+     "raw_gain": 0.0,
+     "case_gains": {
+      "envelope/new": 0.0,
+      "envelope/worn": 0.0,
+      "envelope/hot day": 0.0,
+      "envelope/worn hot": 0.0,
+      "envelope/motor out": 0.0,
+      "envelope/pack out": 0.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 53.29313978088352,
+       "z_after": 53.29313978088352,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785523,
+       "z_after": 0.28056983327785523,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      }
+     },
+     "delta_l1": 0.0,
+     "delta_l2": 0.0,
+     "net_gain": 0.0,
+     "stressed_gain": 0.0,
+     "uncertainty": 10.0,
+     "min_gain": 30.3
+    },
+    "both": {
+     "status": "INCONCLUSIVE",
+     "reason": "case regression unresolved within uncertainty",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1515.0,
+     "after": 1515.0,
+     "raw_gain": 0.0,
+     "case_gains": {
+      "nominal/new": 0.0,
+      "nominal/worn": 0.0,
+      "nominal/hot day": 0.0,
+      "nominal/worn hot": 0.0,
+      "nominal/motor out": 0.0,
+      "nominal/pack out": 0.0,
+      "envelope/new": 0.0,
+      "envelope/worn": 0.0,
+      "envelope/hot day": 0.0,
+      "envelope/worn hot": 0.0,
+      "envelope/motor out": 0.0,
+      "envelope/pack out": 0.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 53.29313978088352,
+       "z_after": 53.29313978088352,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785534,
+       "z_after": 0.28056983327785534,
+       "delta_l1": 0.0,
+       "delta_l2": 0.0
+      }
+     },
+     "delta_l1": 0.0,
+     "delta_l2": 0.0,
+     "net_gain": 0.0,
+     "stressed_gain": 0.0,
+     "uncertainty": 10.0,
+     "min_gain": 30.3
+    }
+   },
+   "vs_H": {
+    "nominal": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1035.0,
+     "after": 1620.0,
+     "raw_gain": 585.0,
+     "case_gains": {
+      "nominal/new": 625.0,
+      "nominal/worn": 565.0,
+      "nominal/hot day": 590.0,
+      "nominal/worn hot": 550.0,
+      "nominal/motor out": 600.0,
+      "nominal/pack out": 585.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 52.04996283260266,
+       "delta_l1": 52.04996283260266,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.28056983327785534,
+       "delta_l1": 0.0,
+       "delta_l2": 0.07871943134556354
+      }
+     },
+     "delta_l1": 52.04996283260266,
+     "delta_l2": 0.07871943134556354,
+     "net_gain": 532.8713177360518,
+     "stressed_gain": 480.74263547210353,
+     "uncertainty": 10.0,
+     "min_gain": 20.7
+    },
+    "envelope": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1025.0,
+     "after": 1515.0,
+     "raw_gain": 490.0,
+     "case_gains": {
+      "envelope/new": 505.0,
+      "envelope/worn": 460.0,
+      "envelope/hot day": 495.0,
+      "envelope/worn hot": 460.0,
+      "envelope/motor out": 505.0,
+      "envelope/pack out": 490.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 53.29313978088352,
+       "delta_l1": 53.29313978088352,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.28056983327785523,
+       "delta_l1": 0.0,
+       "delta_l2": 0.07871943134556349
+      }
+     },
+     "delta_l1": 53.29313978088352,
+     "delta_l2": 0.07871943134556349,
+     "net_gain": 436.6281407877709,
+     "stressed_gain": 383.25628157554183,
+     "uncertainty": 10.0,
+     "min_gain": 20.5
+    },
+    "both": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1025.0,
+     "after": 1515.0,
+     "raw_gain": 490.0,
+     "case_gains": {
+      "nominal/new": 625.0,
+      "nominal/worn": 565.0,
+      "nominal/hot day": 590.0,
+      "nominal/worn hot": 550.0,
+      "nominal/motor out": 600.0,
+      "nominal/pack out": 585.0,
+      "envelope/new": 505.0,
+      "envelope/worn": 460.0,
+      "envelope/hot day": 495.0,
+      "envelope/worn hot": 460.0,
+      "envelope/motor out": 505.0,
+      "envelope/pack out": 490.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 53.29313978088352,
+       "delta_l1": 53.29313978088352,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.28056983327785534,
+       "delta_l1": 0.0,
+       "delta_l2": 0.07871943134556354
+      }
+     },
+     "delta_l1": 53.29313978088352,
+     "delta_l2": 0.07871943134556354,
+     "net_gain": 436.6281407877709,
+     "stressed_gain": 383.25628157554183,
+     "uncertainty": 10.0,
+     "min_gain": 20.5
+    }
+   },
+   "stretch_gap_s": -20.0
+  },
+  "low_loss": {
+   "vs_104": {
+    "nominal": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1620.0,
+     "after": 1750.0,
+     "raw_gain": 130.0,
+     "case_gains": {
+      "nominal/new": 155.0,
+      "nominal/worn": 135.0,
+      "nominal/hot day": 140.0,
+      "nominal/worn hot": 125.0,
+      "nominal/motor out": 125.0,
+      "nominal/pack out": 130.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 52.04996283260266,
+       "z_after": 85.01173162269818,
+       "delta_l1": 32.96176879009551,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785534,
+       "z_after": 0.4101267037532987,
+       "delta_l1": 0.0,
+       "delta_l2": 0.08948448178598248
+      }
+     },
+     "delta_l1": 32.96176879009551,
+     "delta_l2": 0.08948448178598248,
+     "net_gain": 96.94874672811851,
+     "stressed_gain": 63.89749345623701,
+     "uncertainty": 10.0,
+     "min_gain": 32.4
+    },
+    "envelope": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1515.0,
+     "after": 1640.0,
+     "raw_gain": 125.0,
+     "case_gains": {
+      "envelope/new": 140.0,
+      "envelope/worn": 125.0,
+      "envelope/hot day": 130.0,
+      "envelope/worn hot": 120.0,
+      "envelope/motor out": 120.0,
+      "envelope/pack out": 125.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 53.29313978088352,
+       "z_after": 87.03917636363197,
+       "delta_l1": 33.746036582748445,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785523,
+       "z_after": 0.4101267037532985,
+       "delta_l1": 0.0,
+       "delta_l2": 0.08948448178598238
+      }
+     },
+     "delta_l1": 33.746036582748445,
+     "delta_l2": 0.08948448178598238,
+     "net_gain": 91.16447893546557,
+     "stressed_gain": 57.32895787093114,
+     "uncertainty": 10.0,
+     "min_gain": 30.3
+    },
+    "both": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1515.0,
+     "after": 1640.0,
+     "raw_gain": 125.0,
+     "case_gains": {
+      "nominal/new": 155.0,
+      "nominal/worn": 135.0,
+      "nominal/hot day": 140.0,
+      "nominal/worn hot": 125.0,
+      "nominal/motor out": 125.0,
+      "nominal/pack out": 130.0,
+      "envelope/new": 140.0,
+      "envelope/worn": 125.0,
+      "envelope/hot day": 130.0,
+      "envelope/worn hot": 120.0,
+      "envelope/motor out": 120.0,
+      "envelope/pack out": 125.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 53.29313978088352,
+       "z_after": 87.03917636363197,
+       "delta_l1": 33.746036582748445,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785534,
+       "z_after": 0.4101267037532987,
+       "delta_l1": 0.0,
+       "delta_l2": 0.08948448178598248
+      }
+     },
+     "delta_l1": 33.746036582748445,
+     "delta_l2": 0.08948448178598248,
+     "net_gain": 91.16447893546557,
+     "stressed_gain": 57.32895787093114,
+     "uncertainty": 10.0,
+     "min_gain": 30.3
+    }
+   },
+   "vs_H": {
+    "nominal": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1035.0,
+     "after": 1750.0,
+     "raw_gain": 715.0,
+     "case_gains": {
+      "nominal/new": 780.0,
+      "nominal/worn": 700.0,
+      "nominal/hot day": 730.0,
+      "nominal/worn hot": 675.0,
+      "nominal/motor out": 725.0,
+      "nominal/pack out": 715.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 85.01173162269818,
+       "delta_l1": 85.01173162269818,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.4101267037532987,
+       "delta_l1": 0.0,
+       "delta_l2": 0.16820391313154603
+      }
+     },
+     "delta_l1": 85.01173162269818,
+     "delta_l2": 0.16820391313154603,
+     "net_gain": 629.8200644641703,
+     "stressed_gain": 544.6401289283406,
+     "uncertainty": 10.0,
+     "min_gain": 20.7
+    },
+    "envelope": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1025.0,
+     "after": 1640.0,
+     "raw_gain": 615.0,
+     "case_gains": {
+      "envelope/new": 645.0,
+      "envelope/worn": 585.0,
+      "envelope/hot day": 625.0,
+      "envelope/worn hot": 580.0,
+      "envelope/motor out": 625.0,
+      "envelope/pack out": 615.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 87.03917636363197,
+       "delta_l1": 87.03917636363197,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.4101267037532985,
+       "delta_l1": 0.0,
+       "delta_l2": 0.16820391313154587
+      }
+     },
+     "delta_l1": 87.03917636363197,
+     "delta_l2": 0.16820391313154587,
+     "net_gain": 527.7926197232365,
+     "stressed_gain": 440.585239446473,
+     "uncertainty": 10.0,
+     "min_gain": 20.5
+    },
+    "both": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1025.0,
+     "after": 1640.0,
+     "raw_gain": 615.0,
+     "case_gains": {
+      "nominal/new": 780.0,
+      "nominal/worn": 700.0,
+      "nominal/hot day": 730.0,
+      "nominal/worn hot": 675.0,
+      "nominal/motor out": 725.0,
+      "nominal/pack out": 715.0,
+      "envelope/new": 645.0,
+      "envelope/worn": 585.0,
+      "envelope/hot day": 625.0,
+      "envelope/worn hot": 580.0,
+      "envelope/motor out": 625.0,
+      "envelope/pack out": 615.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 87.03917636363197,
+       "delta_l1": 87.03917636363197,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.4101267037532987,
+       "delta_l1": 0.0,
+       "delta_l2": 0.16820391313154603
+      }
+     },
+     "delta_l1": 87.03917636363197,
+     "delta_l2": 0.16820391313154603,
+     "net_gain": 527.7926197232365,
+     "stressed_gain": 440.585239446473,
+     "uncertainty": 10.0,
+     "min_gain": 20.5
+    }
+   },
+   "stretch_gap_s": 105.0
+  },
+  "balanced_debit": {
+   "vs_104": {
+    "nominal": {
+     "status": "REJECTED",
+     "reason": "observed case regression beyond the cap",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1620.0,
+     "after": 1595.0,
+     "raw_gain": -25.0,
+     "case_gains": {
+      "nominal/new": -30.0,
+      "nominal/worn": -25.0,
+      "nominal/hot day": -30.0,
+      "nominal/worn hot": -30.0,
+      "nominal/motor out": -25.0,
+      "nominal/pack out": -25.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 52.04996283260266,
+       "z_after": 51.73419416139148,
+       "delta_l1": -0.31576867121118063,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785534,
+       "z_after": 0.2697364172936515,
+       "delta_l1": 0.0,
+       "delta_l2": -0.005961696531148634
+      }
+     },
+     "delta_l1": -0.31576867121118063,
+     "delta_l2": -0.005961696531148634,
+     "net_gain": -24.67826963225767,
+     "stressed_gain": -24.839134816128837,
+     "uncertainty": 10.0,
+     "min_gain": 32.4
+    },
+    "envelope": {
+     "status": "REJECTED",
+     "reason": "observed case regression beyond the cap",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1515.0,
+     "after": 1490.0,
+     "raw_gain": -25.0,
+     "case_gains": {
+      "envelope/new": -30.0,
+      "envelope/worn": -25.0,
+      "envelope/hot day": -30.0,
+      "envelope/worn hot": -30.0,
+      "envelope/motor out": -30.0,
+      "envelope/pack out": -25.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 53.29313978088352,
+       "z_after": 52.968605430137295,
+       "delta_l1": -0.3245343507462262,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785523,
+       "z_after": 0.26973641729365144,
+       "delta_l1": 0.0,
+       "delta_l2": -0.005961696531148628
+      }
+     },
+     "delta_l1": -0.3245343507462262,
+     "delta_l2": -0.005961696531148628,
+     "net_gain": -24.669503952722625,
+     "stressed_gain": -24.834751976361314,
+     "uncertainty": 10.0,
+     "min_gain": 30.3
+    },
+    "both": {
+     "status": "REJECTED",
+     "reason": "observed case regression beyond the cap",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1515.0,
+     "after": 1490.0,
+     "raw_gain": -25.0,
+     "case_gains": {
+      "nominal/new": -30.0,
+      "nominal/worn": -25.0,
+      "nominal/hot day": -30.0,
+      "nominal/worn hot": -30.0,
+      "nominal/motor out": -25.0,
+      "nominal/pack out": -25.0,
+      "envelope/new": -30.0,
+      "envelope/worn": -25.0,
+      "envelope/hot day": -30.0,
+      "envelope/worn hot": -30.0,
+      "envelope/motor out": -30.0,
+      "envelope/pack out": -25.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 53.29313978088352,
+       "z_after": 52.968605430137295,
+       "delta_l1": -0.3245343507462262,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785534,
+       "z_after": 0.2697364172936515,
+       "delta_l1": 0.0,
+       "delta_l2": -0.005961696531148634
+      }
+     },
+     "delta_l1": -0.3245343507462262,
+     "delta_l2": -0.005961696531148634,
+     "net_gain": -24.669503952722625,
+     "stressed_gain": -24.834751976361314,
+     "uncertainty": 10.0,
+     "min_gain": 30.3
+    }
+   },
+   "vs_H": {
+    "nominal": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1035.0,
+     "after": 1595.0,
+     "raw_gain": 560.0,
+     "case_gains": {
+      "nominal/new": 595.0,
+      "nominal/worn": 540.0,
+      "nominal/hot day": 560.0,
+      "nominal/worn hot": 520.0,
+      "nominal/motor out": 575.0,
+      "nominal/pack out": 560.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 51.73419416139148,
+       "delta_l1": 51.73419416139148,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.2697364172936515,
+       "delta_l1": 0.0,
+       "delta_l2": 0.07275773481441491
+      }
+     },
+     "delta_l1": 51.73419416139148,
+     "delta_l2": 0.07275773481441491,
+     "net_gain": 508.1930481037941,
+     "stressed_gain": 456.3860962075882,
+     "uncertainty": 10.0,
+     "min_gain": 20.7
+    },
+    "envelope": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1025.0,
+     "after": 1490.0,
+     "raw_gain": 465.0,
+     "case_gains": {
+      "envelope/new": 475.0,
+      "envelope/worn": 435.0,
+      "envelope/hot day": 465.0,
+      "envelope/worn hot": 430.0,
+      "envelope/motor out": 475.0,
+      "envelope/pack out": 465.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 52.968605430137295,
+       "delta_l1": 52.968605430137295,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.26973641729365144,
+       "delta_l1": 0.0,
+       "delta_l2": 0.07275773481441486
+      }
+     },
+     "delta_l1": 52.968605430137295,
+     "delta_l2": 0.07275773481441486,
+     "net_gain": 411.9586368350483,
+     "stressed_gain": 358.91727367009656,
+     "uncertainty": 10.0,
+     "min_gain": 20.5
+    },
+    "both": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1025.0,
+     "after": 1490.0,
+     "raw_gain": 465.0,
+     "case_gains": {
+      "nominal/new": 595.0,
+      "nominal/worn": 540.0,
+      "nominal/hot day": 560.0,
+      "nominal/worn hot": 520.0,
+      "nominal/motor out": 575.0,
+      "nominal/pack out": 560.0,
+      "envelope/new": 475.0,
+      "envelope/worn": 435.0,
+      "envelope/hot day": 465.0,
+      "envelope/worn hot": 430.0,
+      "envelope/motor out": 475.0,
+      "envelope/pack out": 465.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 52.968605430137295,
+       "delta_l1": 52.968605430137295,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.2697364172936515,
+       "delta_l1": 0.0,
+       "delta_l2": 0.07275773481441491
+      }
+     },
+     "delta_l1": 52.968605430137295,
+     "delta_l2": 0.07275773481441491,
+     "net_gain": 411.9586368350483,
+     "stressed_gain": 358.91727367009656,
+     "uncertainty": 10.0,
+     "min_gain": 20.5
+    }
+   },
+   "stretch_gap_s": -45.0
+  },
+  "light_debit": {
+   "vs_104": {
+    "nominal": {
+     "status": "REJECTED",
+     "reason": "observed case regression beyond the cap",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1620.0,
+     "after": 1570.0,
+     "raw_gain": -50.0,
+     "case_gains": {
+      "nominal/new": -60.0,
+      "nominal/worn": -50.0,
+      "nominal/hot day": -55.0,
+      "nominal/worn hot": -55.0,
+      "nominal/motor out": -50.0,
+      "nominal/pack out": -50.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 52.04996283260266,
+       "z_after": 51.73419416139148,
+       "delta_l1": -0.31576867121118063,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785534,
+       "z_after": 0.2697364172936515,
+       "delta_l1": 0.0,
+       "delta_l2": -0.005961696531148634
+      }
+     },
+     "delta_l1": -0.31576867121118063,
+     "delta_l2": -0.005961696531148634,
+     "net_gain": -49.678269632257674,
+     "stressed_gain": -49.83913481612883,
+     "uncertainty": 10.0,
+     "min_gain": 32.4
+    },
+    "envelope": {
+     "status": "REJECTED",
+     "reason": "observed case regression beyond the cap",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1515.0,
+     "after": 1465.0,
+     "raw_gain": -50.0,
+     "case_gains": {
+      "envelope/new": -55.0,
+      "envelope/worn": -50.0,
+      "envelope/hot day": -55.0,
+      "envelope/worn hot": -50.0,
+      "envelope/motor out": -50.0,
+      "envelope/pack out": -50.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 53.29313978088352,
+       "z_after": 52.968605430137295,
+       "delta_l1": -0.3245343507462262,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785523,
+       "z_after": 0.26973641729365144,
+       "delta_l1": 0.0,
+       "delta_l2": -0.005961696531148628
+      }
+     },
+     "delta_l1": -0.3245343507462262,
+     "delta_l2": -0.005961696531148628,
+     "net_gain": -49.66950395272263,
+     "stressed_gain": -49.83475197636131,
+     "uncertainty": 10.0,
+     "min_gain": 30.3
+    },
+    "both": {
+     "status": "REJECTED",
+     "reason": "observed case regression beyond the cap",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1515.0,
+     "after": 1465.0,
+     "raw_gain": -50.0,
+     "case_gains": {
+      "nominal/new": -60.0,
+      "nominal/worn": -50.0,
+      "nominal/hot day": -55.0,
+      "nominal/worn hot": -55.0,
+      "nominal/motor out": -50.0,
+      "nominal/pack out": -50.0,
+      "envelope/new": -55.0,
+      "envelope/worn": -50.0,
+      "envelope/hot day": -55.0,
+      "envelope/worn hot": -50.0,
+      "envelope/motor out": -50.0,
+      "envelope/pack out": -50.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 53.29313978088352,
+       "z_after": 52.968605430137295,
+       "delta_l1": -0.3245343507462262,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0.28056983327785534,
+       "z_after": 0.2697364172936515,
+       "delta_l1": 0.0,
+       "delta_l2": -0.005961696531148634
+      }
+     },
+     "delta_l1": -0.3245343507462262,
+     "delta_l2": -0.005961696531148634,
+     "net_gain": -49.66950395272263,
+     "stressed_gain": -49.83475197636131,
+     "uncertainty": 10.0,
+     "min_gain": 30.3
+    }
+   },
+   "vs_H": {
+    "nominal": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1035.0,
+     "after": 1570.0,
+     "raw_gain": 535.0,
+     "case_gains": {
+      "nominal/new": 565.0,
+      "nominal/worn": 515.0,
+      "nominal/hot day": 535.0,
+      "nominal/worn hot": 495.0,
+      "nominal/motor out": 550.0,
+      "nominal/pack out": 535.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 51.73419416139148,
+       "delta_l1": 51.73419416139148,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.2697364172936515,
+       "delta_l1": 0.0,
+       "delta_l2": 0.07275773481441491
+      }
+     },
+     "delta_l1": 51.73419416139148,
+     "delta_l2": 0.07275773481441491,
+     "net_gain": 483.1930481037941,
+     "stressed_gain": 431.3860962075882,
+     "uncertainty": 10.0,
+     "min_gain": 20.7
+    },
+    "envelope": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1025.0,
+     "after": 1465.0,
+     "raw_gain": 440.0,
+     "case_gains": {
+      "envelope/new": 450.0,
+      "envelope/worn": 410.0,
+      "envelope/hot day": 440.0,
+      "envelope/worn hot": 410.0,
+      "envelope/motor out": 455.0,
+      "envelope/pack out": 440.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 52.968605430137295,
+       "delta_l1": 52.968605430137295,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.26973641729365144,
+       "delta_l1": 0.0,
+       "delta_l2": 0.07275773481441486
+      }
+     },
+     "delta_l1": 52.968605430137295,
+     "delta_l2": 0.07275773481441486,
+     "net_gain": 386.9586368350483,
+     "stressed_gain": 333.91727367009656,
+     "uncertainty": 10.0,
+     "min_gain": 20.5
+    },
+    "both": {
+     "status": "SHORTLIST",
+     "reason": "confirm independently on untouched evidence",
+     "protocol": "SA88-heavy-endurance",
+     "unit": "s",
+     "before": 1025.0,
+     "after": 1465.0,
+     "raw_gain": 440.0,
+     "case_gains": {
+      "nominal/new": 565.0,
+      "nominal/worn": 515.0,
+      "nominal/hot day": 535.0,
+      "nominal/worn hot": 495.0,
+      "nominal/motor out": 550.0,
+      "nominal/pack out": 535.0,
+      "envelope/new": 450.0,
+      "envelope/worn": 410.0,
+      "envelope/hot day": 440.0,
+      "envelope/worn hot": 410.0,
+      "envelope/motor out": 455.0,
+      "envelope/pack out": 440.0
+     },
+     "exposures": {
+      "linear_J": {
+       "z_before": 0,
+       "z_after": 52.968605430137295,
+       "delta_l1": 52.968605430137295,
+       "delta_l2": 0.0
+      },
+      "root_quadratic_J": {
+       "z_before": 0,
+       "z_after": 0.2697364172936515,
+       "delta_l1": 0.0,
+       "delta_l2": 0.07275773481441491
+      }
+     },
+     "delta_l1": 52.968605430137295,
+     "delta_l2": 0.07275773481441491,
+     "net_gain": 386.9586368350483,
+     "stressed_gain": 333.91727367009656,
+     "uncertainty": 10.0,
+     "min_gain": 20.5
+    }
+   },
+   "stretch_gap_s": -70.0
+  }
+ },
+ "stretch_kg": 286.2345606024658,
+ "note": "Historical screening against original H, and separate corrected comparison against 104. No sweep row counts as an attempt."
+}

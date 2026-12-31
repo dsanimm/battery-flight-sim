@@ -1,0 +1,201 @@
+{
+  "commit": "5e7d6398b18b427d8ecc55a4d4c64565b8c43bfc",
+  "versions": {
+    "python": "3.12.7",
+    "pybamm": "26.12.1.0",
+    "pybammsolvers": "0.14.1",
+    "casadi": "3.8.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2"
+  },
+  "duties": [
+    {
+      "code": "n107",
+      "Wkg": 800,
+      "Whkg": 437.51746814632133,
+      "source_Whkg": 437.51746814632133,
+      "status": "ok"
+    },
+    {
+      "code": "n107",
+      "Wkg": 1000,
+      "Whkg": 368.51212494862307,
+      "source_Whkg": 368.51212494862307,
+      "status": "ok"
+    },
+    {
+      "code": "n107",
+      "Wkg": 1427,
+      "Whkg": 0.0,
+      "source_Whkg": 0.0,
+      "status": "landing_voltage_voltage_bound"
+    },
+    {
+      "code": "n88",
+      "Wkg": 800,
+      "Whkg": 479.02178380600077,
+      "source_Whkg": 479.02178380600077,
+      "status": "ok"
+    },
+    {
+      "code": "n88",
+      "Wkg": 1000,
+      "Whkg": 432.2359227291409,
+      "source_Whkg": 432.2359227291409,
+      "status": "ok"
+    },
+    {
+      "code": "n88",
+      "Wkg": 1427,
+      "Whkg": 301.41376900945335,
+      "source_Whkg": 301.41376900945335,
+      "status": "ok"
+    },
+    {
+      "code": "n76",
+      "Wkg": 800,
+      "Whkg": 488.24496506370735,
+      "source_Whkg": 488.24496506370735,
+      "status": "ok"
+    },
+    {
+      "code": "n76",
+      "Wkg": 1000,
+      "Whkg": 455.50349362926426,
+      "source_Whkg": 455.50349362926426,
+      "status": "ok"
+    },
+    {
+      "code": "n76",
+      "Wkg": 1427,
+      "Whkg": 359.2682696259762,
+      "source_Whkg": 359.2682696259762,
+      "status": "ok"
+    },
+    {
+      "code": "n60",
+      "Wkg": 800,
+      "Whkg": 462.4619810933004,
+      "source_Whkg": 462.4619810933004,
+      "status": "ok"
+    },
+    {
+      "code": "n60",
+      "Wkg": 1000,
+      "Whkg": 449.6341964652692,
+      "source_Whkg": 449.6341964652692,
+      "status": "ok"
+    },
+    {
+      "code": "n60",
+      "Wkg": 1427,
+      "Whkg": 409.3669132757912,
+      "source_Whkg": 409.3669132757912,
+      "status": "ok"
+    },
+    {
+      "code": "l74",
+      "Wkg": 800,
+      "Whkg": 560.3534730785038,
+      "source_Whkg": 560.3534730785038,
+      "status": "ok"
+    },
+    {
+      "code": "l74",
+      "Wkg": 1000,
+      "Whkg": 519.4369091656391,
+      "source_Whkg": 519.4369091656391,
+      "status": "ok"
+    },
+    {
+      "code": "l74",
+      "Wkg": 1427,
+      "Whkg": 393.2263460748048,
+      "source_Whkg": 393.2263460748048,
+      "status": "ok"
+    },
+    {
+      "code": "l60",
+      "Wkg": 800,
+      "Whkg": 543.5840526099465,
+      "source_Whkg": 543.5840526099465,
+      "status": "ok"
+    },
+    {
+      "code": "l60",
+      "Wkg": 1000,
+      "Whkg": 527.6120016440608,
+      "source_Whkg": 527.6120016440608,
+      "status": "ok"
+    },
+    {
+      "code": "l60",
+      "Wkg": 1427,
+      "Whkg": 468.2695026715988,
+      "source_Whkg": 468.2695026715988,
+      "status": "ok"
+    },
+    {
+      "code": "l50",
+      "Wkg": 800,
+      "Whkg": 510.04521167283184,
+      "source_Whkg": 510.04521167283184,
+      "status": "ok"
+    },
+    {
+      "code": "l50",
+      "Wkg": 1000,
+      "Whkg": 495.9597205096588,
+      "source_Whkg": 495.9597205096588,
+      "status": "ok"
+    },
+    {
+      "code": "l50",
+      "Wkg": 1427,
+      "Whkg": 463.2386765310316,
+      "source_Whkg": 463.2386765310316,
+      "status": "ok"
+    }
+  ],
+  "reported_flight200": {
+    "ordinary": {
+      "mean_Whkg": 284.20366,
+      "total": 1280,
+      "successful": 1280,
+      "supplied_kg": 250.0
+    },
+    "base": {
+      "mean_Whkg": 316.52744,
+      "total": 1280,
+      "successful": 1280,
+      "supplied_kg": 250.0
+    },
+    "pulse": {
+      "mean_Whkg": 337.08955,
+      "total": 1280,
+      "successful": 1280,
+      "supplied_kg": 298.76769
+    },
+    "all2": {
+      "mean_Whkg": 351.85441,
+      "total": 1280,
+      "successful": 1277,
+      "supplied_kg": 295.08245
+    }
+  },
+  "sha256": {
+    "results/mission_cases.csv": "4f81578eb7bf57f1051c8b685f4e2ff08f0d67899aa19e25b0efc95ddfaff313",
+    "results/validation_ncm92.csv": "cca55020a71b430ee156f3d13efb8c71668b810698a0bb3bb7e4388a39432cf5",
+    "results/fresh_cells.csv": "9f7bb3632eb4220130e3fe1e774da0add10b919615b2a5e95da618aceeabbad1",
+    "results/final_table.json": "7050331b502382b38ca248af2dcebce3775598cb2b51ba5ff765667b413e0a17",
+    "results/hosts_table.json": "26c268ec67ac3d975b63846d7924ddcfd86d045ea9eb9aac98d9f1a62544b828",
+    "data/ncm92_4mAh_ocp_discharge.csv": "35258af00a3ca2d0a40a1641826701f73aaeded1eb2f96c374b528989776021f",
+    "data/ncm92_4mAh_diffusivity_discharge.csv": "e5dab088f0816ad3fb9d933e6bddf581bfbe92abc17f677fdeea74e8898dd971",
+    "ideas100/combos/designs.csv": "3e6d6b01d06ae994c2d3701f982ba4b43e7f4f1919a2ea9acad6183019d5e026",
+    "ideas100/combos/runs/ordinary.json": "aa3f4269719f2adcab3652b08411561efff7676b52f8e56366bdd54c6abb0984",
+    "ideas100/combos/runs/base.json": "7d31638d8d8d7bb64e8aece1efa74e6bf788757055df68761f9d43cd1149dab6",
+    "ideas100/combos/runs/pulse.json": "9cff22fd5de55cee81c4c2be5661b444f301f382a4ce731c5e24979ea1666c9c",
+    "ideas100/combos/runs/all2.json": "72c0f9dd7b13d29d62516e1f88a45f1e028d9ddb4a3960676556e421e4f905a4"
+  }
+}

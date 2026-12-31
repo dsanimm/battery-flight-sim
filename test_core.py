@@ -374,7 +374,251 @@ def test_voltage_limit_holds_at_touchdown():
     pack.use("P45B")
 
 
+@pytest.mark.parametrize("outage, profile", [
+    (True, [(15, 48.), (180, 26.4), (105, 52.8)]),
+    (False, [(105, 44.), (60, 40.), (105, 44.)]),
+])
+def test_extra_landing_power_only_changes_approaches(outage, profile):
+    """Independent replay of both endings, including loaded voltage at touchdown."""
+    pack.use("P45B", 90)
+    try:
+        v = dict(p_hover=40., p_divert=22., r_ext=.001, coolant_g=0., amb=.5,
+                 t0=25., t_air=35., c_extra=10., r=1.13, q=.9, land=1.2 if outage else 1.,
+                 goaround=not outage, divert=outage, t_max=60., v_min=2.8,
+                 soc_min=.05 if outage else .2, approach=1.1)
+        row = {k: np.array([x]) for k, x in v.items()}
+        why, log = pack._land(pack._Batch(row.copy()), 2.5)
+        assert why[0] == ""
+        manual = pack._Batch(row)
+        vmin, peak = 9., 25.
+        for seconds, power in profile:
+            for _ in range(round(seconds/2.5)):
+                _, o = manual.step(np.array([power]), 2.5)
+                vmin, peak = min(vmin, o["V"][0]), max(peak, o["hot"][0])
+            _, o = manual.step(np.array([power]), 0.)
+            vmin = min(vmin, o["V"][0])
+        np.testing.assert_allclose([log["vlow"][0], log["peak"][0]], [vmin, peak])
+    finally:
+        pack.use("P45B")
+
+
 def test_stack_size_follows_the_parts():
     assert pack._faces(102, "stack", 2)[1] > pack._faces(102, "stack", 1)[1] > pack._faces(102, "stack", 0)[1]
     g = firecheck.stack_grams()
     assert np.isclose(g["walls"][1], 2700e3 * 2 * .125 * .00125 * firecheck.stack_length(35, .3e-3, 2.5e-3, .1) / 35)
+
+
+def test_am40_recovers_both_isolated_rotor_maps():
+    import am40_study as am
+
+    am.check_tables()
+    for table, pin in [(355, 4334.833333), (400, 4406.984615)]:
+        case = am.Case(table=table, no_wake=True)
+        bench = am.operating(case, case.density, [0.])
+        np.testing.assert_allclose(bench["thrust_kgf"], 35.7)
+        np.testing.assert_allclose(bench["dc_W"], pin)
+        np.testing.assert_allclose(bench["rpm"], am.stand(table, 35.7)[2])
+        # Changing the assumed profile split must preserve the measured total.
+        high_drag = am.operating(am.replace(case, cd0=.012), case.density, [0.])
+        np.testing.assert_allclose(high_drag["dc_W"], pin)
+        with pytest.raises(ValueError):
+            am.stand(table, 5.)
+
+
+def test_am40_trim_and_existing_hub_positions():
+    import am40_study as am
+
+    c = am.Case()
+    _, _, _, s, wake = am.geometry("coax", c.gap_m, None)
+    ref = mission._wake_table(4, True, "corner", gap=c.gap_m/am.D, spacing=np.sqrt(2.)*am.ARM/am.D)
+    np.testing.assert_allclose([s, wake], ref, atol=1e-9)
+    for layout, kind in [("coax", "coax"), ("stagger", "flat")]:
+        peak = mission.motor_out(kind, 8, "peak")[1]
+        for i in range(8):
+            w = am.trim(layout, i)
+            assert w[i] == 0 and np.isclose(sum(w), 8)
+            assert np.isclose(max(w), peak, rtol=.001)
+
+
+def test_aero_reference_and_grazing_wake():
+    import aero_study as a
+
+    base, energy, _ = a.margin(*a.rows(0, 0, .60, .05, interpolate=True, n=200))
+    np.testing.assert_allclose(base[0], a.BASE["bus_W"], atol=1e-5, rtol=0)
+    # Only the landing propulsion is multiplied by 1.1. Loiter includes the hold.
+    h, l = base[0, :2]
+    duty = (75*h + (1320+180)*l + 105*(1.1*(h-500)+500)) / 3.6e6
+    assert np.isclose(energy[0], duty)
+    # Unsplit midpoint integration had given a spurious optimum near a tip.
+    hot = [a.rows(37.5, -27.5, .4, .01, n=n)[0]["bus"][0, 1] for n in (48, 96)]
+    assert abs(hot[0]-hot[1]) < .05
+    np.testing.assert_allclose(a.influence([0., 1.3], [0., .1], n=64)[0], 1., atol=1e-7)
+
+
+def test_aero_overlaps_and_single_losses():
+    import aero_study as a
+
+    assert a.coverage(0.) == pytest.approx(1.)
+    d = 2*a.RING*np.sin(np.pi/8)/a.D
+    # At 45 degrees two different upper neighbours contribute equal lenses.
+    lens = 2*(np.arccos(d) - d*np.sqrt(1-d*d))/np.pi
+    assert a.coverage(45.) == pytest.approx(2*lens)
+    assert a.geometry_budget(22.5)["diameter_m"] <= 5.
+    assert a.allocation(45., a.ALTERNATING)["peak_lp"] == pytest.approx(np.sqrt(2.))
+    for delta in [-.1, 0., .1]:
+        trim = a.allocation(22.5, a.COUNTER, delta)
+        assert trim["peak_lp"] == pytest.approx(4/3)
+        assert len(trim["failures"]) == 8 and trim["residual"] < 1e-7
+
+
+def test_aero_array_preserves_isolated_mad_tables_and_rotation_symmetry():
+    import aero_study as a
+
+    for template in [355, 400]:
+        x = a.am.Case(table=template, no_wake=True)
+        array = a.mad_array(x, [0., 22.5], [0., -11.25], a.RING)
+        solo = a.am.operating(x, a.ps.HOT, a.ps.SPEED)["total_W"]
+        np.testing.assert_allclose(array, [solo, solo])
+    h = a.rows(22.5, [-11.25, 78.75], n=64)[0]["bus"]
+    np.testing.assert_allclose(h[0], h[1], rtol=1e-9)
+
+
+def test_isolated_blade_force_and_energy_balance():
+    import aero_study as a
+
+    clean = a.blade_station("SD2030 (B)", "clean", 14., 7.12518, n=192)
+    assert clean["valid"][0] and 1 < clean["effective_kappa"][0]
+    assert np.isclose(clean["thrust_N"][0], 1.01 * 280 * mission.G / 8, rtol=.001)
+    np.testing.assert_allclose(clean["shaft_W"], clean["axial_W"] + clean["swirl_W"] + clean["profile_W"])
+    # Real polar bounds must be respected even when the numerical interpolation clips.
+    curves = a.sections("SD2030 (B)", "clean")
+    _, _, ok = a.polar_at(curves, np.array([50000., 250000., 600000.]), np.zeros(3))
+    assert ok.tolist() == [False, True, False]
+
+
+
+def test_fixed_installation_and_series_budget():
+    import endurance as e
+
+    proto = e.configure()
+    q = e.loads(e.PRIOR, e.cost(e.PRIOR, legacy=True), "nominal")
+    np.testing.assert_allclose(q["bus_W"], e.REFERENCE["centered"]["bus_W"], atol=1e-5)
+    assert e.cost(e.PRIOR, legacy=True)["kg"] < 280 < e.cost(e.Layout())["kg"]
+    assert e.battery(5, 105)["stacks_per_pack"] == 3
+    assert e.battery(5, 106)["stacks_per_pack"] == 4
+    for count, n in ((6, 84), (5, 101), (5, 105)):
+        r = e.row_for(e.Layout(packs=count, series=n), q, proto)
+        np.testing.assert_allclose(n*r["v_min"], max(290.88, n*2.88))
+        j = e.ps.NAMES.index("pack out")
+        out = r["p_hover"][j]*r["land"][j]*r["approach"][j]*n*(count-1)
+        assert out == pytest.approx(1.10*q["hot_W"][0]+500.)
+
+
+def test_gear_exposure_matches_electrical_work():
+    import endurance as e
+    from dataclasses import replace
+
+    e.configure()
+    x = e.Layout(motor=.65, tip=125., loading=.10, ratio=8.)
+    got = e.loads(x, e.cost(x), "nominal")
+    high = e.loads(replace(x, friction=.045), e.cost(x), "nominal")
+    assert (high["hot_W"] - got["hot_W"]) @ e.ps.LOADS == pytest.approx(
+        got["linear_J"] + got["quadratic_J"]
+    )
+
+
+def test_loaded_hover_balance_near_hub():
+    import endurance as e
+    import endurance_check as verify
+    from dataclasses import replace
+
+    e.configure()
+    x = replace(e.final_options()["extra"], cross="debit")
+    blade = e.tested_blade(x)
+    points = {}
+    for state in ("clean", "tripped"):
+        old = blade["points"][state]
+        check = verify.coupled_station(x, state, 96, old["rpm"])
+        assert check["valid"] and check["shaft_W"] == pytest.approx(old["shaft_W"], abs=.01)
+        # The previous fixed-point calculation could fail at one root annulus.
+        q = verify.coupled_station(x, state, 192, old["rpm"])
+        assert q["outside"] == 0 and q["valid"] and q["max_error_m2_s2"] < 1.e-7
+        assert q["shaft_W"] == pytest.approx(q["profile_W"] + q["axial_plus_swirl_W"])
+        points[state] = dict(shaft_W=old["shaft_W"]*1.01, rpm=old["rpm"])
+    # A higher measured requirement must affect both mass and friction at fixed RPM.
+    cost = e.cost(x)
+    uprated = e.cost(x, hover_points=points)
+    assert uprated["shaft_rating_W"] > cost["shaft_rating_W"]
+    assert uprated["margin_kg"] < cost["margin_kg"]
+    assert e.translate_hover(x, uprated, points["tripped"])["rated_shaft_margin_W"] >= -1.e-7
+
+
+def test_power_gate_uses_stressed_accessories_and_fixed_reference():
+    import endurance_check as c
+
+    # A 20 W saving beyond each cap vanishes with 50 W of additional loads.
+    base = c.a.CAP - 20.
+    prop = base - 500.
+    rows = {}
+    for name, aux in (("interleaved", 500.), ("joint", 550.)):
+        energy = (prop[0] * (75 + 105*1.10) + prop[1]*1500 + aux*1680) / 3.6e6
+        rows[name] = dict(hot_W=prop[:3], fault_W=prop[3:], aux_W=aux, pass_17=True,
+                          actual_bus_W=prop+aux, actual_duty_kWh=energy)
+    gates = c.actual_gates({"trials":{"drive":{"conditions":rows}}})["drive"]
+    assert gates["interleaved"]["pass_17"] and not gates["joint"]["pass_17"]
+    np.testing.assert_allclose(gates["joint"]["margin_W"], -30.)
+
+def test_paid_fork_cannot_veto_or_control_an_eligible_comparison():
+    import endurance as e
+
+    e.configure()
+    history = json.loads((e.OUT/"endurance_finalists.json").read_text())["trials"]
+    take = {name:history[name] for name in ("H", "centered", "extra_debit")}
+    e.score_batch(take)
+    candidate = take["extra_debit"]
+    assert candidate["status"] == candidate["vs_H"]["both"]["status"] == "SHORTLIST"
+    gap = candidate["vs_centered"]["both"]
+    assert gap["status"] == "INFEASIBLE_BASELINE" and gap["reference_kg"] > 286.
+    assert gap["descriptive_gap_s"] < 0
+    with pytest.raises(ValueError, match="Ineligible incumbent"):
+        e.score_batch(take, "centered")
+    current = json.loads((e.OUT/"endurance_rated.json").read_text())["trials"]
+    e.score_batch(current, "candidate")
+    alternative = current["balanced_debit"]
+    assert alternative["status"] == "REJECTED"
+    assert alternative["vs_H"]["both"]["status"] == "SHORTLIST"
+    assert alternative["vs_candidate"]["both"]["raw_gain"] == -25.
+    q = current["candidate"]["conditions"]["envelope"]
+    checked = dict(q, checked_s=1505.)
+    assert e.case_seconds(checked)["pack out"] == 1505.
+    assert e.case_seconds(q)["pack out"] == 1515.
+
+def test_hover_keeps_speed_and_power_together():
+    import endurance as e
+    from dataclasses import replace
+
+    e.configure()
+    x = replace(e.final_options()["extra"], cross="")
+    # The rotor at the higher shaft work has the lower speed-dependent loss.
+    p = {"clean":dict(rpm=1340.,shaft_W=3900.), "tripped":dict(rpm=1310.,shaft_W=3901.)}
+    h = e.cost(x, hover_points=p)
+    curves = [e.translate_hover(x,h,t) for t in p.values()]
+    assert curves[0]["bus_W"] != curves[1]["bus_W"]
+    y = e.loads(x,h,"envelope",hover_points=p)
+    j = int(np.argmax([t["bus_W"] for t in curves]))
+    assert y["hot_W"][0]+500 == pytest.approx(curves[j]["bus_W"])
+    assert y["rpm"][0,0] == pytest.approx(curves[j]["rpm"]*x.ratio)
+    assert y["peak_Nm"] == pytest.approx(max(t["torque_Nm"] for t in curves))
+
+
+def test_wing_and_rotors_pay_for_their_shared_wake():
+    """A wing one rotor diameter wide must feel what aero_study.influence gives for a ninth rotor."""
+    import rotor_screen as rs
+    a, x = rs.a, rs.Layout(**rs.r5()["layout"])
+    lift, weight, rho, v, slope = 100.0, 2700.0, 1.1, 19.0, 0.25
+    hubs = a.positions(x.phase, x.yaw_offset - x.phase / 2).reshape(-1, 3)
+    felt = a.influence(hubs[:, 1], hubs[:, 2] + 0.15 - hubs[:, 0] * slope, n=96).sum()
+    own = weight / 8 / (2 * rho * a.DISC * v)
+    got = rs.shared_wake_W(x, lift, weight, a.D, rho, v, slope)
+    np.testing.assert_allclose(got, 2 * lift * own * felt, rtol=2e-3)
+    assert got > 0

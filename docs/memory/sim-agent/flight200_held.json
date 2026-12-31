@@ -1,0 +1,282 @@
+{
+  "ordinary": {
+    "state_id": "95dedd212d84bf4569b0d776",
+    "N": 1280,
+    "above_proxy": 438,
+    "active_percentiles": [
+      0.7492798486760912,
+      0.8560731197614786,
+      0.9665214002622423
+    ],
+    "R_percentiles": [
+      3.7814422053863854,
+      14.640918677604509,
+      35.16230451626071
+    ],
+    "sampled": 96,
+    "start_C": null,
+    "design": {
+      "name": "ordinary",
+      "host": "NCM92",
+      "um": 64.0,
+      "eps": 0.25,
+      "V": 4.5,
+      "end": 2.8
+    },
+    "profile": "held",
+    "seed": 20261230,
+    "held_at_C": 25,
+    "activation_multiplier": null,
+    "ua_W_K": null,
+    "source_ua_W_kgK": null,
+    "installed_geometry": {
+      "des": {
+        "V_max": 4.5,
+        "W": 0.0463,
+        "H": 0.101,
+        "path": 0.101,
+        "t_max": 0.00879741621752157
+      },
+      "area": 157.12368,
+      "kg": 55.445364627702354,
+      "series": 100,
+      "cells": 600,
+      "pouch_g": 92.40894104617058,
+      "layers": 28,
+      "thick_mm": 8.50272230637587,
+      "added_stack_length_mm": 112.2925584167796,
+      "q_Ah_m2": 50.88093594050407,
+      "kgm2": 0.35287720239051396,
+      "housing_kg": 38.730902809343945,
+      "ua": 34.32834745993641,
+      "sink": 10057.579334851036,
+      "add": 0.012071922816752956
+    },
+    "passed": 23,
+    "sampled_above_proxy": 38,
+    "passed_above_proxy": 21,
+    "outcomes": {
+      "pack/detect / voltage at load change": 11,
+      "all / ok": 23,
+      "pack/land / voltage": 50,
+      "pack/detect / voltage": 2,
+      "pack/land / voltage at load change": 10
+    },
+    "face_m2_percentiles": [
+      157.12368,
+      157.12368,
+      157.12368
+    ],
+    "worst_relative_power_error": 2.245647012122376e-06
+  },
+  "base": {
+    "state_id": "f3e315fe60cc08d259d80f4a",
+    "N": 1280,
+    "above_proxy": 828,
+    "active_percentiles": [
+      0.8232547981941147,
+      0.9225689206028493,
+      0.9838855390811357
+    ],
+    "R_percentiles": [
+      5.476236792668953,
+      13.179117580483819,
+      33.09572038299214
+    ],
+    "sampled": 96,
+    "start_C": null,
+    "design": {
+      "name": "1 Base",
+      "host": "NCM92",
+      "um": 64.0,
+      "eps": 0.25,
+      "V": 4.4,
+      "end": 2.8
+    },
+    "profile": "held",
+    "seed": 20261230,
+    "held_at_C": 25,
+    "activation_multiplier": null,
+    "ua_W_K": null,
+    "source_ua_W_kgK": null,
+    "installed_geometry": {
+      "des": {
+        "V_max": 4.4,
+        "W": 0.0463,
+        "H": 0.101,
+        "path": 0.101,
+        "t_max": 0.008756977937398904
+      },
+      "area": 157.12368,
+      "kg": 55.35391911189358,
+      "series": 100,
+      "cells": 600,
+      "pouch_g": 92.25653185315596,
+      "layers": 28,
+      "thick_mm": 8.463678448527045,
+      "added_stack_length_mm": 110.96506724991951,
+      "q_Ah_m2": 50.243057243860996,
+      "kgm2": 0.35229520535602005,
+      "housing_kg": 38.69053249420962,
+      "ua": 34.24167745806807,
+      "sink": 10039.789977118666,
+      "add": 0.012071921862526258
+    },
+    "passed": 37,
+    "sampled_above_proxy": 63,
+    "passed_above_proxy": 34,
+    "outcomes": {
+      "pack/detect / voltage": 5,
+      "pack/land / voltage": 45,
+      "all / ok": 37,
+      "pack/land / voltage at load change": 3,
+      "pack/detect / voltage at load change": 6
+    },
+    "face_m2_percentiles": [
+      157.12368,
+      157.12368,
+      157.12368
+    ],
+    "worst_relative_power_error": 2.2934519459116842e-06
+  },
+  "pulse": {
+    "state_id": "f0d6f0fd619de6de8db7b4e6",
+    "N": 1280,
+    "above_proxy": 714,
+    "active_percentiles": [
+      0.8289961806356965,
+      0.9074447730880559,
+      0.9465811445280278
+    ],
+    "R_percentiles": [
+      4.297520364648235,
+      7.733825180414026,
+      15.85586991958811
+    ],
+    "sampled": 96,
+    "start_C": null,
+    "design": {
+      "name": "5 Long life + pulses, foil at 75 and 150",
+      "host": "NCM92",
+      "um": 76.0,
+      "eps": 0.25,
+      "V": 4.4,
+      "end": 2.8
+    },
+    "profile": "held",
+    "seed": 20261230,
+    "held_at_C": 25,
+    "activation_multiplier": null,
+    "ua_W_K": null,
+    "source_ua_W_kgK": null,
+    "installed_geometry": {
+      "des": {
+        "V_max": 4.4,
+        "W": 0.0463,
+        "H": 0.101,
+        "path": 0.101,
+        "t_max": 0.008563406861406244
+      },
+      "area": 134.67744,
+      "kg": 54.74755196540325,
+      "series": 100,
+      "cells": 600,
+      "pouch_g": 91.24591994233874,
+      "layers": 24,
+      "thick_mm": 8.230906293883749,
+      "added_stack_length_mm": 103.05081399204744,
+      "q_Ah_m2": 59.66363047708494,
+      "kgm2": 0.40650870676932416,
+      "housing_kg": 38.44985225011511,
+      "ua": 33.72496716893768,
+      "sink": 9933.733164159314,
+      "add": 0.014198925220459735
+    },
+    "passed": 0,
+    "sampled_above_proxy": 57,
+    "passed_above_proxy": 0,
+    "outcomes": {
+      "pack/land / voltage": 79,
+      "pack/land / voltage at load change": 15,
+      "pack/detect / voltage": 2
+    },
+    "face_m2_percentiles": [
+      134.67744,
+      134.67744,
+      134.67744
+    ],
+    "worst_relative_power_error": 2.2834314337139006e-06
+  },
+  "all2": {
+    "state_id": "656ff678f4f47bd779ab0899",
+    "N": 1280,
+    "above_proxy": 361,
+    "active_percentiles": [
+      0.7279464342936682,
+      0.8626455403854782,
+      0.9308860599682802
+    ],
+    "R_percentiles": [
+      4.934728544647617,
+      9.846662911773025,
+      25.25936226036616
+    ],
+    "sampled": 96,
+    "start_C": null,
+    "design": {
+      "name": "9 Everything, foil at 75 and 150",
+      "host": "NCM92",
+      "um": 76.0,
+      "eps": 0.29,
+      "V": 4.4,
+      "end": 2.8
+    },
+    "profile": "held",
+    "seed": 20261230,
+    "held_at_C": 25,
+    "activation_multiplier": null,
+    "ua_W_K": null,
+    "source_ua_W_kgK": null,
+    "installed_geometry": {
+      "des": {
+        "V_max": 4.4,
+        "W": 0.0463,
+        "H": 0.101,
+        "path": 0.101,
+        "t_max": 0.008728448162499618
+      },
+      "area": 140.28900000000002,
+      "kg": 55.210383557211834,
+      "series": 100,
+      "cells": 600,
+      "pouch_g": 92.01730592868638,
+      "layers": 25,
+      "thick_mm": 8.402406944075679,
+      "added_stack_length_mm": 108.88183609857307,
+      "q_Ah_m2": 56.481570184973734,
+      "kgm2": 0.3935474880939477,
+      "housing_kg": 38.627179381076346,
+      "ua": 34.10566627224116,
+      "sink": 10011.873147903012,
+      "add": 0.013600147394263518
+    },
+    "passed": 37,
+    "sampled_above_proxy": 35,
+    "passed_above_proxy": 24,
+    "outcomes": {
+      "pack/land / voltage": 43,
+      "pack/detect / voltage at load change": 6,
+      "all / ok": 37,
+      "pack/land / voltage at load change": 6,
+      "pack/detect / voltage": 2,
+      "pack/divert / voltage": 1,
+      "takeoff / voltage": 1
+    },
+    "face_m2_percentiles": [
+      140.28900000000002,
+      140.28900000000002,
+      140.28900000000002
+    ],
+    "worst_relative_power_error": 1.8176719913665096e-06
+  }
+}

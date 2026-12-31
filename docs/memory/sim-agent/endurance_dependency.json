@@ -1,0 +1,611 @@
+{
+ "guarantee_class": "CONDITIONAL_INDEPENDENT_CHANNELS",
+ "uniform_audits": 0,
+ "zero_error_fdp_floor_95": 1.0,
+ "independent_physical_observations": 0,
+ "claim": "Conditional engineering simulation only. Shared model biases, no statistical guarantee.",
+ "budget_usd": 0,
+ "diagnostics": {
+  "hover": {
+   "0.0": {
+    "s": 1515.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.01": {
+    "s": 1520.0,
+    "limiting": "pack out",
+    "next": 1580.0
+   },
+   "0.02": {
+    "s": 1525.0,
+    "limiting": "pack out",
+    "next": 1590.0
+   },
+   "0.03": {
+    "s": 1530.0,
+    "limiting": "pack out",
+    "next": 1595.0
+   },
+   "0.05": {
+    "s": 1545.0,
+    "limiting": "pack out",
+    "next": 1605.0
+   },
+   "0.1": {
+    "s": 1570.0,
+    "limiting": "pack out",
+    "next": 1630.0
+   },
+   "0.15": {
+    "s": 1600.0,
+    "limiting": "pack out",
+    "next": 1655.0
+   },
+   "0.25": {
+    "s": 1655.0,
+    "limiting": "pack out",
+    "next": 1705.0
+   }
+  },
+  "loiter": {
+   "0.0": {
+    "s": 1515.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.01": {
+    "s": 1530.0,
+    "limiting": "pack out",
+    "next": 1590.0
+   },
+   "0.02": {
+    "s": 1545.0,
+    "limiting": "pack out",
+    "next": 1605.0
+   },
+   "0.03": {
+    "s": 1565.0,
+    "limiting": "pack out",
+    "next": 1620.0
+   },
+   "0.05": {
+    "s": 1595.0,
+    "limiting": "pack out",
+    "next": 1655.0
+   },
+   "0.1": {
+    "s": 1685.0,
+    "limiting": "pack out",
+    "next": 1750.0
+   },
+   "0.15": {
+    "s": 1785.0,
+    "limiting": "pack out",
+    "next": 1850.0
+   },
+   "0.25": {
+    "s": 2015.0,
+    "limiting": "pack out",
+    "next": 2095.0
+   }
+  },
+  "divert": {
+   "0.0": {
+    "s": 1515.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.01": {
+    "s": 1520.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.02": {
+    "s": 1520.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.03": {
+    "s": 1525.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.05": {
+    "s": 1530.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.1": {
+    "s": 1540.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.15": {
+    "s": 1555.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.25": {
+    "s": 1575.0,
+    "limiting": "worn hot",
+    "next": 1580.0
+   }
+  },
+  "all": {
+   "0.0": {
+    "s": 1515.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.01": {
+    "s": 1540.0,
+    "limiting": "pack out",
+    "next": 1595.0
+   },
+   "0.02": {
+    "s": 1565.0,
+    "limiting": "pack out",
+    "next": 1620.0
+   },
+   "0.03": {
+    "s": 1590.0,
+    "limiting": "pack out",
+    "next": 1645.0
+   },
+   "0.05": {
+    "s": 1640.0,
+    "limiting": "pack out",
+    "next": 1695.0
+   },
+   "0.1": {
+    "s": 1775.0,
+    "limiting": "pack out",
+    "next": 1830.0
+   },
+   "0.15": {
+    "s": 1925.0,
+    "limiting": "pack out",
+    "next": 1980.0
+   },
+   "0.25": {
+    "s": 2280.0,
+    "limiting": "pack out",
+    "next": 2335.0
+   }
+  },
+  "unpaid_series": {
+   "105": {
+    "s": 1540.0,
+    "limiting": "pack out",
+    "next": 1595.0
+   },
+   "106": {
+    "s": 1560.0,
+    "limiting": "pack out",
+    "next": 1620.0
+   },
+   "107": {
+    "s": 1585.0,
+    "limiting": "pack out",
+    "next": 1645.0
+   }
+  },
+  "loss_imbalance": {
+   "0": {
+    "s": 1515.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.02": {
+    "s": 1500.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   },
+   "0.05": {
+    "s": 1475.0,
+    "limiting": "pack out",
+    "next": 1575.0
+   }
+  }
+ },
+ "joint": {
+  "reference_5_104_0.0001": {
+   "extra_kg": 0.1332328720491205,
+   "wire_factor": 0.9156900494711198,
+   "conditions": {
+    "nominal": {
+     "by_case": {
+      "new": {
+       "first_rejected_s": 2109.375,
+       "planned_s": 2105.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8802261441889847,
+       "branches": 3376,
+       "prefix_limit_s": 2483.75
+      },
+      "worn": {
+       "first_rejected_s": 1818.75,
+       "planned_s": 1815.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880228856987628,
+       "branches": 2911,
+       "prefix_limit_s": 2225.625
+      },
+      "hot day": {
+       "first_rejected_s": 1958.75,
+       "planned_s": 1955.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8801303396461595,
+       "branches": 3135,
+       "prefix_limit_s": 2338.125
+      },
+      "worn hot": {
+       "first_rejected_s": 1681.25,
+       "planned_s": 1680.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880288165982412,
+       "branches": 2691,
+       "prefix_limit_s": 2095.0
+      },
+      "motor out": {
+       "first_rejected_s": 1692.5,
+       "planned_s": 1690.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8805321533737183,
+       "branches": 2829,
+       "prefix_limit_s": 2320.0
+      },
+      "pack out": {
+       "first_rejected_s": 1631.25,
+       "planned_s": 1630.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880207660623123,
+       "branches": 2731,
+       "prefix_limit_s": 2320.0
+      }
+     },
+     "planned_s": 1630.0,
+     "cases_s": {
+      "new": 2105.0,
+      "worn": 1815.0,
+      "hot day": 1955.0,
+      "worn hot": 1680.0,
+      "motor out": 1690.0,
+      "pack out": 1630.0
+     },
+     "limiting_case": "pack out",
+     "limit": "voltage"
+    },
+    "envelope": {
+     "by_case": {
+      "new": {
+       "first_rejected_s": 1971.25,
+       "planned_s": 1970.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8802505430527594,
+       "branches": 3155,
+       "prefix_limit_s": 2336.25
+      },
+      "worn": {
+       "first_rejected_s": 1697.5,
+       "planned_s": 1695.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880221712364389,
+       "branches": 2717,
+       "prefix_limit_s": 2093.125
+      },
+      "hot day": {
+       "first_rejected_s": 1846.25,
+       "planned_s": 1845.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8800381734825615,
+       "branches": 2955,
+       "prefix_limit_s": 2218.75
+      },
+      "worn hot": {
+       "first_rejected_s": 1580.625,
+       "planned_s": 1580.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8805513728807823,
+       "branches": 2530,
+       "prefix_limit_s": 1988.125
+      },
+      "motor out": {
+       "first_rejected_s": 1585.625,
+       "planned_s": 1585.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8804147814426497,
+       "branches": 2658,
+       "prefix_limit_s": 2197.5
+      },
+      "pack out": {
+       "first_rejected_s": 1523.75,
+       "planned_s": 1520.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8804957927697723,
+       "branches": 2559,
+       "prefix_limit_s": 2197.5
+      }
+     },
+     "planned_s": 1520.0,
+     "cases_s": {
+      "new": 1970.0,
+      "worn": 1695.0,
+      "hot day": 1845.0,
+      "worn hot": 1580.0,
+      "motor out": 1585.0,
+      "pack out": 1520.0
+     },
+     "limiting_case": "pack out",
+     "limit": "voltage"
+    }
+   }
+  },
+  "hot_5_103_0.0001": {
+   "extra_kg": 0.29695331807871217,
+   "wire_factor": 0.8298021762328447,
+   "conditions": {
+    "nominal": {
+     "by_case": {
+      "new": {
+       "first_rejected_s": 2075.0,
+       "planned_s": 2070.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8800772492008617,
+       "branches": 3321,
+       "prefix_limit_s": 2450.0
+      },
+      "worn": {
+       "first_rejected_s": 1787.5,
+       "planned_s": 1785.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880393582098166,
+       "branches": 2861,
+       "prefix_limit_s": 2195.0
+      },
+      "hot day": {
+       "first_rejected_s": 1926.25,
+       "planned_s": 1925.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8804411169269697,
+       "branches": 3083,
+       "prefix_limit_s": 2306.25
+      },
+      "worn hot": {
+       "first_rejected_s": 1651.875,
+       "planned_s": 1650.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880229134574021,
+       "branches": 2644,
+       "prefix_limit_s": 2066.25
+      },
+      "motor out": {
+       "first_rejected_s": 1663.75,
+       "planned_s": 1660.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8805714172965606,
+       "branches": 2783,
+       "prefix_limit_s": 2288.75
+      },
+      "pack out": {
+       "first_rejected_s": 1602.5,
+       "planned_s": 1600.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8802580552438317,
+       "branches": 2685,
+       "prefix_limit_s": 2288.75
+      }
+     },
+     "planned_s": 1600.0,
+     "cases_s": {
+      "new": 2070.0,
+      "worn": 1785.0,
+      "hot day": 1925.0,
+      "worn hot": 1650.0,
+      "motor out": 1660.0,
+      "pack out": 1600.0
+     },
+     "limiting_case": "pack out",
+     "limit": "voltage"
+    },
+    "envelope": {
+     "by_case": {
+      "new": {
+       "first_rejected_s": 1939.375,
+       "planned_s": 1935.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8800376105356653,
+       "branches": 3104,
+       "prefix_limit_s": 2304.375
+      },
+      "worn": {
+       "first_rejected_s": 1668.75,
+       "planned_s": 1665.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8800077970336915,
+       "branches": 2671,
+       "prefix_limit_s": 2064.375
+      },
+      "hot day": {
+       "first_rejected_s": 1815.625,
+       "planned_s": 1815.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8802819383866494,
+       "branches": 2906,
+       "prefix_limit_s": 2188.75
+      },
+      "worn hot": {
+       "first_rejected_s": 1553.125,
+       "planned_s": 1550.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880144867254356,
+       "branches": 2486,
+       "prefix_limit_s": 1960.625
+      },
+      "motor out": {
+       "first_rejected_s": 1558.125,
+       "planned_s": 1555.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8805786184479585,
+       "branches": 2614,
+       "prefix_limit_s": 2168.125
+      },
+      "pack out": {
+       "first_rejected_s": 1496.875,
+       "planned_s": 1495.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8800821511893693,
+       "branches": 2516,
+       "prefix_limit_s": 2168.125
+      }
+     },
+     "planned_s": 1495.0,
+     "cases_s": {
+      "new": 1935.0,
+      "worn": 1665.0,
+      "hot day": 1815.0,
+      "worn hot": 1550.0,
+      "motor out": 1555.0,
+      "pack out": 1495.0
+     },
+     "limiting_case": "pack out",
+     "limit": "voltage"
+    }
+   }
+  },
+  "hot_5_103_0.008": {
+   "extra_kg": 0.22743331807875766,
+   "wire_factor": 0.864748125496272,
+   "conditions": {
+    "nominal": {
+     "by_case": {
+      "new": {
+       "first_rejected_s": 2072.5,
+       "planned_s": 2070.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8800785616710365,
+       "branches": 3317,
+       "prefix_limit_s": 2448.125
+      },
+      "worn": {
+       "first_rejected_s": 1785.625,
+       "planned_s": 1785.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880055822735039,
+       "branches": 2858,
+       "prefix_limit_s": 2193.75
+      },
+      "hot day": {
+       "first_rejected_s": 1923.75,
+       "planned_s": 1920.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880254006921665,
+       "branches": 3079,
+       "prefix_limit_s": 2304.375
+      },
+      "worn hot": {
+       "first_rejected_s": 1649.375,
+       "planned_s": 1645.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8803001101356855,
+       "branches": 2640,
+       "prefix_limit_s": 2065.0
+      },
+      "motor out": {
+       "first_rejected_s": 1661.875,
+       "planned_s": 1660.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880048544863876,
+       "branches": 2780,
+       "prefix_limit_s": 2286.25
+      },
+      "pack out": {
+       "first_rejected_s": 1599.375,
+       "planned_s": 1595.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880484790548069,
+       "branches": 2680,
+       "prefix_limit_s": 2286.25
+      }
+     },
+     "planned_s": 1595.0,
+     "cases_s": {
+      "new": 2070.0,
+      "worn": 1785.0,
+      "hot day": 1920.0,
+      "worn hot": 1645.0,
+      "motor out": 1660.0,
+      "pack out": 1595.0
+     },
+     "limiting_case": "pack out",
+     "limit": "voltage"
+    },
+    "envelope": {
+     "by_case": {
+      "new": {
+       "first_rejected_s": 1936.875,
+       "planned_s": 1935.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880211078438922,
+       "branches": 3100,
+       "prefix_limit_s": 2303.125
+      },
+      "worn": {
+       "first_rejected_s": 1666.25,
+       "planned_s": 1665.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.880483463011924,
+       "branches": 2667,
+       "prefix_limit_s": 2063.75
+      },
+      "hot day": {
+       "first_rejected_s": 1813.125,
+       "planned_s": 1810.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8801891501703434,
+       "branches": 2902,
+       "prefix_limit_s": 2187.5
+      },
+      "worn hot": {
+       "first_rejected_s": 1550.625,
+       "planned_s": 1550.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8803061196780213,
+       "branches": 2482,
+       "prefix_limit_s": 1959.375
+      },
+      "motor out": {
+       "first_rejected_s": 1556.25,
+       "planned_s": 1555.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8801541735743275,
+       "branches": 2611,
+       "prefix_limit_s": 2166.25
+      },
+      "pack out": {
+       "first_rejected_s": 1493.75,
+       "planned_s": 1490.0,
+       "limit": "voltage",
+       "last_endpoint_cell_V": 2.8803489525381663,
+       "branches": 2511,
+       "prefix_limit_s": 2166.25
+      }
+     },
+     "planned_s": 1490.0,
+     "cases_s": {
+      "new": 1935.0,
+      "worn": 1665.0,
+      "hot day": 1810.0,
+      "worn hot": 1550.0,
+      "motor out": 1555.0,
+      "pack out": 1490.0
+     },
+     "limiting_case": "pack out",
+     "limit": "voltage"
+    }
+   }
+  }
+ },
+ "seconds": 5.739516599918716
+}

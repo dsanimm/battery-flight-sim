@@ -1,0 +1,445 @@
+{
+ "study": [
+  {
+   "group": "A",
+   "case": "design",
+   "passed": true,
+   "failed_leg": null,
+   "limit": null,
+   "elapsed_s": 2325.0,
+   "shortfall_w": 0.0,
+   "bus_wh": 19750.0,
+   "heat_wh": 1082.699,
+   "electronics_wh": 199.495,
+   "min_v": 3.12067,
+   "peak_c": 44.668,
+   "end_soc": [
+    0.27107
+   ]
+  },
+  {
+   "group": "A",
+   "case": "joint",
+   "passed": false,
+   "failed_leg": "landing",
+   "limit": "voltage",
+   "elapsed_s": 2461.0,
+   "shortfall_w": 657.41,
+   "bus_wh": 20141.111,
+   "heat_wh": 1239.388,
+   "electronics_wh": 203.446,
+   "min_v": 2.88095,
+   "peak_c": 51.762,
+   "end_soc": [
+    0.20039
+   ]
+  },
+  {
+   "group": "B",
+   "case": "design",
+   "passed": true,
+   "failed_leg": null,
+   "limit": null,
+   "elapsed_s": 2325.0,
+   "shortfall_w": 0.0,
+   "bus_wh": 19750.0,
+   "heat_wh": 1163.259,
+   "electronics_wh": 324.179,
+   "min_v": 3.00043,
+   "peak_c": 46.94,
+   "end_soc": [
+    0.23335,
+    0.22307
+   ]
+  },
+  {
+   "group": "B",
+   "case": "joint",
+   "passed": false,
+   "failed_leg": "landing",
+   "limit": "voltage + voltage",
+   "elapsed_s": 2429.0,
+   "shortfall_w": 446.93,
+   "bus_wh": 19358.889,
+   "heat_wh": 1222.118,
+   "electronics_wh": 317.734,
+   "min_v": 2.88,
+   "peak_c": 51.805,
+   "end_soc": [
+    0.19737,
+    0.18651
+   ]
+  },
+  {
+   "group": "C",
+   "case": "design",
+   "passed": true,
+   "failed_leg": null,
+   "limit": null,
+   "elapsed_s": 2325.0,
+   "shortfall_w": 0.0,
+   "bus_wh": 19750.0,
+   "heat_wh": 1208.273,
+   "electronics_wh": 253.858,
+   "min_v": 2.96086,
+   "peak_c": 48.91,
+   "end_soc": [
+    0.26035,
+    0.12414
+   ]
+  },
+  {
+   "group": "C",
+   "case": "joint",
+   "passed": false,
+   "failed_leg": "landing",
+   "limit": "voltage + reserve",
+   "elapsed_s": 2442.0,
+   "shortfall_w": 563.62,
+   "bus_wh": 19676.667,
+   "heat_wh": 1326.855,
+   "electronics_wh": 250.898,
+   "min_v": 2.88305,
+   "peak_c": 55.0,
+   "end_soc": [
+    0.20785,
+    0.1
+   ]
+  },
+  {
+   "group": "D",
+   "case": "design",
+   "passed": true,
+   "failed_leg": null,
+   "limit": null,
+   "elapsed_s": 2325.0,
+   "shortfall_w": 0.0,
+   "bus_wh": 19750.0,
+   "heat_wh": 1236.496,
+   "electronics_wh": 244.542,
+   "min_v": 3.05987,
+   "peak_c": 47.069,
+   "end_soc": [
+    0.24885,
+    0.29134
+   ]
+  },
+  {
+   "group": "D",
+   "case": "joint",
+   "passed": false,
+   "failed_leg": "landing",
+   "limit": "voltage + current",
+   "elapsed_s": 2441.0,
+   "shortfall_w": 322.19,
+   "bus_wh": 19652.222,
+   "heat_wh": 1350.311,
+   "electronics_wh": 247.747,
+   "min_v": 2.88,
+   "peak_c": 54.193,
+   "end_soc": [
+    0.20441,
+    0.15713
+   ]
+  },
+  {
+   "group": "E",
+   "case": "design",
+   "passed": true,
+   "failed_leg": null,
+   "limit": null,
+   "elapsed_s": 2325.0,
+   "shortfall_w": 0.0,
+   "bus_wh": 19750.0,
+   "heat_wh": 1235.925,
+   "electronics_wh": 244.388,
+   "min_v": 3.05943,
+   "peak_c": 47.076,
+   "end_soc": [
+    0.24868,
+    0.29432
+   ]
+  },
+  {
+   "group": "E",
+   "case": "joint",
+   "passed": false,
+   "failed_leg": "landing",
+   "limit": "voltage + current",
+   "elapsed_s": 2441.0,
+   "shortfall_w": 418.48,
+   "bus_wh": 19652.222,
+   "heat_wh": 1349.669,
+   "electronics_wh": 247.628,
+   "min_v": 2.88,
+   "peak_c": 53.947,
+   "end_soc": [
+    0.20427,
+    0.1598
+   ]
+  }
+ ],
+ "aged": [
+  {
+   "cell": "VAH15",
+   "reference_ah": 2.6386,
+   "resistance_ratio": 1.09887,
+   "landing_recorded_s": 105.0,
+   "recorded_end_v": 2.6539,
+   "recorded_end_c": 61.28,
+   "observed_first_screen_limit_s": [
+    1084.96,
+    1094.96
+   ],
+   "predicted_screen_elapsed_s": 1107.0,
+   "predicted_limit": "current",
+   "replay": {
+    "trace": "VAH15",
+    "split": "late-life transfer",
+    "samples": 122,
+    "rmse_mv": 45.57,
+    "rmse_c": 1.87,
+    "end_error_mv": -61.89,
+    "end_error_c": -7.22,
+    "landing_rmse_mv": 97.17
+   }
+  },
+  {
+   "cell": "VAH27",
+   "reference_ah": 2.6133,
+   "resistance_ratio": 1.18564,
+   "landing_recorded_s": 59.96,
+   "recorded_end_v": 2.5001,
+   "recorded_end_c": 48.24,
+   "observed_first_screen_limit_s": [
+    884.95,
+    894.95
+   ],
+   "predicted_screen_elapsed_s": 917.0,
+   "predicted_limit": "current",
+   "replay": {
+    "trace": "VAH27",
+    "split": "late-life transfer",
+    "samples": 97,
+    "rmse_mv": 70.33,
+    "rmse_c": 2.55,
+    "end_error_mv": 306.76,
+    "end_error_c": -5.61,
+    "landing_rmse_mv": 196.8
+   }
+  }
+ ],
+ "transfer": {
+  "VAH22": {
+   "recorded_s": 1140.76,
+   "limit_bracket_s": [
+    1084.95,
+    1094.95
+   ],
+   "capacity_ah": 2.6339,
+   "methods": {
+    "prior": {
+     "scale": 1.1039,
+     "landing_rmse_mv": 183.77,
+     "end_error_mv": 232.82,
+     "predicted_s": 1103.95,
+     "limit": "current",
+     "censored": false,
+     "late_s": 9.0,
+     "early_s": 0.0
+    },
+    "fixed": {
+     "scale": 1.15,
+     "landing_rmse_mv": 158.63,
+     "end_error_mv": 200.58,
+     "predicted_s": 1096.95,
+     "limit": "current",
+     "censored": false,
+     "late_s": 2.0,
+     "early_s": 0.0
+    },
+    "endpoint": {
+     "scale": 1.1546,
+     "landing_rmse_mv": 156.18,
+     "end_error_mv": 197.39,
+     "predicted_s": 1096.45,
+     "limit": "current",
+     "censored": false,
+     "late_s": 1.5,
+     "early_s": 0.0
+    },
+    "fit": {
+     "scale": 1.3458,
+     "landing_rmse_mv": 72.41,
+     "end_error_mv": 63.63,
+     "predicted_s": 1074.95,
+     "limit": "current",
+     "censored": false,
+     "late_s": 0.0,
+     "early_s": 10.0
+    }
+   }
+  },
+  "VAH26": {
+   "recorded_s": 724.9,
+   "limit_bracket_s": [
+    684.95,
+    694.95
+   ],
+   "capacity_ah": 2.4102,
+   "methods": {
+    "prior": {
+     "scale": 1.5209,
+     "landing_rmse_mv": 113.76,
+     "end_error_mv": 163.03,
+     "predicted_s": 682.95,
+     "limit": "current",
+     "censored": false,
+     "late_s": 0.0,
+     "early_s": 2.0
+    },
+    "fixed": {
+     "scale": 1.15,
+     "landing_rmse_mv": 256.94,
+     "end_error_mv": 412.95,
+     "predicted_s": 737.45,
+     "limit": "current",
+     "censored": true,
+     "late_s": 29.95,
+     "early_s": 0.0
+    },
+    "endpoint": {
+     "scale": 1.3126,
+     "landing_rmse_mv": 180.54,
+     "end_error_mv": 303.4,
+     "predicted_s": 708.45,
+     "limit": "current",
+     "censored": false,
+     "late_s": 13.5,
+     "early_s": 0.0
+    },
+    "fit": {
+     "scale": 1.5653,
+     "landing_rmse_mv": 110.09,
+     "end_error_mv": 133.11,
+     "predicted_s": 678.95,
+     "limit": "current",
+     "censored": false,
+     "late_s": 0.0,
+     "early_s": 6.0
+    }
+   }
+  },
+  "VAH28": {
+   "recorded_s": 979.95,
+   "limit_bracket_s": null,
+   "capacity_ah": 2.4616,
+   "methods": {
+    "prior": {
+     "scale": 1.2281,
+     "landing_rmse_mv": 63.52,
+     "end_error_mv": 1.77,
+     "predicted_s": 979.96,
+     "limit": null,
+     "censored": false,
+     "late_s": null,
+     "early_s": 0.0
+    },
+    "fixed": {
+     "scale": 1.15,
+     "landing_rmse_mv": 95.98,
+     "end_error_mv": 47.05,
+     "predicted_s": 979.96,
+     "limit": null,
+     "censored": false,
+     "late_s": null,
+     "early_s": 0.0
+    },
+    "endpoint": {
+     "scale": 1.3059,
+     "landing_rmse_mv": 45.43,
+     "end_error_mv": -43.3,
+     "predicted_s": 979.96,
+     "limit": null,
+     "censored": false,
+     "late_s": null,
+     "early_s": 0.0
+    },
+    "fit": {
+     "scale": 1.5316,
+     "landing_rmse_mv": 119.67,
+     "end_error_mv": -174.12,
+     "predicted_s": 932.46,
+     "limit": "voltage",
+     "censored": false,
+     "late_s": null,
+     "early_s": 47.5
+    }
+   }
+  },
+  "VAH30": {
+   "recorded_s": 979.95,
+   "limit_bracket_s": [
+    904.95,
+    914.95
+   ],
+   "capacity_ah": 2.5106,
+   "methods": {
+    "prior": {
+     "scale": 1.1234,
+     "landing_rmse_mv": 43.62,
+     "end_error_mv": -60.36,
+     "predicted_s": 920.45,
+     "limit": "current",
+     "censored": false,
+     "late_s": 5.5,
+     "early_s": 0.0
+    },
+    "fixed": {
+     "scale": 1.15,
+     "landing_rmse_mv": 46.91,
+     "end_error_mv": -77.65,
+     "predicted_s": 915.45,
+     "limit": "current",
+     "censored": false,
+     "late_s": 0.5,
+     "early_s": 0.0
+    },
+    "endpoint": {
+     "scale": 1.1702,
+     "landing_rmse_mv": 52.33,
+     "end_error_mv": -90.79,
+     "predicted_s": 911.45,
+     "limit": "current",
+     "censored": false,
+     "late_s": 0.0,
+     "early_s": 0.0
+    },
+    "fit": {
+     "scale": 1.3654,
+     "landing_rmse_mv": 147.78,
+     "end_error_mv": -217.79,
+     "predicted_s": 884.95,
+     "limit": "current",
+     "censored": false,
+     "late_s": 0.0,
+     "early_s": 20.0
+    }
+   }
+  }
+ },
+ "sha256": {
+  "docs/flight/study.json": "ce347762e3a8204e314c9d93f989e700aee1a4803a31f2a29b23ecca9ee30f40",
+  "docs/flight/aged.json": "0e6478f696de858519148c32dedc38da126d4d656088089595bf8213862d3cfa",
+  "docs/flight/transfer.json": "6766365de40f8f43b81b78a8481649ae4aad48143ff3c39157672dcfef7037ef",
+  "docs/flight/sensitivity.json": "c9eda1e0957fa4cafae5e074a4bcf5f4f42eeea6d8e0575b261e92f23065c245",
+  "src/battlab/flight/cells.json": "82c20dd7488bdcc7c5de16ddb707e276e0ab0924a17fa8c3f42187d11ce43ef2",
+  "docs/flight/data/VAH01.csv": "cc9b32c1918a034443b47e368e7c0aa43a410388ced4af630f5f4188d4605f07",
+  "docs/flight/data/VAH15.csv": "44e8d54b4c808b1fb750d73f91d85e2289ddf4fa62fc2703ff14bb22396d6936",
+  "docs/flight/data/VAH27.csv": "7a8f0f0ab42ba9b1c1869f04dc62574e1f0dda8b657cff9bf598c1853b066225",
+  "docs/flight/data/VAH22.csv": "c062a93c973c072816d932ace4df297d73d1016135359247e53ba7d92afb30a1",
+  "docs/flight/data/VAH26.csv": "9c99224f780037a3977e92d50eb59efbcc42d90a090977074283b5c3befb294c",
+  "docs/flight/data/VAH28.csv": "4ed6ae626a56fea8987336b627b650e424b52cd53098b584c3e4206917224995",
+  "docs/flight/data/VAH30.csv": "c535b408e5c1b86bc2508276152f20e12f71430dad22606ffaa324c2797b0ea4"
+ }
+}

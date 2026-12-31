@@ -1,0 +1,1516 @@
+{
+ "drive_target": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1510372395301354,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 37.114360004140195
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.032826181500642,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 41.19890805926776
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1008644875689884,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 44.15000961952331
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.9547684984817715,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.00477957371813
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9630557475041197,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 47.73950902065269
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9151227211204978,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.982118849843644
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 391.9795474635416,
+    "hottest_C": 26.629959861896893,
+    "peak_A": 19.494984978718822,
+    "end_weak_soc": 0.9553295070829433,
+    "after_wire_W_per_cell": 75.65975633432411,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 335.77981220654937,
+    "hottest_C": 36.63077319519964,
+    "peak_A": 13.002763790209773,
+    "end_weak_soc": 0.407492773811146,
+    "after_wire_W_per_cell": 43.22837211527472,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 326.1945638705969,
+    "hottest_C": 37.32883819952159,
+    "peak_A": 29.28327230185775,
+    "end_weak_soc": 0.3939916016985852,
+    "after_wire_W_per_cell": 94.57469541790515,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 316.46832348173615,
+    "hottest_C": 41.661165854125905,
+    "peak_A": 19.694243320397565,
+    "end_weak_soc": 0.2869069359460722,
+    "after_wire_W_per_cell": 61.7089521371049,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 294.4273948331703,
+    "hottest_C": 49.982118849843644,
+    "peak_A": 35.68706188798402,
+    "end_weak_soc": 0.17456651767858555,
+    "after_wire_W_per_cell": 104.03216495969566,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "ordinary_loss": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1156485271309498,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 38.433436877933886
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.9826876741268045,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 42.99818025238593
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.07940829862554,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 45.63148150333526
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.9111700404886798,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 51.10588108098991
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9158858780053167,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.7122736359229
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 28,
+    "first_failure_start_s": 1558.125,
+    "limit": "voltage"
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 391.5370032944691,
+    "hottest_C": 26.698865985377992,
+    "peak_A": 19.956413098249453,
+    "end_weak_soc": 0.954281643146252,
+    "after_wire_W_per_cell": 77.3631107029215,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 332.7326282012975,
+    "hottest_C": 37.428984364577445,
+    "peak_A": 13.547892071443414,
+    "end_weak_soc": 0.3862098058980398,
+    "after_wire_W_per_cell": 44.631937975434624,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 323.10798576611205,
+    "hottest_C": 38.198948680338496,
+    "peak_A": 30.228571117130898,
+    "end_weak_soc": 0.37227125805712785,
+    "after_wire_W_per_cell": 96.70388837865188,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 314.1246949115582,
+    "hottest_C": 42.97759866019101,
+    "peak_A": 20.40257456026534,
+    "end_weak_soc": 0.2610140462148881,
+    "after_wire_W_per_cell": 63.45497533815493,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 289.58866282162,
+    "hottest_C": 52.46329503254839,
+    "peak_A": 37.100216196951635,
+    "end_weak_soc": 0.1443821792564623,
+    "after_wire_W_per_cell": 106.37427721651707,
+    "violation": "voltage"
+   }
+  },
+  "model_pass": false
+ },
+ "light_controller": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.156555041009903,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 36.92166392907293
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.042553823079656,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 40.928331219347065
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1047163402430336,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 43.94780775941667
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.9635722391060764,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 48.722135105786435
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9700464017059387,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 47.540131844204005
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.920111371355105,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.76534964403633
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 391.98693768815076,
+    "hottest_C": 26.628824643905414,
+    "peak_A": 19.487284428260534,
+    "end_weak_soc": 0.9553469987755888,
+    "after_wire_W_per_cell": 75.63129650387955,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 336.42850875395794,
+    "hottest_C": 36.47423215229504,
+    "peak_A": 12.885714734285651,
+    "end_weak_soc": 0.4118618141301869,
+    "after_wire_W_per_cell": 42.921997943412066,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 326.79485129279044,
+    "hottest_C": 37.164929970549984,
+    "peak_A": 29.21848721251698,
+    "end_weak_soc": 0.39839092740385945,
+    "after_wire_W_per_cell": 94.53912062984944,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 316.7964519417305,
+    "hottest_C": 41.52975873351392,
+    "peak_A": 19.826779474578277,
+    "end_weak_soc": 0.2906249867007513,
+    "after_wire_W_per_cell": 62.188647435421174,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 294.9312485068656,
+    "hottest_C": 49.76534964403633,
+    "peak_A": 35.61269399275526,
+    "end_weak_soc": 0.1785192160020434,
+    "after_wire_W_per_cell": 103.99303269283439,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "energy_only": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.14690576102251,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 37.25479398473218
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.027166326482435,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 41.395253145318
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.098710884517254,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 44.30602366368295
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.9481338939406774,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.224732905737305
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9533315065441688,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 48.080089394239266
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9073495904949915,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 50.39598237609991
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 391.9681149249887,
+    "hottest_C": 26.63171702291014,
+    "peak_A": 19.506897932227726,
+    "end_weak_soc": 0.9553024472158824,
+    "after_wire_W_per_cell": 75.70378228246982,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 335.300581237191,
+    "hottest_C": 36.74770772558967,
+    "peak_A": 13.088920033087506,
+    "end_weak_soc": 0.40427117175185484,
+    "after_wire_W_per_cell": 43.452697968924326,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 325.7475313086946,
+    "hottest_C": 37.45182474872523,
+    "peak_A": 29.340521706378023,
+    "end_weak_soc": 0.3907435348806521,
+    "after_wire_W_per_cell": 94.62972785308727,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 315.8868523767779,
+    "hottest_C": 41.93916443037228,
+    "peak_A": 20.01326372422757,
+    "end_weak_soc": 0.28188927886151144,
+    "after_wire_W_per_cell": 62.59333548151078,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 293.64230863999416,
+    "hottest_C": 50.395982376099894,
+    "peak_A": 35.803296919884254,
+    "end_weak_soc": 0.1691875224022981,
+    "after_wire_W_per_cell": 104.092700638396,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "boost": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1931784130446355,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 35.49132416454543
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.0832599574241994,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 39.03373682013014
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.149711975103826,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 42.32731783457579
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.0265778159937864,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 46.44084349426762
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 3.0249980966769883,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 45.54108933936899
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9832216554934075,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 47.38315707590991
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 392.65936829409725,
+    "hottest_C": 26.52767009759108,
+    "peak_A": 18.78744863659799,
+    "end_weak_soc": 0.9569372572783231,
+    "after_wire_W_per_cell": 73.04027439113229,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 339.9093400824734,
+    "hottest_C": 35.71743850876872,
+    "peak_A": 12.327800373461594,
+    "end_weak_soc": 0.43394778270634904,
+    "after_wire_W_per_cell": 41.488460293186066,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 330.4726338125364,
+    "hottest_C": 36.32991880466552,
+    "peak_A": 27.90347429225056,
+    "end_weak_soc": 0.4210829124174898,
+    "after_wire_W_per_cell": 91.30034298891536,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 321.6347341210028,
+    "hottest_C": 40.14869209899314,
+    "peak_A": 18.6548567354004,
+    "end_weak_soc": 0.31934882887684657,
+    "after_wire_W_per_cell": 59.40643451639489,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 301.3053872048342,
+    "hottest_C": 47.38315707590991,
+    "peak_A": 33.66507383146368,
+    "end_weak_soc": 0.21276973372761046,
+    "after_wire_W_per_cell": 100.43037728780689,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "bench": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.170312931311172,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 36.34174335173755
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.0644690413609768,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 40.152089329738985
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1205484133092485,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 43.2479284134637
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.9905609657967203,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 47.74555364927207
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9963047184363036,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 46.604178178484794
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9468860492026376,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 48.64321833162644
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 392.33754280670047,
+    "hottest_C": 26.57555629132599,
+    "peak_A": 19.12219181884369,
+    "end_weak_soc": 0.9561764657243108,
+    "after_wire_W_per_cell": 74.28073021072785,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 337.58136307110055,
+    "hottest_C": 36.19907111044262,
+    "peak_A": 12.697235545678359,
+    "end_weak_soc": 0.4196734408427202,
+    "after_wire_W_per_cell": 42.439109730147976,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 328.17024848083014,
+    "hottest_C": 36.85445792959103,
+    "peak_A": 28.576454546129234,
+    "end_weak_soc": 0.4064971408175306,
+    "after_wire_W_per_cell": 92.85091276340981,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 318.66475262204466,
+    "hottest_C": 40.92769571635212,
+    "peak_A": 19.18939977302854,
+    "end_weak_soc": 0.30209453567649047,
+    "after_wire_W_per_cell": 60.54440922413533,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 297.6354909694664,
+    "hottest_C": 48.64321833162644,
+    "peak_A": 34.658959435294925,
+    "end_weak_soc": 0.1927763916020701,
+    "after_wire_W_per_cell": 102.1360040397508,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "bench_both": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.166986375122975,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 36.47672523973113
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.060278879861955,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 40.33494266128195
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1059668766114985,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 43.85952172185752
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.965025153237953,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 48.60792638160571
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.973524794267668,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 47.36236849694285
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9230381459175208,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.56856059701137
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 392.1636980833895,
+    "hottest_C": 26.601826649206124,
+    "peak_A": 19.30317126557595,
+    "end_weak_soc": 0.9557652487273595,
+    "after_wire_W_per_cell": 74.95052503213144,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 336.10855033732474,
+    "hottest_C": 36.54901671265741,
+    "peak_A": 12.953111154650289,
+    "end_weak_soc": 0.4097530823491186,
+    "after_wire_W_per_cell": 43.10545953017553,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 326.654392831647,
+    "hottest_C": 37.23095219411048,
+    "peak_A": 28.96793673362122,
+    "end_weak_soc": 0.3963964643986354,
+    "after_wire_W_per_cell": 93.6881562901643,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 316.9449500477556,
+    "hottest_C": 41.47651305147355,
+    "peak_A": 19.511550873621832,
+    "end_weak_soc": 0.29030004097499235,
+    "after_wire_W_per_cell": 61.2285892771715,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 295.2268527376696,
+    "hottest_C": 49.56856059701136,
+    "peak_A": 35.25680021080665,
+    "end_weak_soc": 0.17928940146352954,
+    "after_wire_W_per_cell": 103.05697191918073,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "grid_fairing": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.135278705417389,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 37.650248474028345
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.0124980947866646,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 41.93938855905533
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.0926056322949895,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 44.74826630945076
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.934348032729186,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.863613383491575
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9382862612612834,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 48.61718363705948
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.893322235416247,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 51.12064068222245
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 391.8697487458412,
+    "hottest_C": 26.64688527540095,
+    "peak_A": 19.60940862138512,
+    "end_weak_soc": 0.9550696145850467,
+    "after_wire_W_per_cell": 76.08251514372989,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 334.2143844676556,
+    "hottest_C": 37.027285927441255,
+    "peak_A": 13.285799443647637,
+    "end_weak_soc": 0.3967152499231982,
+    "after_wire_W_per_cell": 43.963418645736695,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 324.6665530426489,
+    "hottest_C": 37.751727488894424,
+    "peak_A": 29.585485313709277,
+    "end_weak_soc": 0.3830743774796761,
+    "after_wire_W_per_cell": 95.10314392966237,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 315.1880744270015,
+    "hottest_C": 42.350045113931145,
+    "peak_A": 20.158465946231228,
+    "end_weak_soc": 0.2732999491310465,
+    "after_wire_W_per_cell": 62.90800064351387,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 292.22554577704096,
+    "hottest_C": 51.12064068222245,
+    "peak_A": 36.15686391307825,
+    "end_weak_soc": 0.1594984758526331,
+    "after_wire_W_per_cell": 104.6134583226286,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "grid_stock": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.0559864341999257,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 41.715338026182195
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 14,
+    "first_failure_start_s": 1566.875,
+    "limit": "voltage"
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.973549040223843,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.80613415270381
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 175,
+    "first_failure_start_s": 1466.25,
+    "limit": "voltage"
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 211,
+    "first_failure_start_s": 1443.75,
+    "limit": "voltage"
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 333,
+    "first_failure_start_s": 1367.5,
+    "limit": "voltage"
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 390.7203382068278,
+    "hottest_C": 26.832833771511908,
+    "peak_A": 20.82133290877732,
+    "end_weak_soc": 0.9523174601632296,
+    "after_wire_W_per_cell": 80.54770530727156,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 325.24567299548875,
+    "hottest_C": 39.74340877270415,
+    "peak_A": 14.973582848688832,
+    "end_weak_soc": 0.3317828974497857,
+    "after_wire_W_per_cell": 48.21874287896541,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 315.34393435478137,
+    "hottest_C": 40.649751488465505,
+    "peak_A": 32.24779894958157,
+    "end_weak_soc": 0.31691671048809067,
+    "after_wire_W_per_cell": 100.68463163408944,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 300.25921598829626,
+    "hottest_C": 47.84376514565217,
+    "peak_A": 24.42973332519376,
+    "end_weak_soc": 0.18552010202415917,
+    "after_wire_W_per_cell": 72.62626311906759,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 267.4398316999874,
+    "hottest_C": 62.80067490590039,
+    "peak_A": 41.826464305794985,
+    "end_weak_soc": 0.05728325607644707,
+    "after_wire_W_per_cell": 110.75309479749839,
+    "violation": "voltage"
+   }
+  },
+  "model_pass": false
+ },
+ "mid_copper_both": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1604214479168142,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 36.7471316123567
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.04952268383703,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 40.69916262906249
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.100724104034809,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 44.16196182293497
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.9535304082406446,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.02513269399049
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.961730801258253,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 47.767395535419475
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9141629418649937,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 50.0193085179452
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 392.03054798248957,
+    "hottest_C": 26.622136181103436,
+    "peak_A": 19.441847380547422,
+    "end_weak_soc": 0.9554502114818433,
+    "after_wire_W_per_cell": 75.46334735037561,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 335.5607080292431,
+    "hottest_C": 36.68333153543129,
+    "peak_A": 13.045110139714755,
+    "end_weak_soc": 0.40603681111354817,
+    "after_wire_W_per_cell": 43.34085539408064,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 326.03991113367096,
+    "hottest_C": 37.38023325993369,
+    "peak_A": 29.22110845220693,
+    "end_weak_soc": 0.3925638919300918,
+    "after_wire_W_per_cell": 94.32918418796952,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 316.34362743178394,
+    "hottest_C": 41.71082001709379,
+    "peak_A": 19.671516185411555,
+    "end_weak_soc": 0.2855908606185486,
+    "after_wire_W_per_cell": 61.613453338377695,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 294.3304571283644,
+    "hottest_C": 50.01930851794519,
+    "peak_A": 35.606143059509634,
+    "end_weak_soc": 0.1734977858393744,
+    "after_wire_W_per_cell": 103.76210260676646,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "grid_bench_both": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.184346007257769,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 35.79885411273955
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.076776384443117,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 39.433239279678645
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.124788656243024,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 43.070507562015635
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.9966050119882928,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 47.49962443040993
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 3.000020961275336,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 46.46288207572632
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9510551092151243,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 48.483982640897715
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 392.4876800789996,
+    "hottest_C": 26.553096728127517,
+    "peak_A": 18.96598550539713,
+    "end_weak_soc": 0.9565314533229282,
+    "after_wire_W_per_cell": 73.70213516262629,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 337.676418804947,
+    "hottest_C": 36.176095415167694,
+    "peak_A": 12.688691772526612,
+    "end_weak_soc": 0.4203258411227677,
+    "after_wire_W_per_cell": 42.42249502046107,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 328.38804292702815,
+    "hottest_C": 36.820630339483785,
+    "peak_A": 28.335058978835086,
+    "end_weak_soc": 0.40725997327364316,
+    "after_wire_W_per_cell": 92.12766895328286,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 318.77406713129875,
+    "hottest_C": 40.89586776623087,
+    "peak_A": 19.198791726587114,
+    "end_weak_soc": 0.30279944254068086,
+    "after_wire_W_per_cell": 60.59482101674148,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 298.05656603072765,
+    "hottest_C": 48.483982640897715,
+    "peak_A": 34.340407785730555,
+    "end_weak_soc": 0.19443402862926523,
+    "after_wire_W_per_cell": 101.34043584861115,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "fine_both": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1599386269796534,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 36.782642022924115
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.0489053166758997,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 40.74117802462999
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.0996582715708634,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 44.236163850614126
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.9515027448848126,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.12373985727692
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.9629295264764837,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 47.722659602800114
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.913805267522357,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 50.03615172099014
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 391.9448184895707,
+    "hottest_C": 26.635301409989694,
+    "peak_A": 19.531174676103053,
+    "end_weak_soc": 0.9552473043445667,
+    "after_wire_W_per_cell": 75.79349221102285,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 335.6144074546334,
+    "hottest_C": 36.67125849897553,
+    "peak_A": 13.030769678542397,
+    "end_weak_soc": 0.4063756713743274,
+    "after_wire_W_per_cell": 43.300139052889065,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 326.01476613553194,
+    "hottest_C": 37.37351880119168,
+    "peak_A": 29.351211618628398,
+    "end_weak_soc": 0.3928432741946722,
+    "after_wire_W_per_cell": 94.74186526377856,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 316.4477010192658,
+    "hottest_C": 41.67359482441996,
+    "peak_A": 19.603137474104958,
+    "end_weak_soc": 0.28623795447835176,
+    "after_wire_W_per_cell": 61.41948303411026,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 294.2943320197581,
+    "hottest_C": 50.03615172099014,
+    "peak_A": 35.76630633205378,
+    "end_weak_soc": 0.17365256788580033,
+    "after_wire_W_per_cell": 104.21605179015643,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "balanced_both": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.168993903492349,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 36.38482339918152
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.062711166877701,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 40.21449976690393
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1077075103568688,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 43.76958325653174
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.968035005947751,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 48.48646196212339
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.977020725715901,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 47.23349685804129
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.925161979069765,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.456009170706565
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 392.2333193091625,
+    "hottest_C": 26.591272360619083,
+    "peak_A": 19.230681515287703,
+    "end_weak_soc": 0.9559299477834704,
+    "after_wire_W_per_cell": 74.68231726058072,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 336.1683244919233,
+    "hottest_C": 36.53379979087294,
+    "peak_A": 12.94602466770814,
+    "end_weak_soc": 0.41017357230307033,
+    "after_wire_W_per_cell": 43.08953882549051,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 326.76953287057813,
+    "hottest_C": 37.21037221739494,
+    "peak_A": 28.854105434250158,
+    "end_weak_soc": 0.39686908451680164,
+    "after_wire_W_per_cell": 93.3528965757259,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 317.0502030046472,
+    "hottest_C": 41.43587413359447,
+    "peak_A": 19.467416269994303,
+    "end_weak_soc": 0.2910103317563023,
+    "after_wire_W_per_cell": 61.110379013640106,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 295.44135988604626,
+    "hottest_C": 49.45600917070656,
+    "peak_A": 35.10512818368929,
+    "end_weak_soc": 0.18046946047204224,
+    "after_wire_W_per_cell": 102.68818623329848,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "uniform17": {
+  "initial_floor_V": 290.88,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1507135495530347,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 37.149193312196516
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.0324565172176374,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 41.238486191021856
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.095740846957181,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 44.51449118576098
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 2.942131898478,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.51023130341602
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.923340539479452,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 49.550388703321104
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 2.892678554132347,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 51.31213104110531
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 391.773445855004,
+    "hottest_C": 26.66182182406163,
+    "peak_A": 19.70979910960096,
+    "end_weak_soc": 0.9548416198143841,
+    "after_wire_W_per_cell": 76.45322687404222,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 335.29220412278346,
+    "hottest_C": 36.752067840376405,
+    "peak_A": 13.079938745290326,
+    "end_weak_soc": 0.40416548910916267,
+    "after_wire_W_per_cell": 43.42179694751873,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 325.57098907025147,
+    "hottest_C": 37.46990681216078,
+    "peak_A": 29.64705153985658,
+    "end_weak_soc": 0.3904976759510586,
+    "after_wire_W_per_cell": 95.56653359255277,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 314.7176236336755,
+    "hottest_C": 42.48260779401385,
+    "peak_A": 21.19933257607957,
+    "end_weak_soc": 0.2752436749881388,
+    "after_wire_W_per_cell": 66.05746109865083,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 292.1605339673671,
+    "hottest_C": 51.31213104110531,
+    "peak_A": 36.341122936606205,
+    "end_weak_soc": 0.1608810752310612,
+    "after_wire_W_per_cell": 105.12318695180805,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ },
+ "uniform29": {
+  "initial_floor_V": 315.0,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.3131172353395897,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 31.62117236962625
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.20401082145856,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 34.18072159251447
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.272257320524588,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 38.297248269509765
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.1616061301759846,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 41.093160219779705
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 3.129321365679102,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 41.379917452000626
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 55,
+    "first_failure_start_s": 1541.25,
+    "limit": "voltage"
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 394.6900931980417,
+    "hottest_C": 26.254554074168034,
+    "peak_A": 16.73559760204023,
+    "end_weak_soc": 0.9616011912784639,
+    "after_wire_W_per_cell": 65.39974828984334,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 349.2797511365847,
+    "hottest_C": 34.1299400355367,
+    "peak_A": 10.740784752685467,
+    "end_weak_soc": 0.49935956985736785,
+    "after_wire_W_per_cell": 37.14394678643169,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 341.2466725630059,
+    "hottest_C": 34.464700886017994,
+    "peak_A": 24.195747198291706,
+    "end_weak_soc": 0.48818942951786815,
+    "after_wire_W_per_cell": 81.74968536230418,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 331.5271031508533,
+    "hottest_C": 37.165629326146224,
+    "peak_A": 17.21489860128102,
+    "end_weak_soc": 0.3942949058338906,
+    "after_wire_W_per_cell": 56.50698479523144,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 313.06965944156866,
+    "hottest_C": 42.37134918043427,
+    "peak_A": 29.010764121801266,
+    "end_weak_soc": 0.3022394428380772,
+    "after_wire_W_per_cell": 89.9246538985346,
+    "violation": "voltage"
+   }
+  },
+  "model_pass": false
+ },
+ "uniform30": {
+  "initial_floor_V": 315.0,
+  "checks": {
+   "new": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.328965985043141,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 31.262167687849978
+   },
+   "worn": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.2181296962211077,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 33.684023931246955
+   },
+   "hot day": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.286392475058268,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 37.8856281341418
+   },
+   "worn hot": {
+    "endings": 2401,
+    "failed": 0,
+    "min_landing_path_V": 3.180562480239548,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 40.56632533490464
+   },
+   "motor out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 3.148841193996492,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 40.84363425999336
+   },
+   "pack out": {
+    "endings": 2521,
+    "failed": 0,
+    "min_landing_path_V": 3.1204835303505436,
+    "worst_start_s": 1575.0,
+    "max_landing_path_C": 41.786229870408924
+   }
+  },
+  "late_path": {
+   "takeoff": {
+    "seconds": 75,
+    "bus_V": 394.9401618838236,
+    "hottest_C": 26.224159497935375,
+    "peak_A": 16.489437542792956,
+    "end_weak_soc": 0.9621608658540968,
+    "after_wire_W_per_cell": 64.47862507449344,
+    "violation": ""
+   },
+   "loiter": {
+    "seconds": 1500.0,
+    "bus_V": 350.3942836342107,
+    "hottest_C": 34.00119252746303,
+    "peak_A": 10.55582304276872,
+    "end_weak_soc": 0.5071125925592878,
+    "after_wire_W_per_cell": 36.62079260634109,
+    "violation": ""
+   },
+   "isolate": {
+    "seconds": 15,
+    "bus_V": 342.4323656507469,
+    "hottest_C": 34.31836510012394,
+    "peak_A": 23.77236275602924,
+    "end_weak_soc": 0.49613808593472286,
+    "after_wire_W_per_cell": 80.5982813431168,
+    "violation": ""
+   },
+   "divert": {
+    "seconds": 180,
+    "bus_V": 332.9392709558624,
+    "hottest_C": 36.807964905194005,
+    "peak_A": 16.900446356508514,
+    "end_weak_soc": 0.40393479815768685,
+    "after_wire_W_per_cell": 55.711111769946484,
+    "violation": ""
+   },
+   "land": {
+    "seconds": 105,
+    "bus_V": 315.1688365654049,
+    "hottest_C": 41.786229870408924,
+    "peak_A": 28.41165755727255,
+    "end_weak_soc": 0.3136337365116756,
+    "after_wire_W_per_cell": 88.65810947742847,
+    "violation": ""
+   }
+  },
+  "model_pass": true
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "mode": "ISOLATED_SEARCH",
+ "problem_anchor": "Increase planned airborne seconds, verified at the same severe SA88 duty and cost.",
+ "hard_constraints": "95 kg pilot, parachute, heavy isolation, 280 kg, 5 m, 25 C start, 35 C hot air, 90% retirement, 102 A / 60 C / weak cell 2.5 V / after wire max(2.88 per cell, 290.88 V); full charge <=450 V. Full landing, hold, retry, pack loss and motor loss.",
+ "common_verifier": "Recompute every installed component and paired duty with the same inputs. Gain above 2% after 10 s, no per-case regression. Report all power caps separately.",
+ "quantifier_lock": "Modeled six cases, same mission speed, nominal and sampled angular and wake envelope, all represented failure-start times. No dynamic flight claim.",
+ "niche_axes": [
+  "mass and peak torque slack",
+  "assumed drive and rotor coefficients"
+ ],
+ "perspectives": [
+  {
+   "lever": "objective",
+   "operator": "inverse electrical capability",
+   "core_invariant": "For any plan the limiting leg upper-bounds tolerable extra constant bus watts. Copper loss still depends on current."
+  },
+  {
+   "lever": "archive",
+   "operator": "equal-torque drive scaling",
+   "core_invariant": "At fixed rotor duties and peak torque below 3 kg, g^(1/4) iron trades against g^(-3/4) copper power."
+  },
+  {
+   "lever": "representation",
+   "operator": "force and profile work balance",
+   "core_invariant": "The same pitch and chord must support lift and shaft torque on both polar sets. No credit for missing sections."
+  }
+ ],
+ "review_mode": "BLIND_VERIFIED",
+ "blind_judge_receipt": {
+  "subagent_executed": true,
+  "provenance_stripped": true,
+  "anonymized_payloads": [
+   "A. Sweep DC demand and independently verify dropout.",
+   "B. Check equal-torque speed and heat trade.",
+   "C. Re-trim fixed blades using measured section polars."
+  ],
+  "falsifiers": {
+   "A": "PASS",
+   "B": "NEEDS_GROUNDING",
+   "C": "PASS"
+  },
+  "scope": "Blind review of the three diagnostic methods only. No flight evidence."
+ },
+ "candidates": [
+  {
+   "id": "A",
+   "stage1_verdict": "NEEDS_GROUNDING",
+   "unverified_claims": [
+    "absolute inverter demand, aged SA88 and sharing during isolation"
+   ]
+  },
+  {
+   "id": "B",
+   "stage1_verdict": "DEFERRED",
+   "unverified_claims": [
+    "coupled gearbox mass, drive loss map and sustained thermal rating"
+   ]
+  },
+  {
+   "id": "C",
+   "stage1_verdict": "NEEDS_GROUNDING",
+   "unverified_claims": [
+    "full rotor in crossflow, installed interference and control authority"
+   ]
+  }
+ ],
+ "stage2_pareto_frontier": [],
+ "synthesis": {
+  "type": "EMPTY_FRONTIER",
+  "empty_frontier_reported": true
+ },
+ "final_recommendation": {
+  "selected_id": null,
+  "summary": "No flight hardware is verified. Use the available polars first and the voltage test on the remaining fixed installation."
+ }
+}

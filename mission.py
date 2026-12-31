@@ -182,6 +182,15 @@ def _wake_table(arms, stacked, heading, rear_up=0.0, gap=0.25, spacing=1.05):
     """Cruise induced power over that of the same rotors flying alone, against the slope at which the wake sinks (0 to 1.5).
 
     Far-wake wing theory (Munk): fore-and-aft distance does not matter, only sideways and vertical distance to the other wakes. Elliptic loading."""
+    ring = spacing / (2 * np.sin(np.pi / arms))
+    a = 2 * np.pi * np.arange(arms) / arms + (np.pi / arms if heading == "edge" else 0.0)
+    front = np.cos(a).max()
+    at_ = [(ring * np.cos(x), ring * np.sin(x), k * gap + rear_up * (1 - np.cos(x) / front) / 2) for x in a for k in range(2 if stacked else 1)]
+    return _wake_at(at_)
+
+
+def _wake_at(at_):
+    """Same wake calculation for arbitrary rotor centres (x, y, z), in diameters."""
     t = (np.arange(200) + 0.5) / 200 * np.pi
     u, w = 0.5 * np.cos(t), np.sin(t) ** 2 / (np.sin(t) ** 2).sum()
 
@@ -189,10 +198,6 @@ def _wake_table(arms, stacked, heading, rear_up=0.0, gap=0.25, spacing=1.05):
         Z = (u + y) + 1j * (np.abs(z)[:, None] + 1e-9)
         return np.real(1 - Z / (np.sqrt(Z - 0.5) * np.sqrt(Z + 0.5))) @ w
 
-    ring = spacing / (2 * np.sin(np.pi / arms))
-    a = 2 * np.pi * np.arange(arms) / arms + (np.pi / arms if heading == "edge" else 0.0)
-    front = np.cos(a).max()
-    at_ = [(ring * np.cos(x), ring * np.sin(x), k * gap + rear_up * (1 - np.cos(x) / front) / 2) for x in a for k in range(2 if stacked else 1)]
     slopes = np.linspace(0, 1.5, 601)  # 31 points cut the corners of the curve and gave the best design 20 s too much
     return slopes, 1 + sum(felt(p[1] - q[1], p[2] - q[2] + (q[0] - p[0]) * slopes) for p in at_ for q in at_ if p is not q) / len(at_)
 

@@ -1,0 +1,152 @@
+[
+  {
+    "code": "n60",
+    "layers": 29,
+    "joint": false,
+    "add_mm": 102.28681966550282,
+    "diffusion": 3.0,
+    "max_power_error": 1.539673154526966e-07,
+    "result": "temperature",
+    "leg": "pack/land",
+    "end": {
+      "min_V": 3.57492198130459,
+      "peak_C": 60.751605533347856,
+      "soc": 0.3962304743758841,
+      "peak_A_m2": 96.91856622704798,
+      "elapsed": 104.99999999999977
+    }
+  },
+  {
+    "code": "n60",
+    "layers": 30,
+    "joint": false,
+    "add_mm": 111.61871232379359,
+    "diffusion": 3.0,
+    "max_power_error": 9.620434160417801e-08,
+    "result": "ok",
+    "leg": "all",
+    "min_V": 3.601593178131503,
+    "peak_C": 59.57917059495139,
+    "min_soc": 0.4182467670441592
+  },
+  {
+    "code": "n60",
+    "layers": 31,
+    "joint": false,
+    "add_mm": 120.95060405346925,
+    "diffusion": 3.0,
+    "max_power_error": 8.277603957829172e-08,
+    "result": "ok",
+    "leg": "all",
+    "min_V": 3.62857087226447,
+    "peak_C": 58.470851942774345,
+    "min_soc": 0.43868860276916344
+  },
+  {
+    "code": "n60",
+    "layers": 31,
+    "joint": false,
+    "add_mm": 120.95060405346925,
+    "diffusion": 0.32,
+    "max_power_error": 1.4394589342714426e-07,
+    "result": "temperature",
+    "leg": "pack/detect",
+    "end": {
+      "min_V": 3.6618714890589112,
+      "peak_C": 60.627113068140204,
+      "soc": 0.5729514374401286,
+      "peak_A_m2": 88.51293748853917,
+      "elapsed": 14.999999999999773
+    }
+  },
+  {
+    "code": "x40-29",
+    "layers": 35,
+    "joint": false,
+    "add_mm": 88.89072085936827,
+    "diffusion": 3.0,
+    "max_power_error": 6.089981839929592e-07,
+    "result": "temperature",
+    "leg": "pack/land",
+    "end": {
+      "min_V": 3.497062704566562,
+      "peak_C": 60.05803319654683,
+      "soc": 0.28590617122915885,
+      "peak_A_m2": 82.09185761369086,
+      "elapsed": 104.99999999999977
+    }
+  },
+  {
+    "code": "x40-29",
+    "layers": 36,
+    "joint": false,
+    "add_mm": 96.2401106776247,
+    "diffusion": 3.0,
+    "max_power_error": 4.2799293198392263e-07,
+    "result": "ok",
+    "leg": "all",
+    "min_V": 3.515831033322848,
+    "peak_C": 59.08835187857875,
+    "min_soc": 0.3078884062150904
+  },
+  {
+    "code": "x40-29",
+    "layers": 41,
+    "joint": false,
+    "add_mm": 132.9870523598806,
+    "diffusion": 3.0,
+    "max_power_error": 9.649203431827402e-07,
+    "result": "ok",
+    "leg": "all",
+    "min_V": 3.6037006768778057,
+    "peak_C": 54.9903139049448,
+    "min_soc": 0.40035717001888493
+  },
+  {
+    "code": "x40-29",
+    "layers": 41,
+    "joint": false,
+    "add_mm": 132.9870523598806,
+    "diffusion": 0.32,
+    "max_power_error": 3.5344139126536334e-07,
+    "result": "temperature",
+    "leg": "pack/divert",
+    "end": {
+      "min_V": 3.6223605063381648,
+      "peak_C": 64.57181691809762,
+      "soc": 0.457517444819839,
+      "peak_A_m2": 46.76404439135272,
+      "elapsed": 179.99999999999977
+    }
+  },
+  {
+    "code": "x40-29",
+    "layers": 37,
+    "joint": true,
+    "add_mm": 103.58949994995439,
+    "diffusion": 3.0,
+    "max_power_error": 6.876939853128761e-07,
+    "result": "temperature",
+    "leg": "pack/land",
+    "end": {
+      "min_V": 3.4610170880674334,
+      "peak_C": 60.256817380119344,
+      "soc": 0.2537050812399576,
+      "peak_A_m2": 86.30953252624693,
+      "elapsed": 104.99999999999977
+    }
+  },
+  {
+    "code": "x40-29",
+    "layers": 38,
+    "joint": true,
+    "add_mm": 110.9388887183504,
+    "diffusion": 3.0,
+    "max_power_error": 5.864671066557747e-07,
+    "result": "ok",
+    "leg": "all",
+    "min_V": 3.4803497552285254,
+    "peak_C": 59.29593309172799,
+    "min_soc": 0.2755396454983856
+  }
+]

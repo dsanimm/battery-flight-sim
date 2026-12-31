@@ -1,0 +1,182 @@
+{
+  "ordinary": {
+    "state_id": "95dedd212d84bf4569b0d776",
+    "N": 1280,
+    "above_proxy": 438,
+    "active_percentiles": [
+      0.7492798486760912,
+      0.8560731197614786,
+      0.9665214002622423
+    ],
+    "R_percentiles": [
+      3.7814422053863854,
+      14.640918677604509,
+      35.16230451626071
+    ],
+    "sampled": 96,
+    "start_C": null,
+    "design": {
+      "name": "ordinary",
+      "host": "NCM92",
+      "um": 64.0,
+      "eps": 0.25,
+      "V": 4.5,
+      "end": 2.8
+    },
+    "profile": "source",
+    "seed": 20261230,
+    "held_at_C": 25,
+    "activation_multiplier": null,
+    "ua_W_K": null,
+    "source_ua_W_kgK": null,
+    "installed_geometry": null,
+    "passed": 85,
+    "sampled_above_proxy": 38,
+    "passed_above_proxy": 33,
+    "outcomes": {
+      "pack/land / voltage": 9,
+      "all / ok": 85,
+      "pack/land / voltage at load change": 2
+    },
+    "face_m2_percentiles": [
+      197.65824038552825,
+      197.65824038552825,
+      197.65824038552825
+    ],
+    "worst_relative_power_error": 6.3314664475733196e-06
+  },
+  "base": {
+    "state_id": "f3e315fe60cc08d259d80f4a",
+    "N": 1280,
+    "above_proxy": 828,
+    "active_percentiles": [
+      0.8232547981941147,
+      0.9225689206028493,
+      0.9838855390811357
+    ],
+    "R_percentiles": [
+      5.476236792668953,
+      13.179117580483819,
+      33.09572038299214
+    ],
+    "sampled": 96,
+    "start_C": null,
+    "design": {
+      "name": "1 Base",
+      "host": "NCM92",
+      "um": 64.0,
+      "eps": 0.25,
+      "V": 4.4,
+      "end": 2.8
+    },
+    "profile": "source",
+    "seed": 20261230,
+    "held_at_C": 25,
+    "activation_multiplier": null,
+    "ua_W_K": null,
+    "source_ua_W_kgK": null,
+    "installed_geometry": null,
+    "passed": 94,
+    "sampled_above_proxy": 63,
+    "passed_above_proxy": 61,
+    "outcomes": {
+      "all / ok": 94,
+      "pack/land / voltage": 2
+    },
+    "face_m2_percentiles": [
+      203.5538665878605,
+      206.14157690293158,
+      208.42965768428118
+    ],
+    "worst_relative_power_error": 2.791159846249336e-06
+  },
+  "pulse": {
+    "state_id": "f0d6f0fd619de6de8db7b4e6",
+    "N": 1280,
+    "above_proxy": 714,
+    "active_percentiles": [
+      0.8289961806356965,
+      0.9074447730880559,
+      0.9465811445280278
+    ],
+    "R_percentiles": [
+      4.297520364648235,
+      7.733825180414026,
+      15.85586991958811
+    ],
+    "sampled": 96,
+    "start_C": null,
+    "design": {
+      "name": "5 Long life + pulses, foil at 75 and 150",
+      "host": "NCM92",
+      "um": 76.0,
+      "eps": 0.25,
+      "V": 4.4,
+      "end": 2.8
+    },
+    "profile": "source",
+    "seed": 20261230,
+    "held_at_C": 25,
+    "activation_multiplier": null,
+    "ua_W_K": null,
+    "source_ua_W_kgK": null,
+    "installed_geometry": null,
+    "passed": 96,
+    "sampled_above_proxy": 57,
+    "passed_above_proxy": 57,
+    "outcomes": {
+      "all / ok": 96
+    },
+    "face_m2_percentiles": [
+      183.7613882019703,
+      188.1331012910464,
+      191.8893548737293
+    ],
+    "worst_relative_power_error": 3.4297431588115046e-06
+  },
+  "all2": {
+    "state_id": "656ff678f4f47bd779ab0899",
+    "N": 1280,
+    "above_proxy": 361,
+    "active_percentiles": [
+      0.7279464342936682,
+      0.8626455403854782,
+      0.9308860599682802
+    ],
+    "R_percentiles": [
+      4.934728544647617,
+      9.846662911773025,
+      25.25936226036616
+    ],
+    "sampled": 96,
+    "start_C": 15.0,
+    "design": {
+      "name": "9 Everything, foil at 75 and 150",
+      "host": "NCM92",
+      "um": 76.0,
+      "eps": 0.29,
+      "V": 4.4,
+      "end": 2.8
+    },
+    "profile": "source",
+    "seed": 20261230,
+    "held_at_C": null,
+    "activation_multiplier": 1.0,
+    "ua_W_K": null,
+    "source_ua_W_kgK": 0.09,
+    "installed_geometry": null,
+    "passed": 95,
+    "sampled_above_proxy": 35,
+    "passed_above_proxy": 35,
+    "outcomes": {
+      "all / ok": 95,
+      "takeoff / voltage": 1
+    },
+    "face_m2_percentiles": [
+      198.4751264012474,
+      204.23532481499745,
+      209.87207709435236
+    ],
+    "worst_relative_power_error": 1.2843686871821802e-06
+  }
+}

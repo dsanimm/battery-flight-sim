@@ -1,0 +1,1516 @@
+{
+ "guarantee_class": "CONDITIONAL_INDEPENDENT_CHANNELS",
+ "uniform_audits": 0,
+ "zero_error_fdp_floor_95": 1.0,
+ "independent_physical_observations": 0,
+ "claim": "Conditional engineering simulation only. Shared model biases, no statistical guarantee.",
+ "budget_usd": 0,
+ "stock_104_fixed_kg": 181.63808708014108,
+ "rows": [
+  {
+   "packs": 5,
+   "series": 84,
+   "kg": 265.1128438108327,
+   "spare": 14.887156189167285,
+   "min_V": 290.88,
+   "charged_V": 352.8,
+   "pack_kg": 83.47475673069161,
+   "retained_cells": 336,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 255.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 220.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 85,
+   "kg": 265.94251992928923,
+   "spare": 14.057480070710767,
+   "min_V": 290.88,
+   "charged_V": 357.0,
+   "pack_kg": 84.30443284914813,
+   "retained_cells": 340,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 335.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 300.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 86,
+   "kg": 266.6382685177457,
+   "spare": 13.3617314822543,
+   "min_V": 290.88,
+   "charged_V": 361.2,
+   "pack_kg": 85.00018143760465,
+   "retained_cells": 344,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 425.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 380.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 87,
+   "kg": 267.3340171062023,
+   "spare": 12.665982893797718,
+   "min_V": 290.88,
+   "charged_V": 365.40000000000003,
+   "pack_kg": 85.69593002606118,
+   "retained_cells": 348,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 500.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 455.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 88,
+   "kg": 268.1636932246588,
+   "spare": 11.8363067753412,
+   "min_V": 290.88,
+   "charged_V": 369.6,
+   "pack_kg": 86.52560614451772,
+   "retained_cells": 352,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 580.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 530.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 89,
+   "kg": 268.8594418131153,
+   "spare": 11.140558186884675,
+   "min_V": 290.88,
+   "charged_V": 373.8,
+   "pack_kg": 87.22135473297423,
+   "retained_cells": 356,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 660.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 605.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 90,
+   "kg": 269.55519040157185,
+   "spare": 10.44480959842815,
+   "min_V": 290.88,
+   "charged_V": 378.0,
+   "pack_kg": 87.91710332143077,
+   "retained_cells": 360,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 725.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 670.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 91,
+   "kg": 270.38486652002837,
+   "spare": 9.615133479971632,
+   "min_V": 290.88,
+   "charged_V": 382.2,
+   "pack_kg": 88.74677943988729,
+   "retained_cells": 364,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 800.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 735.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 92,
+   "kg": 271.0806151084849,
+   "spare": 8.919384891515108,
+   "min_V": 290.88,
+   "charged_V": 386.40000000000003,
+   "pack_kg": 89.44252802834382,
+   "retained_cells": 368,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 875.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 805.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 93,
+   "kg": 271.7763636969414,
+   "spare": 8.223636303058584,
+   "min_V": 290.88,
+   "charged_V": 390.6,
+   "pack_kg": 90.13827661680034,
+   "retained_cells": 372,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 950.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 880.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 94,
+   "kg": 272.60603981539793,
+   "spare": 7.393960184602065,
+   "min_V": 290.88,
+   "charged_V": 394.8,
+   "pack_kg": 90.96795273525687,
+   "retained_cells": 376,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1015.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 945.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 95,
+   "kg": 273.30178840385446,
+   "spare": 6.698211596145541,
+   "min_V": 290.88,
+   "charged_V": 399.0,
+   "pack_kg": 91.6637013237134,
+   "retained_cells": 380,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1085.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1010.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 96,
+   "kg": 273.997536992311,
+   "spare": 6.002463007689016,
+   "min_V": 290.88,
+   "charged_V": 403.20000000000005,
+   "pack_kg": 92.35944991216994,
+   "retained_cells": 384,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1195.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1110.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 97,
+   "kg": 274.8272131107675,
+   "spare": 5.172786889232498,
+   "min_V": 290.88,
+   "charged_V": 407.40000000000003,
+   "pack_kg": 93.18912603062645,
+   "retained_cells": 388,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1280.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1190.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 98,
+   "kg": 275.5229616992241,
+   "spare": 4.4770383007759165,
+   "min_V": 290.88,
+   "charged_V": 411.6,
+   "pack_kg": 93.88487461908298,
+   "retained_cells": 392,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1350.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1250.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 99,
+   "kg": 276.21871028768055,
+   "spare": 3.781289712319449,
+   "min_V": 290.88,
+   "charged_V": 415.8,
+   "pack_kg": 94.5806232075395,
+   "retained_cells": 396,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1410.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1310.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 100,
+   "kg": 277.04838640613707,
+   "spare": 2.9516135938629304,
+   "min_V": 290.88,
+   "charged_V": 420.0,
+   "pack_kg": 95.41029932599602,
+   "retained_cells": 400,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1480.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1375.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 101,
+   "kg": 277.74413499459365,
+   "spare": 2.255865005406349,
+   "min_V": 290.88,
+   "charged_V": 424.20000000000005,
+   "pack_kg": 96.10604791445255,
+   "retained_cells": 404,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1550.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1445.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 102,
+   "kg": 278.4398835830502,
+   "spare": 1.5601164169498247,
+   "min_V": 293.76,
+   "charged_V": 428.40000000000003,
+   "pack_kg": 96.80179650290908,
+   "retained_cells": 408,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1575.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1465.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 103,
+   "kg": 279.26955970150664,
+   "spare": 0.7304402984933631,
+   "min_V": 296.64,
+   "charged_V": 432.6,
+   "pack_kg": 97.63147262136559,
+   "retained_cells": 412,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1600.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1490.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 104,
+   "kg": 279.9653082899632,
+   "spare": 0.03469171003678184,
+   "min_V": 299.52,
+   "charged_V": 436.8,
+   "pack_kg": 98.32722120982214,
+   "retained_cells": 416,
+   "eligible": true,
+   "conditions": {
+    "nominal": {
+     "s": 1620.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1515.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 105,
+   "kg": 280.66105687841974,
+   "spare": -0.6610568784197426,
+   "min_V": 302.4,
+   "charged_V": 441.0,
+   "pack_kg": 99.02296979827867,
+   "retained_cells": 420,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 1645.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1540.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 106,
+   "kg": 285.04662522723373,
+   "spare": -5.046625227233733,
+   "min_V": 305.28,
+   "charged_V": 445.20000000000005,
+   "pack_kg": 103.40853814709267,
+   "retained_cells": 424,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 1670.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1560.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 5,
+   "series": 107,
+   "kg": 285.74237381569026,
+   "spare": -5.742373815690257,
+   "min_V": 308.15999999999997,
+   "charged_V": 449.40000000000003,
+   "pack_kg": 104.10428673554918,
+   "retained_cells": 428,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 84,
+   "kg": 282.107795156971,
+   "spare": -2.107795156971008,
+   "min_V": 290.88,
+   "charged_V": 352.8,
+   "pack_kg": 100.46970807682993,
+   "retained_cells": 420,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 530.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 485.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 6,
+   "series": 85,
+   "kg": 283.1034064991188,
+   "spare": -3.103406499118819,
+   "min_V": 290.88,
+   "charged_V": 357.0,
+   "pack_kg": 101.46531941897776,
+   "retained_cells": 425,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 635.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 585.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 6,
+   "series": 86,
+   "kg": 283.9383048052667,
+   "spare": -3.9383048052666823,
+   "min_V": 290.88,
+   "charged_V": 361.2,
+   "pack_kg": 102.30021772512559,
+   "retained_cells": 430,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 735.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 675.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 6,
+   "series": 87,
+   "kg": 284.7732031114145,
+   "spare": -4.773203111414489,
+   "min_V": 290.88,
+   "charged_V": 365.40000000000003,
+   "pack_kg": 103.13511603127343,
+   "retained_cells": 435,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 830.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 765.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 6,
+   "series": 88,
+   "kg": 285.76881445356236,
+   "spare": -5.7688144535623564,
+   "min_V": 290.88,
+   "charged_V": 369.6,
+   "pack_kg": 104.13072737342127,
+   "retained_cells": 440,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 925.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 855.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 6,
+   "series": 89,
+   "kg": 286.60371275971016,
+   "spare": -6.603712759710163,
+   "min_V": 290.88,
+   "charged_V": 373.8,
+   "pack_kg": 104.9656256795691,
+   "retained_cells": 445,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 90,
+   "kg": 287.438611065858,
+   "spare": -7.4386110658580264,
+   "min_V": 290.88,
+   "charged_V": 378.0,
+   "pack_kg": 105.80052398571694,
+   "retained_cells": 450,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 91,
+   "kg": 288.43422240800584,
+   "spare": -8.434222408005837,
+   "min_V": 290.88,
+   "charged_V": 382.2,
+   "pack_kg": 106.79613532786475,
+   "retained_cells": 455,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 92,
+   "kg": 289.26912071415364,
+   "spare": -9.269120714153644,
+   "min_V": 290.88,
+   "charged_V": 386.40000000000003,
+   "pack_kg": 107.63103363401258,
+   "retained_cells": 460,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 93,
+   "kg": 290.1040190203015,
+   "spare": -10.104019020301507,
+   "min_V": 290.88,
+   "charged_V": 390.6,
+   "pack_kg": 108.46593194016042,
+   "retained_cells": 465,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 94,
+   "kg": 291.0996303624493,
+   "spare": -11.099630362449318,
+   "min_V": 290.88,
+   "charged_V": 394.8,
+   "pack_kg": 109.46154328230826,
+   "retained_cells": 470,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 95,
+   "kg": 291.9345286685972,
+   "spare": -11.934528668597181,
+   "min_V": 290.88,
+   "charged_V": 399.0,
+   "pack_kg": 110.29644158845609,
+   "retained_cells": 475,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 96,
+   "kg": 292.769426974745,
+   "spare": -12.769426974744988,
+   "min_V": 290.88,
+   "charged_V": 403.20000000000005,
+   "pack_kg": 111.13133989460391,
+   "retained_cells": 480,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 97,
+   "kg": 293.76503831689286,
+   "spare": -13.765038316892856,
+   "min_V": 290.88,
+   "charged_V": 407.40000000000003,
+   "pack_kg": 112.12695123675175,
+   "retained_cells": 485,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 98,
+   "kg": 294.59993662304066,
+   "spare": -14.599936623040662,
+   "min_V": 290.88,
+   "charged_V": 411.6,
+   "pack_kg": 112.96184954289957,
+   "retained_cells": 490,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 99,
+   "kg": 295.43483492918847,
+   "spare": -15.434834929188469,
+   "min_V": 290.88,
+   "charged_V": 415.8,
+   "pack_kg": 113.7967478490474,
+   "retained_cells": 495,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 100,
+   "kg": 296.43044627133634,
+   "spare": -16.430446271336336,
+   "min_V": 290.88,
+   "charged_V": 420.0,
+   "pack_kg": 114.79235919119525,
+   "retained_cells": 500,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 101,
+   "kg": 297.26534457748414,
+   "spare": -17.265344577484143,
+   "min_V": 290.88,
+   "charged_V": 424.20000000000005,
+   "pack_kg": 115.62725749734307,
+   "retained_cells": 505,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 2060.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 1935.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 6,
+   "series": 102,
+   "kg": 298.100242883632,
+   "spare": -18.100242883632006,
+   "min_V": 293.76,
+   "charged_V": 428.40000000000003,
+   "pack_kg": 116.46215580349092,
+   "retained_cells": 510,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 103,
+   "kg": 299.0958542257798,
+   "spare": -19.095854225779817,
+   "min_V": 296.64,
+   "charged_V": 432.6,
+   "pack_kg": 117.45776714563874,
+   "retained_cells": 515,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 6,
+   "series": 104,
+   "kg": 299.9307525319277,
+   "spare": -19.93075253192768,
+   "min_V": 299.52,
+   "charged_V": 436.8,
+   "pack_kg": 118.29266545178659,
+   "retained_cells": 520,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 2145.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 2015.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 6,
+   "series": 105,
+   "kg": 300.7656508380755,
+   "spare": -20.765650838075487,
+   "min_V": 302.4,
+   "charged_V": 441.0,
+   "pack_kg": 119.1275637579344,
+   "retained_cells": 525,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 2175.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 2040.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 6,
+   "series": 106,
+   "kg": 306.0283328566523,
+   "spare": -26.0283328566523,
+   "min_V": 305.28,
+   "charged_V": 445.20000000000005,
+   "pack_kg": 124.39024577651121,
+   "retained_cells": 530,
+   "eligible": false,
+   "conditions": {
+    "nominal": {
+     "s": 2200.0,
+     "limit": "voltage",
+     "case": "pack out"
+    },
+    "envelope": {
+     "s": 2070.0,
+     "limit": "voltage",
+     "case": "pack out"
+    }
+   }
+  },
+  {
+   "packs": 6,
+   "series": 107,
+   "kg": 306.8632311628001,
+   "spare": -26.863231162800105,
+   "min_V": 308.15999999999997,
+   "charged_V": 449.40000000000003,
+   "pack_kg": 125.22514408265904,
+   "retained_cells": 535,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 84,
+   "kg": 299.1027465031093,
+   "spare": -19.1027465031093,
+   "min_V": 290.88,
+   "charged_V": 352.8,
+   "pack_kg": 117.46465942296824,
+   "retained_cells": 504,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 85,
+   "kg": 300.26429306894846,
+   "spare": -20.26429306894846,
+   "min_V": 290.88,
+   "charged_V": 357.0,
+   "pack_kg": 118.62620598880737,
+   "retained_cells": 510,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 86,
+   "kg": 301.2383410927876,
+   "spare": -21.238341092787607,
+   "min_V": 290.88,
+   "charged_V": 361.2,
+   "pack_kg": 119.60025401264652,
+   "retained_cells": 516,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 87,
+   "kg": 302.21238911662675,
+   "spare": -22.212389116626753,
+   "min_V": 290.88,
+   "charged_V": 365.40000000000003,
+   "pack_kg": 120.57430203648566,
+   "retained_cells": 522,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 88,
+   "kg": 303.37393568246586,
+   "spare": -23.373935682465856,
+   "min_V": 290.88,
+   "charged_V": 369.6,
+   "pack_kg": 121.7358486023248,
+   "retained_cells": 528,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 89,
+   "kg": 304.347983706305,
+   "spare": -24.347983706305,
+   "min_V": 290.88,
+   "charged_V": 373.8,
+   "pack_kg": 122.70989662616394,
+   "retained_cells": 534,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 90,
+   "kg": 305.32203173014415,
+   "spare": -25.322031730144147,
+   "min_V": 290.88,
+   "charged_V": 378.0,
+   "pack_kg": 123.68394465000306,
+   "retained_cells": 540,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 91,
+   "kg": 306.4835782959833,
+   "spare": -26.483578295983307,
+   "min_V": 290.88,
+   "charged_V": 382.2,
+   "pack_kg": 124.84549121584222,
+   "retained_cells": 546,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 92,
+   "kg": 307.45762631982245,
+   "spare": -27.457626319822452,
+   "min_V": 290.88,
+   "charged_V": 386.40000000000003,
+   "pack_kg": 125.81953923968135,
+   "retained_cells": 552,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 93,
+   "kg": 308.43167434366154,
+   "spare": -28.43167434366154,
+   "min_V": 290.88,
+   "charged_V": 390.6,
+   "pack_kg": 126.79358726352048,
+   "retained_cells": 558,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 94,
+   "kg": 309.5932209095007,
+   "spare": -29.5932209095007,
+   "min_V": 290.88,
+   "charged_V": 394.8,
+   "pack_kg": 127.95513382935961,
+   "retained_cells": 564,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 95,
+   "kg": 310.56726893333985,
+   "spare": -30.567268933339847,
+   "min_V": 290.88,
+   "charged_V": 399.0,
+   "pack_kg": 128.92918185319877,
+   "retained_cells": 570,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 96,
+   "kg": 311.541316957179,
+   "spare": -31.541316957178992,
+   "min_V": 290.88,
+   "charged_V": 403.20000000000005,
+   "pack_kg": 129.90322987703792,
+   "retained_cells": 576,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 97,
+   "kg": 312.7028635230181,
+   "spare": -32.702863523018095,
+   "min_V": 290.88,
+   "charged_V": 407.40000000000003,
+   "pack_kg": 131.06477644287705,
+   "retained_cells": 582,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 98,
+   "kg": 313.67691154685724,
+   "spare": -33.67691154685724,
+   "min_V": 290.88,
+   "charged_V": 411.6,
+   "pack_kg": 132.0388244667162,
+   "retained_cells": 588,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 99,
+   "kg": 314.6509595706964,
+   "spare": -34.650959570696386,
+   "min_V": 290.88,
+   "charged_V": 415.8,
+   "pack_kg": 133.0128724905553,
+   "retained_cells": 594,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 100,
+   "kg": 315.81250613653555,
+   "spare": -35.812506136535546,
+   "min_V": 290.88,
+   "charged_V": 420.0,
+   "pack_kg": 134.17441905639447,
+   "retained_cells": 600,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 101,
+   "kg": 316.78655416037464,
+   "spare": -36.786554160374635,
+   "min_V": 290.88,
+   "charged_V": 424.20000000000005,
+   "pack_kg": 135.1484670802336,
+   "retained_cells": 606,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 102,
+   "kg": 317.76060218421384,
+   "spare": -37.76060218421384,
+   "min_V": 293.76,
+   "charged_V": 428.40000000000003,
+   "pack_kg": 136.12251510407276,
+   "retained_cells": 612,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 103,
+   "kg": 318.92214875005294,
+   "spare": -38.92214875005294,
+   "min_V": 296.64,
+   "charged_V": 432.6,
+   "pack_kg": 137.28406166991186,
+   "retained_cells": 618,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 104,
+   "kg": 319.8961967738921,
+   "spare": -39.896196773892086,
+   "min_V": 299.52,
+   "charged_V": 436.8,
+   "pack_kg": 138.258109693751,
+   "retained_cells": 624,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 105,
+   "kg": 320.87024479773123,
+   "spare": -40.87024479773123,
+   "min_V": 302.4,
+   "charged_V": 441.0,
+   "pack_kg": 139.23215771759016,
+   "retained_cells": 630,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 106,
+   "kg": 327.0100404860708,
+   "spare": -47.01004048607081,
+   "min_V": 305.28,
+   "charged_V": 445.20000000000005,
+   "pack_kg": 145.37195340592976,
+   "retained_cells": 636,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 7,
+   "series": 107,
+   "kg": 327.98408850990995,
+   "spare": -47.98408850990995,
+   "min_V": 308.15999999999997,
+   "charged_V": 449.40000000000003,
+   "pack_kg": 146.34600142976888,
+   "retained_cells": 642,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 84,
+   "kg": 316.09769784924765,
+   "spare": -36.09769784924765,
+   "min_V": 290.88,
+   "charged_V": 352.8,
+   "pack_kg": 134.4596107691066,
+   "retained_cells": 588,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 85,
+   "kg": 317.4251796387781,
+   "spare": -37.425179638778104,
+   "min_V": 290.88,
+   "charged_V": 357.0,
+   "pack_kg": 135.78709255863703,
+   "retained_cells": 595,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 86,
+   "kg": 318.53837738030853,
+   "spare": -38.53837738030853,
+   "min_V": 290.88,
+   "charged_V": 361.2,
+   "pack_kg": 136.90029030016746,
+   "retained_cells": 602,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 87,
+   "kg": 319.65157512183896,
+   "spare": -39.65157512183896,
+   "min_V": 290.88,
+   "charged_V": 365.40000000000003,
+   "pack_kg": 138.0134880416979,
+   "retained_cells": 609,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 88,
+   "kg": 320.9790569113694,
+   "spare": -40.97905691136941,
+   "min_V": 290.88,
+   "charged_V": 369.6,
+   "pack_kg": 139.34096983122836,
+   "retained_cells": 616,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 89,
+   "kg": 322.0922546528999,
+   "spare": -42.092254652899896,
+   "min_V": 290.88,
+   "charged_V": 373.8,
+   "pack_kg": 140.4541675727588,
+   "retained_cells": 623,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 90,
+   "kg": 323.20545239443027,
+   "spare": -43.20545239443027,
+   "min_V": 290.88,
+   "charged_V": 378.0,
+   "pack_kg": 141.56736531428922,
+   "retained_cells": 630,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 91,
+   "kg": 324.5329341839607,
+   "spare": -44.53293418396072,
+   "min_V": 290.88,
+   "charged_V": 382.2,
+   "pack_kg": 142.89484710381967,
+   "retained_cells": 637,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 92,
+   "kg": 325.6461319254912,
+   "spare": -45.646131925491204,
+   "min_V": 290.88,
+   "charged_V": 386.40000000000003,
+   "pack_kg": 144.00804484535013,
+   "retained_cells": 644,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 93,
+   "kg": 326.7593296670217,
+   "spare": -46.75932966702169,
+   "min_V": 290.88,
+   "charged_V": 390.6,
+   "pack_kg": 145.12124258688058,
+   "retained_cells": 651,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 94,
+   "kg": 328.08681145655214,
+   "spare": -48.08681145655214,
+   "min_V": 290.88,
+   "charged_V": 394.8,
+   "pack_kg": 146.44872437641104,
+   "retained_cells": 658,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 95,
+   "kg": 329.2000091980825,
+   "spare": -49.20000919808251,
+   "min_V": 290.88,
+   "charged_V": 399.0,
+   "pack_kg": 147.56192211794146,
+   "retained_cells": 665,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 96,
+   "kg": 330.313206939613,
+   "spare": -50.313206939612996,
+   "min_V": 290.88,
+   "charged_V": 403.20000000000005,
+   "pack_kg": 148.6751198594719,
+   "retained_cells": 672,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 97,
+   "kg": 331.64068872914345,
+   "spare": -51.64068872914345,
+   "min_V": 290.88,
+   "charged_V": 407.40000000000003,
+   "pack_kg": 150.00260164900234,
+   "retained_cells": 679,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 98,
+   "kg": 332.7538864706738,
+   "spare": -52.75388647067382,
+   "min_V": 290.88,
+   "charged_V": 411.6,
+   "pack_kg": 151.11579939053277,
+   "retained_cells": 686,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 99,
+   "kg": 333.8670842122043,
+   "spare": -53.867084212204304,
+   "min_V": 290.88,
+   "charged_V": 415.8,
+   "pack_kg": 152.2289971320632,
+   "retained_cells": 693,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 100,
+   "kg": 335.19456600173476,
+   "spare": -55.194566001734756,
+   "min_V": 290.88,
+   "charged_V": 420.0,
+   "pack_kg": 153.55647892159365,
+   "retained_cells": 700,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 101,
+   "kg": 336.30776374326524,
+   "spare": -56.30776374326524,
+   "min_V": 290.88,
+   "charged_V": 424.20000000000005,
+   "pack_kg": 154.66967666312414,
+   "retained_cells": 707,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 102,
+   "kg": 337.4209614847956,
+   "spare": -57.42096148479561,
+   "min_V": 293.76,
+   "charged_V": 428.40000000000003,
+   "pack_kg": 155.78287440465456,
+   "retained_cells": 714,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 103,
+   "kg": 338.74844327432606,
+   "spare": -58.748443274326064,
+   "min_V": 296.64,
+   "charged_V": 432.6,
+   "pack_kg": 157.11035619418502,
+   "retained_cells": 721,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 104,
+   "kg": 339.86164101585655,
+   "spare": -59.86164101585655,
+   "min_V": 299.52,
+   "charged_V": 436.8,
+   "pack_kg": 158.22355393571544,
+   "retained_cells": 728,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 105,
+   "kg": 340.97483875738703,
+   "spare": -60.97483875738703,
+   "min_V": 302.4,
+   "charged_V": 441.0,
+   "pack_kg": 159.33675167724593,
+   "retained_cells": 735,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 106,
+   "kg": 347.9917481154894,
+   "spare": -67.99174811548937,
+   "min_V": 305.28,
+   "charged_V": 445.20000000000005,
+   "pack_kg": 166.3536610353483,
+   "retained_cells": 742,
+   "eligible": false,
+   "conditions": {}
+  },
+  {
+   "packs": 8,
+   "series": 107,
+   "kg": 349.1049458570198,
+   "spare": -69.1049458570198,
+   "min_V": 308.15999999999997,
+   "charged_V": 449.40000000000003,
+   "pack_kg": 167.46685877687872,
+   "retained_cells": 749,
+   "eligible": false,
+   "conditions": {}
+  }
+ ],
+ "seconds": 2.1701600999804214
+}

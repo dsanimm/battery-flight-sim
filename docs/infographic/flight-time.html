@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight time of a 280 kg personal aircraft</title>
+<style>
+:root{color-scheme:light;--page:#fff;--ink:#17202b;--ink2:#566170;--rule:#d9dee5;--soft:#eef1f5;--blue:#257de0;--pale:#b6d5f8;--navy:#0f4a96;--orange:#f47230;--grey:#a9b2be}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:19px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main{width:min(1400px,100%);margin:auto;padding:64px 72px 56px}
+h1{font-size:60px;line-height:1.06;letter-spacing:-.022em;margin:0 0 20px;max-width:21ch;font-weight:700;text-wrap:balance}
+h2{font-size:31px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;font-weight:650;text-wrap:balance}
+p{margin:0;color:var(--ink2);max-width:68ch}
+section{padding:46px 0;border-top:1px solid var(--rule)}
+header{display:grid;grid-template-columns:1.12fr 1fr;gap:56px;align-items:center;padding-bottom:48px}
+.lead{font-size:23px}
+.hero{display:flex;gap:44px;margin-top:36px;align-items:flex-start}
+.hero b{display:block;font-size:92px;line-height:1;letter-spacing:-.035em;font-weight:700}
+.hero .s b{font-size:52px;padding-top:34px;line-height:58px}
+.hero span{color:var(--ink2);display:block;margin-top:8px;max-width:21ch}
+.note{margin-top:30px;padding:14px 18px;background:#fff3ec;border-radius:8px;color:var(--ink);max-width:none}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font:18px "Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+svg .m{fill:var(--ink2)} svg .n{font-variant-numeric:tabular-nums;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.rows{margin-top:26px;display:grid;gap:12px 20px;align-items:center}
+.bars{grid-template-columns:var(--lab,300px) 1fr}
+.bar{display:flex;align-items:center;gap:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar i{display:block;height:22px;border-radius:0 4px 4px 0;background:var(--blue)}
+.g i{background:var(--grey)}.o i{background:var(--orange)}
+.rows small{display:block;color:var(--ink2);font-size:16px;line-height:1.3}
+.seg{display:flex;gap:2px;margin:26px 0 18px}
+.seg div{height:28px;border-radius:4px;padding-left:9px;line-height:28px;font-size:16px;font-weight:600;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:17px;color:var(--ink2)}
+.key i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+ol{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+ol b{display:block;font-size:21px;margin-bottom:6px}ol li{color:var(--ink2)}
+footer{border-top:1px solid var(--rule);padding-top:26px;font-size:16px;color:var(--ink2)}footer p{max-width:none;margin-bottom:10px;font-size:16px}
+@media(max-width:900px){main{padding:28px 18px}header,.two,ol{grid-template-columns:1fr;gap:30px}h1{font-size:38px}.hero b{font-size:60px}.hero .s b{font-size:36px;padding-top:12px;line-height:48px}.wide{overflow-x:auto}.wide svg{min-width:900px}.bars{--lab:150px!important}}
+</style></head><body><main>
+<header><div>
+<h1>How long can a one-person electric aircraft fly?</h1>
+<p class="lead">We redesigned an open, eight-rotor aircraft around an existing battery cell. It has to survive losing a motor or a whole battery pack at any moment and still land.</p>
+<div class="hero"><div><b>25:35</b><span>build target, in the worst airflow we modelled</span></div><div class="s"><b>26:55</b><span>same aircraft, expected airflow</span></div><div class="s"><b>17:05</b><span>where the design started, worst airflow</span></div></div>
+<p class="note"><b>Simulation only.</b> This aircraft has not been built, tested or flown.</p>
+</div><div id="top"></div></header>
+
+<section><div class="two"><div><h2>Where the 279 kg goes</h2><p>The heavy battery housing weighs almost as much as the cells it protects. Only 0.8 kg is left below the 280 kg limit.</p><div id="mass"></div></div>
+<div><h2>Where the power goes while loitering</h2><p>22.8 kW at 21 m/s on a hot day. Nearly half goes to holding the aircraft up. Most of that is unavoidable at this weight and width.</p><div id="power"></div></div></div></section>
+
+<section><h2>Flight time by design</h2><p>Takeoff and landing are included. Bars show the worst airflow.</p><div class="rows bars" id="steps" style="--lab:470px"></div></section>
+
+<section><h2>The end of the flight sets the limit</h2><p>The worst case is a battery pack failing at the last moment of loiter. Four packs must then carry a landing at 10% extra power without the voltage dropping too low. There is still charge left when the time runs out.</p><div class="wide" id="mission" style="margin-top:30px"></div></section>
+
+<section><h2>Six ways the day can go</h2><p>Build target, worst airflow. The shortest time is the one we quote.</p><div class="rows bars" id="cases" style="--lab:300px"></div></section>
+
+<section><h2>What we tried and left out</h2><p>Worst-airflow time for each idea on the longest-flying version, which reaches 26:35. Where an idea hinges on one assumption, the pale dot is the hopeful case and the dark dot the cautious one.</p><div class="wide" id="ideas" style="margin-top:26px"></div></section>
+
+<section><h2>What could take the time away</h2><p>Minutes lost from the build target if one assumption turns out worse. The top two are worth more than any design change we have left. If drag, wash and rotor efficiency all come in moderately worse, the time falls to 22:40.</p><div class="rows bars" id="risk" style="--lab:430px"></div></section>
+
+<section><h2>What to measure next</h2><ol>
+<li><b>1. One motor and gearbox</b>At the loiter load, and at full landing thrust near 294 V. A comparable commercial drive asks for 315 V.</li>
+<li><b>2. Drag and rotor wash</b>On a full-size frame mock-up. Each could cost about two minutes.</li>
+<li><b>3. A protected battery module</b>Voltage when worn and hot, and proof that one burning cell cannot spread. Required before anyone flies.</li></ol></section>
+
+<footer><p><b>Fixed rules.</b> 280 kg takeoff weight, 95 kg pilot, 9.5 kg parachute, 5 m overall width, five separate battery packs of Amprius SA88 cells retired at 90% capacity, 500 W of accessories, a landing place within three minutes, 60 °C cell limit and at least 2.88 V per cell at the drives.</p>
+<p><b>Main assumptions.</b> Drag area 0.40 m², rotor wash on the frame 1% of thrust, gear loss 3% of rated power, induced factor 1.08 in forward flight. Times are rounded down to 5 seconds. Two battery solvers agree within 5 seconds, but share the same cell data and airflow model.</p>
+<p>Data: docs/memory/sim-agent/endurance_practical.json, endurance_pair_1.json and endurance_ledger.json in this repository. 31 December 2026.</p></footer>
+</main><script>
+const $=i=>document.getElementById(i),mm=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+/* aircraft from above, to scale: 5 m circle, 2.012 m rotors, hubs 1.494 m out, tiers 22 degrees apart */
+(()=>{const S=104,c=290,R=1.494*S,r=1.006*S;let u="",l="";
+for(let k=0;k<4;k++)for(let t=0;t<2;t++){const a=(k*90+t*22-11)*Math.PI/180,x=c+R*Math.sin(a),y=c-R*Math.cos(a);
+const arm=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="#566170" stroke-width="5"/>`;
+let bl="";for(let b=0;b<3;b++){const q=a+b*2.0944+t*.6;bl+=`<line x1="${x}" y1="${y}" x2="${x+r*Math.cos(q)}" y2="${y+r*Math.sin(q)}" stroke="${t?'#0f4a96':'#6aabf1'}" stroke-width="5" stroke-linecap="round"/>`}
+const g=arm+`<circle cx="${x}" cy="${y}" r="${r}" fill="${t?'#257de0':'#b6d5f8'}" fill-opacity="${t?.16:.5}" stroke="${t?'#257de0':'#84b9f3'}" stroke-width="1.5"/>`+bl+`<circle cx="${x}" cy="${y}" r="8" fill="${t?'#0f4a96':'#6aabf1'}"/>`;t?u+=g:l+=g}
+$("top").innerHTML=`<svg viewBox="0 0 580 690" role="img" aria-label="Top view of the aircraft: eight rotors in two tiers inside a 5 metre circle">
+<circle cx="${c}" cy="${c}" r="${2.5*S}" fill="none" stroke="#a9b2be" stroke-dasharray="6 4" stroke-width="1.5"/>${l}${u}
+<ellipse cx="${c}" cy="${c}" rx="27" ry="38" fill="#17202b"/><circle cx="${c}" cy="${c-7}" r="13" fill="#fff"/>
+<path d="M${c-260} 574v14M${c+260} 574v14M${c-260} 581H${c+260}" stroke="#566170" stroke-width="1.5" fill="none"/>
+<rect x="${c-38}" y="566" width="76" height="30" fill="#fff"/><text x="${c}" y="587" text-anchor="middle" class="n">5 m</text>
+<circle cx="66" cy="630" r="8" fill="#0f4a96"/><text x="84" y="636">Upper four rotors, 2.01 m each</text>
+<circle cx="66" cy="662" r="8" fill="#6aabf1"/><text x="84" y="668">Lower four, turned 22° and set 0.5 m below</text></svg>`})();
+function seg(id,d,unit,min){const T=d.reduce((a,x)=>a+x[1],0);$(id).innerHTML=`<div class="seg" role="img" aria-label="${d.map(x=>x[0]+' '+x[1]+' '+unit).join(', ')}">`+d.map(([n,v,f,k])=>`<div style="flex:${v} 0 0;min-width:0;background:${f};color:${k}">${v/T>min?v:""}</div>`).join("")+`</div><div class="key">`+d.map(([n,v,f])=>`<span><i style="background:${f}"></i>${n}${v/T>min?"":" "+v} ${v/T>min?"":unit}</span>`).join("")+`</div>`}
+seg("mass",[["Pilot and parachute",104.5,"#17202b","#fff"],["Battery cells",50.2,"#257de0","#fff"],["Battery housing, wiring, fire protection",46.6,"#b6d5f8","#17202b"],["Rotors, motors, gears, controllers",42.6,"#f47230","#17202b"],["Frame and systems",35.3,"#cdd3db","#17202b"]],"kg",.08);
+seg("power",[["Holding it up",10.9,"#257de0","#fff"],["Blade drag",4.5,"#b6d5f8","#17202b"],["Body drag",2.2,"#17202b","#fff"],["Motors and controllers",3.1,"#f47230","#17202b"],["Gearboxes",1.6,"#cdd3db","#17202b"],["Accessories",.5,"#8d97a4","#fff"]],"kW",.065);
+function bars(id,d,max,f){$(id).innerHTML=d.map(([n,s,sub,c])=>`<div>${n}${sub?`<small>${sub}</small>`:""}</div><div class="bar ${c||""}"><i style="width:${s/max*86}%"></i>${f(s)}</div>`).join("")}
+bars("steps",[["Original aircraft",1025,"17:15 in expected airflow","g"],["Offset rotors, lower drag, new drives and battery",1515,"27:00 in expected airflow","g"],["New blade shape",1585,"27:50 in expected airflow","g"],["Loitering at 21 m/s instead of 19",1595,"28:00 in expected airflow, 0.04 kg spare","g"],["Build target",1535,"26:55 in expected airflow, 0.79 kg spare, gears sized for hot days"]],1600,mm);
+bars("cases",[["New battery",1995,"","g"],["Hot day",1865,"","g"],["Worn battery",1720,"","g"],["One motor lost",1600,"","g"],["Worn battery on a hot day",1595,"","g"],["One battery pack lost",1535,"","o"]],1995,mm);
+bars("risk",[["Rotor wash on the frame",135,"5% of thrust instead of 1%"],["Body drag area",120,"0.60 m² instead of 0.40"],["Gearbox loss",85,"4.5% of rated power instead of 3%"],["Lift losses in forward flight",60,"factor 1.15 instead of 1.08"],["Motor iron loss",45,"20% higher"],["Hover power",30,"5% higher"],["Cell resistance",30,"10% higher"],["Accessories",25,"750 W instead of 500"]],150,s=>"−"+mm(s));
+/* mission: schematic time axis with power on the vertical scale */
+(()=>{const y0=250,k=4.6,h=v=>v*k;const P=[[0,95,37.1,"Takeoff","1:15","#b6d5f8"],[97,560,22.8,"Loiter","22:35","#b6d5f8"],[659,120,22.8,"Extra hold","3:00","#eef1f5"],[791,60,37.1,"Isolate","0:15","#f9c4a8"],[853,190,24.6,"Fly to landing","3:00","#f9c4a8"],[1045,130,40.8,"Land","1:45","#f47230"]];
+let o="";for(const [x,w,p,n,t,f] of P)o+=`<rect x="${x}" y="${y0-h(p)}" width="${w}" height="${h(p)}" rx="3" fill="${f}"/><text x="${x+w/2}" y="${y0-h(p)-10}" text-anchor="middle" class="n">${p}</text><text x="${x+w/2}" y="${y0+26}" text-anchor="middle">${n}</text><text x="${x+w/2}" y="${y0+49}" text-anchor="middle" class="m">${t}</text>`;
+$("mission").innerHTML=`<svg viewBox="0 0 1256 345" role="img" aria-label="Power in each phase, ending with a pack failure, diversion and landing at 40.8 kilowatts"><text x="0" y="14" class="m">Power, kW. Widths are not to scale.</text>${o}<line x1="0" x2="1175" y1="${y0}" y2="${y0}" stroke="#566170"/>
+<line x1="785" x2="785" y1="36" y2="${y0}" stroke="#17202b" stroke-width="1.5" stroke-dasharray="6 4"/><text x="776" y="50" text-anchor="end" class="n">A battery pack fails</text>
+<text x="1187" y="78">Voltage</text><text x="1187" y="101">limit</text><text x="1187" y="124">hit here</text>
+<path d="M0 ${y0+66}v8H657v-8" fill="none" stroke="#566170"/><text x="328" y="${y0+94}" text-anchor="middle" class="m">Quoted time, with a normal 1:45 landing added: 25:35</text>
+<path d="M659 ${y0+66}v8H1175v-8" fill="none" stroke="#566170"/><text x="917" y="${y0+94}" text-anchor="middle" class="m">Kept in reserve, never counted</text></svg>`})();
+/* ideas */
+(()=>{const D=[["Lifting brace between the rotors",[1585],"Adds drag in the wake it shares with the rotors"],["The same brace, mounted lower",[1565,1660],"27:40 only if rotor wash never pushes on it. We expect 10%."],["Two wide blades instead of three",[1575],"More loss at the blade tips"],["Four narrow blades",[1525],"Thinner blades are less efficient"],["12:1 gears with tiny motors",[1585,1630],"Gain vanishes if fast motors lose a little more than modelled"],["5.25 m wide",[1625],"Breaks the 5 m rule for at most half a minute"],["5.5 m wide",[1560],"Longer blades and arms weigh more than they save"],["Blades retuned for 21 m/s",[1600],"Loses 15 seconds in expected airflow"]];
+const x0=330,W=400,a=1500,b=1680,X=s=>x0+(s-a)/(b-a)*W,H=46;let o="";for(let s=1500;s<=1680;s+=60)o+=`<line x1="${X(s)}" x2="${X(s)}" y1="34" y2="${44+D.length*H}" stroke="#e3e7ec"/><text x="${X(s)}" y="22" text-anchor="middle" class="m">${mm(s)}</text>`;
+D.forEach(([n,v,w],i)=>{const y=66+i*H;o+=`<text x="0" y="${y+6}">${n}</text>`;if(v[1])o+=`<line x1="${X(v[0])}" x2="${X(v[1])}" y1="${y}" y2="${y}" stroke="#84b9f3" stroke-width="4"/>`;v.forEach((s,j)=>o+=`<circle cx="${X(s)}" cy="${y}" r="8" fill="${j?'#b6d5f8':'#257de0'}" stroke="#fff" stroke-width="2"/>`);o+=`<text x="${x0+W+34}" y="${y+6}" class="m" style="font-size:17px">${w}</text>`});
+$("ideas").innerHTML=`<svg viewBox="0 0 1256 ${90+D.length*H}" role="img" aria-label="Flight time of each rejected idea compared with 26:35">${o}<line x1="${X(1595)}" x2="${X(1595)}" y1="34" y2="${50+D.length*H}" stroke="#566170" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${X(1595)}" y="${74+D.length*H}" text-anchor="middle" class="n">Longest version 26:35</text></svg>`})();
+</script></body></html>

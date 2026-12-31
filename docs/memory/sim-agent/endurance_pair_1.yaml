@@ -1,0 +1,212 @@
+domain: sa88_fixed_pitch_1
+incumbent_pin: R0 on complete mounted weight, all primary cases
+design_vars:
+  series:
+  - 104
+  - 104
+  motor:
+  - 0.632
+  - 0.632
+  ratio:
+  - 8.0
+  - 8.0
+  tip:
+  - 117.33088431562763
+  - 117.33088431562763
+  phase:
+  - 22.0
+  - 22.0
+  loading:
+  - 0.11
+  - 0.11
+scale_closures:
+  series: 0
+  motor: 0
+  ratio: 0
+  tip: 0
+  phase: 0
+  loading: 0
+manifold:
+  vars:
+  - heading_degrees
+  - skew
+  bounds:
+    heading_degrees:
+    - -15
+    - 15
+    skew:
+    - 1.35
+    - 1.65
+  constraints:
+  - -15 <= heading_degrees <= 15
+  - 1.35 <= skew <= 1.65
+targets:
+- key: signed_time_gain
+  direction: min
+  threshold: 0.0
+  tau: 10
+  theta_effect_range: 1
+  claim_class: SIMULATABLE
+  quantity:
+    quantity_id: sa88_fixed_endurance.conservative_paired_gain
+    unit: second
+    measurement_protocol: Minimum six-case time with reserve and retry. Apply hard
+      eligibility first. Positive strict residual after 10 s and 2%. No regression.
+channels:
+- channel_id: project_pack
+  tier: 2
+  lane: L1
+  cost_core_hr: 0.05
+  family_bias_cones: {}
+  unbounded_targets:
+  - signed_time_gain
+- channel_id: dense_endings
+  tier: 3
+  lane: L3b
+  cost_core_hr: 0.5
+  family_bias_cones: {}
+  unbounded_targets:
+  - signed_time_gain
+- channel_id: independent_rc_integration
+  tier: 3
+  lane: L3b
+  cost_core_hr: 0.05
+  family_bias_cones: {}
+  unbounded_targets:
+  - signed_time_gain
+paired_protocol:
+  campaign: sa88-fixed-span-1
+  finalist: shape3
+  prior: R0
+  layouts:
+    H:
+      body: H
+      phase: 0.0
+      tip: 140.0
+      loading: 0.09
+      ratio: 1.0
+      motor: 2.9985508453581753
+      series: 101
+      packs: 5
+      yaw_offset: 0.0
+      esc: 0.8
+      cu: 6.5
+      fe: 0.5
+      friction: 0.03
+      kit: 0.0
+      blade: ''
+      cross: ''
+    centered:
+      body: stretch
+      phase: 22.5
+      tip: 140.0
+      loading: 0.09
+      ratio: 1.0
+      motor: 2.9985508453581753
+      series: 101
+      packs: 5
+      yaw_offset: 0.0
+      esc: 0.8
+      cu: 6.5
+      fe: 0.5
+      friction: 0.03
+      kit: 0.0
+      blade: ''
+      cross: ''
+    conventional:
+      body: H
+      phase: 0.0
+      tip: 140.0
+      loading: 0.09
+      ratio: 1.0
+      motor: 2.9985508453581753
+      series: 94
+      packs: 5
+      yaw_offset: 0.0
+      esc: 1.2
+      cu: 6.5
+      fe: 0.5
+      friction: 0.03
+      kit: 1.0
+      blade: ''
+      cross: ''
+    incumbent:
+      body: stretch
+      phase: 26.25
+      tip: 123.0
+      loading: 0.11
+      ratio: 8.0
+      motor: 0.62
+      series: 104
+      packs: 5
+      yaw_offset: 0.0
+      esc: 1.2
+      cu: 6.5
+      fe: 0.5
+      friction: 0.03
+      kit: 1.0
+      blade: shapes/optimized_high/FX 63-137 (C)|46
+      cross: debit
+    candidate:
+      body: stretch
+      phase: 22.0
+      tip: 117.33088431562763
+      loading: 0.11
+      ratio: 8.0
+      motor: 0.632
+      series: 104
+      packs: 5
+      yaw_offset: 0.0
+      esc: 1.2
+      cu: 6.5
+      fe: 0.5
+      friction: 0.03
+      kit: 1.0
+      blade: span/6.90622875801,8.90919100663,2.11339697124,-2.14541997352,2.83145455746,0/FX
+        63-137 (C)
+      cross: debit
+  source: recheck
+  regimes:
+    nominal: {}
+    envelope: {}
+    offgrid:
+      flow: paired/843629/full
+    mild_skew:
+      flow: paired/843630/inner
+      resistance: 1.047
+      extra_V: 0.013
+      aux: 523.0
+    edge:
+      flow: paired/843631/edge
+      resistance: 1.091
+      extra_V: 0.024
+      aux: 541.0
+    bus:
+      flow: paired/843629/full
+      bus: 315.0
+      aux: 517.0
+      resistance: 1.062
+  seed: 843629
+  mesh:
+  - 1024
+  - 4096
+  - 12288
+  - 24576
+  forward: 320
+  dt: 0.625
+  step_report_s: 5.0
+  tolerance_s: 10.0
+  price_cap: 0.045
+  needed: Strict raw and price-stressed gain above 2% after 10 s in each of nominal
+    and envelope and no case regression after allowance. Require no case regressions
+    on additional paired stresses. Retain 17% separately.
+  fresh: Each airflow set uses 1024 scrambled Sobol pairs. Maximum over the two overlap
+    laws and both surface states in the specified heading range, skew 1.35 to 1.65.
+    Primary nominal remains clean.
+  numerical: Python project solver and independent Rust midpoint, all six branches
+    each at 5 s and new pair dense endings at .625 s. Resolve the limiting branch
+    by continuous independent integration. Check the two primary blade calculations
+    independently, retain higher installed loads across mesh.
+  accounting: Standard coefficients, existing heavy battery, flight cost and reserves.
+    Reference-density gear price. Hot gear sensitivity separate. No use of favorable
+    drive law or new physical observations.

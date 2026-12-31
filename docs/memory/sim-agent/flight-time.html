@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SA88 simulated flight time</title>
+<style>
+body {margin:0; font:14px/1.4 var(--font-sans,system-ui);color:var(--foreground,CanvasText)}
+#flight {--sub:var(--muted-foreground,GrayText);--line:var(--border,ButtonFace);--ink:var(--chart-1,Highlight);--alt:var(--chart-2,LinkText);font-variant-numeric:tabular-nums}
+#flight * {box-sizing:border-box}
+.head {display:flex;align-items:center;justify-content:space-between;gap:9px 18px;flex-wrap:wrap}
+h2 {font-size:16px;letter-spacing:-.25px;margin:0;font-weight:600}
+select {max-width:100%;font:inherit;color:inherit;background:var(--background,Canvas);border:1px solid var(--line);border-radius:var(--radius,6px);padding:6px 10px}
+.note {font-size:12px;color:var(--sub);margin:6px 0 12px}
+.grid {display:grid;grid-template-columns:139px minmax(80px,1fr) 57px 70px 73px;align-items:center;gap:9px}
+.titles {font-size:12px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:8px}
+.titles span:nth-child(n+3), .num {text-align:right}
+.axis {display:flex;justify-content:space-between}
+.row {min-height:47px}
+.name {font-weight:500}
+.track {height:13px;position:relative;background:color-mix(in srgb,currentColor 6%,transparent);border-radius:2px}
+.track::after {content:"";position:absolute;top:-4px;bottom:-4px;left:83.333333%;border-left:1px dashed var(--foreground,CanvasText);opacity:.7}
+.bar {height:13px;background:var(--ink);border-radius:2px}
+.H .bar,.base .bar {background:color-mix(in srgb,currentColor 42%, transparent)}
+.miss .bar {background:var(--chart-3,GrayText)}
+.pass25 .name,.pass25 .time {font-weight:700}
+.pass17 .bar {background:var(--alt)}
+.light_debit .bar, .balanced_debit .bar {background:color-mix(in srgb,var(--ink) 63%,transparent)}
+.candidate .name,.candidate .time {font-weight:700}
+.low_loss .bar {background:repeating-linear-gradient(-45deg, var(--alt) 0 3px, color-mix(in srgb,var(--alt) 50%,transparent) 3px 6px)}
+.footer {display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;padding-top:9px;border-top:1px solid var(--line);font-size:12px}
+.footer i {display:inline-block;vertical-align:-2px;height:13px;margin-right:5px;border-left:1px dashed currentColor}
+.footnote {margin-top:7px;color:var(--sub);font-size:12px}
+@media(max-width:570px) {
+ .grid {grid-template-columns:minmax(0,1fr) 47px 55px 59px;column-gap:6px;row-gap:4px}
+ .titles .axis {display:none}
+ .row {padding:7px 0;min-height:51px}
+ .row .track {grid-column:1/-1;grid-row:2;height:10px}
+ .bar {height:10px}
+ .name, .num {font-size:13px}
+ .head {align-items:stretch}
+ select {width:100%;font-size:16px;min-height:44px}
+}
+</style>
+</head>
+<body>
+<main id="flight">
+<div class="head">
+<h2>Simulated flight time with the heavy SA88 packs</h2>
+<select id="weather" aria-label="Comparison and flight condition">
+<option value="envelope">Adverse airflow</option>
+<option value="bench">102 cells · drive targets</option>
+<option value="nominal">Nominal airflow</option>
+<option value="interleaved">Reserved airflow cases</option>
+<option value="joint">Battery and accessory stress</option>
+<option value="bus315">315 V minimum</option>
+</select>
+</div>
+<div class="note" id="conditions"></div>
+<div class="grid titles">
+<span id="what">Cells per pack</span><span class="axis"><span>0</span><span>10</span><span>20</span><span>30 min</span></span><span>m:ss</span><span id="second">Spare kg</span><span id="third">Loiter kW</span>
+</div>
+<div id="times" aria-live="polite"></div>
+<div class="footer"><span><i></i>25 min</span><span id="gain"></span><span id="center"></span></div>
+<div class="footnote">Five packs · takeoff and landing included · extra 3 min hold excluded · 5 s resolution</div>
+</main>
+<script>
+const root=document.getElementById("flight");
+const inputs={"envelope":{"H":[1025,27.196,0.018],"light_debit":[1465,23.56,1.296],"balanced_debit":[1490,23.56,0.466],"candidate":[1515,23.515,0.035],"low_loss":[1640,22.323,0.035],"centered":[1535,22.192,0.018]},"nominal":{"H":[1035,26.898,0.018],"light_debit":[1570,22.363,1.296],"balanced_debit":[1595,22.363,0.466],"candidate":[1620,22.316,0.035],"low_loss":[1750,21.161,0.035],"centered":[1570,21.936,0.018]},"interleaved":{"H":[1025,27.179,0.018],"candidate":[1515,23.504,0.041],"low_loss":[1640,22.313,0.041],"centered":[1540,22.17,0.018]},"joint":{"H":[970,27.229,0.018],"candidate":[1440,23.554,0.041],"low_loss":[1570,22.363,0.041],"centered":[1455,22.22,0.018]},"bus315":{"H":[705,27.179,0.018],"candidate":[1300,23.504,0.041],"low_loss":[1415,22.313,0.041],"centered":[1115,22.17,0.018]}};
+inputs.bench={"base":[1455,-4.275,79.34,2894],"miss":[1495,-0.109,81.51,2817],"pass25":[1500,0.104,81.65,2812],"pass17":[1545,3.151,84.17,2728]};
+const labels={H:"101 · original H",light_debit:"102",balanced_debit:"103",candidate:"104",low_loss:"104 · lower loss"};
+const descriptions={
+ envelope:"Reference gear rating · adverse heading, wake and blade surface",
+ bench:"Hot peak gear rating · 0.772 kg spare · loiter shaft output 2,296 W per rotor",
+ nominal:"Reference gear rating · centered heading and clean blade surface",
+ interleaved:"Original sizing · additional headings and wake angles held out of the search",
+ joint:"Original sizing · resistance +10%, voltage floor +27 mV per cell, accessories 550 W",
+ bus315:"Original sizing · reserved airflow with 315 V required after wiring losses"
+};
+const clock=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const field=root.querySelector("#weather");
+function draw(){
+ const key=field.value, values=inputs[key], bench=key==="bench";
+ root.querySelector("#what").textContent=bench?"DC per drive":"Cells per pack";
+ root.querySelector("#second").textContent=bench?"Eff. %":"Spare kg";
+ root.querySelector("#third").textContent=bench?"ΔV at 25′":"Loiter kW";
+ root.querySelector("#conditions").textContent=descriptions[key];
+ const host=root.querySelector("#times");
+ host.replaceChildren();
+ for(const [tag,[t,p,m,watts]] of Object.entries(values)){
+  if(tag==="centered") continue;
+  const row=document.createElement("div");
+  row.className="grid row "+tag;
+  const label=document.createElement("div");label.className="name";label.textContent=bench?watts.toLocaleString("en-US")+" W":labels[tag];
+  const track=document.createElement("div");track.className="track";track.setAttribute("aria-hidden","true");
+  const bar=document.createElement("div");bar.className="bar";bar.style.width=(t/18)+"%";track.append(bar);
+  row.append(label,track);
+  for(const [i,val] of [clock(t),m.toFixed(bench?2:3),(bench&&p>0?"+":"")+p.toFixed(3)].entries()){
+   const cell=document.createElement("div");cell.className="num"+(i===0?" time":"");cell.textContent=val;row.append(cell);
+  }
+  host.append(row);
+ }
+ root.querySelector("#gain").textContent=bench?"ΔV above or below cutoff at 25 min":"104 vs H   +"+clock(values.candidate[0]-values.H[0]);
+ root.querySelector("#center").textContent=bench?"Model targets · no measured drive":"Earlier concept before installation weight   "+clock(values.centered[0]);
+}
+function restore(data){if(data && Object.hasOwn(inputs,data.condition)) field.value=data.condition;draw()}
+field.addEventListener("change",()=>{
+ draw();
+ if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{condition:field.value},privateContent:null}).catch(()=>{});
+});
+window.addEventListener("openai:set_globals",event=>restore(event.detail?.globals?.widgetState));
+restore(window.openai?.widgetState);
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+domain: sa88_fixed_endurance
+incumbent_pin: "H geometry and previous mass-neutral center, retested on equal weather and cell stresses"
+design_vars:
+  series: [104, 104]
+  motor_kg: [0.62, 0.62]
+  ratio: [8.0, 8.0]
+scale_closures:
+  series: 0
+  motor_kg: 0
+  ratio: 0
+manifold:
+  vars: [heading_degrees, skew]
+  bounds:
+    heading_degrees: [-15, 15]
+    skew: [1.35, 1.65]
+  constraints:
+    - "-15 <= heading_degrees <= 15"
+    - "1.35 <= skew <= 1.65"
+targets:
+  - key: signed_time_gain
+    direction: min
+    threshold: 0.0
+    tau: 10
+    theta_effect_range: 1
+    claim_class: SIMULATABLE
+    quantity:
+      quantity_id: sa88_fixed_endurance.conservative_paired_gain
+      unit: second
+      measurement_protocol: "Minimum six-case time with reserve and retry. Apply hard eligibility first. Positive strict residual after 10 s and 2%. No regression."
+channels:
+  - channel_id: project_pack
+    tier: 2
+    lane: L1
+    cost_core_hr: 0.05
+    family_bias_cones: {}
+    unbounded_targets: [signed_time_gain]
+  - channel_id: dense_endings
+    tier: 3
+    lane: L3b
+    cost_core_hr: 0.5
+    family_bias_cones: {}
+    unbounded_targets: [signed_time_gain]
+  - channel_id: independent_rc_integration
+    tier: 3
+    lane: L3b
+    cost_core_hr: 0.05
+    family_bias_cones: {}
+    unbounded_targets: [signed_time_gain]
+paired_protocol:
+  campaign: "sa88-104-20261230"
+  finalist: extra_debit
+  source: endurance_finalists.json
+  alternative_map_only: extra_hyp_debit
+  regimes: [nominal, envelope, interleaved, joint, bus315]
+  relabel_after_selection: false
+  geometry: "26.25 degrees, 123 m/s, .11, FX 63-137 (C) shape 46, 5 x 104s, 8 x .62kg, ratio 8, missing normal -.25 and drag .08"
+  conditions: "H, centered and candidate. Alternate drive losses with identical dimensions sensitivity only. Angular cells shifted by half step inside envelope. Joint +10% cell resistance, +.027 V per cell, 550 W. Separate 315 V. Same severity and battery endings."
+  validation: "5s reporting, .625s final threshold search and dense nominal/envelope including the next tick. Independently integrate late pack leg. Count any timing, torque, gross or coverage failure. Keep no automatic statistical promotion."
+  precision: "Refine forward annuli 80,160,240,320 and hover 96,192,384. Flag any power reversal or invalid trim. No hardware selection based on reserved results."

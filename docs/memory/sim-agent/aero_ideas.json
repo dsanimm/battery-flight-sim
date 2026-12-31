@@ -1,0 +1,674 @@
+{
+  "mode": "ISOLATED_SEARCH",
+  "problem_anchor": "Can the open 280 kg personal multicopter cut total electrical demand by 17% by changing drag and wake interference?",
+  "common_brief": "Problem: reduce open aircraft drag and rotor interference to reach 17% lower total electrical power. Hard constraints: unchanged 280 kg test mass, 5 m diameter envelope, open frame, 95 kg pilot, parachute, 5 heavy 101s SA88 packs, 8 rotors, unchanged baseline propulsion for aero-only claims. H has 4 coax pairs of D=2.01213m at radius 1.49393m, vertical gap 0.503m, one arm forward. CdA=.60m², download 5%, coax induced multiplier 1.28 per separate disc, 10% forward allowance. Reference bus incl 500 W accessories 46.661/26.898/32.425/55.006/38.196 kW. Quantifier lock: at least 17% lower at EACH hot (rho=1.1) hover, 19 m/s loiter, 30 m/s diversion, motor-out hover & diversion AND normal duty kWh. Common verifier: cap 38.728/22.325/26.913/45.655/31.703 kW and 11.350 kWh. 75s takeoff,1320s loiter,180s hold,105s landing +10% propulsion only. 25-min plan plus hold must also cover hot/worn contingency incl one motor or one pack out, 15s detection/180s divert/105s landing. Actual hardware assumptions stay unverified. Niche axes: hardware disruption and binding phase.",
+  "hard_constraints": [
+    "280 kg calculations at unchanged payload, protective enclosure and aircraft system mass",
+    "5 m swept span and loaded clearance",
+    "Open frame, 95 kg pilot, parachute and unobstructed escape and vent paths",
+    "Five 101s heavy SA88 packs and 500 W fixed auxiliary demand",
+    "Eight original direct-drive rotors for an aero-only claim. Label replacement blades or propulsion separately.",
+    "17% reduction at each of five hot electrical phases and for total normal energy including hold",
+    "25-minute plan with extra 180 seconds at loiter and all normal, retry and contingency checks",
+    "Hot worn dynamic control, verified hardware and fire protection before crewed use"
+  ],
+  "quantifier_lock": "Each phase independently at 1.10 kg/m³ and unchanged speeds. Accessories inside every cap. Separate 25-minute gate. N−1 means a single motor or a single pack, always on the worn hot scenario, at any modeled start time. Enumerate discrete starts every 0.625 seconds on the two main cases. Numerical grids establish no continuous time or probability guarantee.",
+  "common_verifier": {
+    "ordered_phases": [
+      "hover",
+      "loiter at 19 m/s",
+      "diversion at 30 m/s",
+      "one motor out hover",
+      "one motor out diversion"
+    ],
+    "cap_basis": "Use 83% of each unrounded reference bus load from power_cases.json and fixed 83% duty energy. Compare a changed physical nuisance in both models separately.",
+    "normal_energy": "kWh at bus = (190.5 * hover_W + 1500 * loiter_W - 10.5 * 500) / 3600000. The hold uses 19 m/s, only the 105 s landing propulsion gets a 10% addition.",
+    "contingency": "Check 20% normal, 5% final or emergency reserve, 60 °C, 102 A per cell, 290.88 V bus and 2.5 V weak cell with the same battery model. Motor or pack loss includes a 15 s response, 180 s diversion and 105 s approach. Retry remains a separate check.",
+    "artifact": "aero_results.json"
+  },
+  "impossibility_check": {
+    "is_impossible": false,
+    "reason": "No general impossibility theorem. The geometric lower bound supplied in the report applies only to eight equal-radius hub stations with a specific overlap penalty. A changed measured wake or blade law could reverse it."
+  },
+  "perspectives": [
+    {
+      "lever": "representation",
+      "operator": "Change of basis",
+      "core_invariant": "Minimize watts at the same useful force. Account for each wake received by a disc and for local velocity squared on the body.",
+      "control_poles": "Micro, continuous, measurement first",
+      "forbidden_mechanism": "No drivetrain, lifting wing or heading change as the principal mechanism."
+    },
+    {
+      "lever": "objective",
+      "operator": "Duality and minimax",
+      "core_invariant": "Backsolve from the most violated of the power, contingency and weak-string limits at the actual time of use.",
+      "control_poles": "Macro, adversarial, work backward",
+      "forbidden_mechanism": "No structural redesign or gearbox as the principal mechanism."
+    },
+    {
+      "lever": "archive",
+      "operator": "Packing and constraint relaxation",
+      "core_invariant": "Conserve ring size, clearance and moments. Keep one distinct placement per structural niche before filtering.",
+      "control_poles": "Geometric, discrete, constructive",
+      "forbidden_mechanism": "No control-only, replacement-motor or fairing-only proposal."
+    }
+  ],
+  "niche_axes": [
+    "hardware disruption",
+    "binding phase"
+  ],
+  "execution": "Three tracked solvers received the same brief in isolated contexts. Each made five passes without sibling results. The round outputs follow the perspective order. A separate observer scored the anonymous case list. The control cases, numerical checks and interpretations are integrated here.",
+  "rounds": [
+    {
+      "round": 1,
+      "name": "Remove drag without adding downward force",
+      "ids": [
+        "A01",
+        "A02"
+      ],
+      "goal": "Minimize the electrical power needed to carry the same person, battery and safety equipment.",
+      "hidden": "A narrow frontal silhouette is assumed to be equally unobtrusive in the rotor flow. A light fairing is assumed to fit the mass budget.",
+      "set_aside": [
+        "A complete shell or a bubble canopy",
+        "Trimming reserve, pilot or fire hardware",
+        "Calling a frontal area reduction the same percentage of total power"
+      ],
+      "alternatives": {
+        "ordinary": "Fair the existing exposures in place and compare at equal installed mass.",
+        "upstream": "Put wiring and mounts inside existing load paths and the fore-aft pilot silhouette. Preserve cooling air, vents, egress and full parachute volume."
+      },
+      "moves": {
+        "time": "Measure powered vertical reaction before deciding the external shape.",
+        "representation": "Make two silhouettes. Weight local exposed area by the square of speed across the frame at hover and in crossflow.",
+        "reverse": "Support frame and thrust units on separate balances to measure net useful force directly.",
+        "remove": "Relax left-right duplicate protrusions, retaining balanced mass and fault separation.",
+        "transfer": "Use two-view nesting from packaging. It requires measured keep-out volumes and cable bend radii, with no credit for an inaccessible cavity."
+      },
+      "independent_outputs": [
+        "Place small mounts where both weighted exposures decrease and postpone selecting arm section.",
+        "Limit packaging by loss of net lift as well as axial work. Preserve the pilot and reserve.",
+        "Test a longitudinal central spine against the same-mass original. The theoretical rotor-free radius is 0.488 m before allocating it."
+      ],
+      "interaction": "A fairing that hides lines from the front can intercept the slipstream. Drag force and rotor work are not separable when required thrust and current change. A zero frontal-drag thought experiment still draws 46.66 kW in hover.",
+      "decision": "Keep a layout that reduces both balance readings after cooling and clearance checks. A 0.40 m² body at 1% download alone draws 43.88 kW.",
+      "cheap_falsifier": "Within one day on an existing rig or in a measured CAD envelope, compare equal-mass obstructions with the ordinary routing. Reject an interference, blocked egress or a required downforce reduction larger than the removable exposures can supply.",
+      "fragile": "The center may already be occupied. Body free-stream CdA and effective area exposed to rotor wash are different quantities.",
+      "skills": [
+        "shared-constraints",
+        "move-37-adaptation",
+        "multi-perspective-reasoning"
+      ],
+      "review": "BLIND_VERIFIED",
+      "stage2_pareto_frontier": [],
+      "selected_id": null
+    },
+    {
+      "round": 2,
+      "name": "Reduce the coupled load across tiers",
+      "ids": [
+        "A03",
+        "A04"
+      ],
+      "goal": "Produce the required net lift at lower bus power without increasing the outside diameter.",
+      "hidden": "Only the rotor directly above the receiver matters. More visible disc area means proportionally more useful streamtube area.",
+      "set_aside": [
+        "Counting eight discs as eight independent streams",
+        "Larger span or smaller payload",
+        "Crediting a constant-RPM thrust gain as constant-lift electrical savings"
+      ],
+      "alternatives": {
+        "ordinary": "Retain four aligned pairs. Sweep the gap on the same support and compare equal-net-thrust bus watts.",
+        "upstream": "Measure torque-balanced thrust allocation in each pair before spending mass on offset arms."
+      },
+      "moves": {
+        "time": "Test the first donor, then both donors simultaneously, then vary bias by phase only if yaw torque permits.",
+        "representation": "Replace pair labels by a graph from each upper wake to every intersected lower disc.",
+        "reverse": "Step donor thrust while recording the receiver watts needed to hold the same net lift and moments.",
+        "remove": "Remove exact registration of the upper and lower hubs.",
+        "transfer": "Interleave two square arrays as in staggered packing. Keep same-tier clearance and measure the second wake on the receiving disk."
+      },
+      "independent_outputs": [
+        "At 45° each receiver intercepts two lenses, each covering 31.76% of its projected disk.",
+        "Allocate by marginal electrical cost subject to reaction torque. Test equal thrust and measured asymmetric bias separately.",
+        "Compare the large disc interleave to a smaller 61-inch control and account for higher disc loading."
+      ],
+      "interaction": "At .48 m² and 2% download a union-area rule predicts 38.69 kW hover. The full two-neighbor proxy gives 41.28 kW, and both exceed 26 kW at 19 m/s. Union area alone cannot supply a momentum field or count a thrust-split gain twice.",
+      "decision": "Retain aligned and 45° configurations as experimental controls. Keep the split credit at 5% of intact hover in its own sensitivity only.",
+      "cheap_falsifier": "With the same guarded fixture and test time, compare one receiver under two donors with the aligned pair at equal net lift. Use matched total lift per operating unit and reaction torque, then reject if the installed hover target is out of reach.",
+      "fragile": "Contraction, swirl and blade loading can reverse geometry rankings. An isolated partial array can reject a mechanism but cannot establish full-vehicle performance.",
+      "skills": [
+        "shared-constraints",
+        "move-37-adaptation",
+        "multi-perspective-reasoning"
+      ],
+      "review": "BLIND_VERIFIED",
+      "stage2_pareto_frontier": [],
+      "selected_id": null
+    },
+    {
+      "round": 3,
+      "name": "Control which wakes reach the next rotor in crossflow",
+      "ids": [
+        "A05",
+        "A06"
+      ],
+      "goal": "Protect both 19 m/s loiter and 30 m/s diversion at equal thrust and unchanged test speeds.",
+      "hidden": "A favorable hover geometry is presumed to stay favorable as the wakes bend. The aircraft nose and a hub axis are presumed to coincide.",
+      "set_aside": [
+        "Flying more slowly",
+        "Turning the aircraft while assuming no associated change in body drag",
+        "Installing tall masts without charging mass and drag"
+      ],
+      "alternatives": {
+        "ordinary": "Keep the aligned propulsion and optimize its fixed direction and body shape at the same mass.",
+        "upstream": "Index the fixed mounts relative to the pilot so the bisector rather than one hub faces the design flow. Cross-check aligned arrays, small tier offsets and 45°."
+      },
+      "moves": {
+        "time": "Compute exposure over the wake travel interval before choosing a housing or orientation.",
+        "representation": "Project each donor onto downstream receivers with slope, height and lateral separation as coordinates.",
+        "reverse": "Traverse the downstream flow or infer the penalty by perturbing one donor while holding net thrust fixed.",
+        "remove": "Let the arm and fuselage axes differ. Carry both 19 m/s and 30 m/s requirements without changing course or duty.",
+        "transfer": "Borrow swept-volume intersection from collision checking. Sweep the whole exposure range rather than checking one displacement snapshot."
+      },
+      "independent_outputs": [
+        "Use wake travel time and receiving-rotor exposure over a range of skew angles.",
+        "For four aligned arms the largest minimum cross-track spacing occurs near 18.435°, which still leaves vertical flow and torque unresolved.",
+        "An offset of the whole array and a relative rotation of two tiers produce distinct interference patterns. Include both in the fixture."
+      ],
+      "interaction": "A 45° geometry can look good in hover yet fail in moving air. The best original-blade offset on the fixed-gap grid misses 17%. At 0.75D separation the maximum three-phase reduction falls from 12.87% to 9.74% when support drag enters, with the model 3.3 kg overweight. Changing separation and drag alters the wake slope itself.",
+      "decision": "Compare 17.5° and 22.5° with the standard gap, and rotate the latter to center a pair in the airflow. Use physical fixed mounts. No yaw controller benefit is credited.",
+      "cheap_falsifier": "In a day of existing tunnel time, compare static and moving cases in the same rig. If unavailable, use a swept-wake envelope with prior flow logs. A direction that pushes equal-trim loiter above 22.325 kW rules out that advertised operating band.",
+      "fragile": "The model holds CdA at its requested value as wind direction changes. A 0.04 m² increase at 15° already defeats the modified-blade sensitivity.",
+      "skills": [
+        "shared-constraints",
+        "move-37-adaptation",
+        "multi-perspective-reasoning"
+      ],
+      "review": "BLIND_VERIFIED",
+      "stage2_pareto_frontier": [],
+      "selected_id": null
+    },
+    {
+      "round": 4,
+      "name": "Make interference improvements survive an outage",
+      "ids": [
+        "A07",
+        "A08"
+      ],
+      "goal": "Avoid losing the saved watts to emergency trim, current, temperature or extra structural mass.",
+      "hidden": "Identical rotors do not guarantee equal usable power after a failure. Peak motor thrust and minimum total energy are different objectives.",
+      "set_aside": [
+        "Dividing the original lift equally among seven survivors",
+        "Using maximum thrust from an isolated stand as an installed rating",
+        "Removing a protected battery to buy a mass allowance"
+      ],
+      "alternatives": {
+        "ordinary": "Preserve aligned counter-rotating pairs with the existing motor-out trim and test equal sharing.",
+        "upstream": "Choose the torque signs before the arms are built. Retain the same drives, rotor count and moments. Evaluate the smaller MAD kit separately."
+      },
+      "moves": {
+        "time": "Solve every single loss before optimizing the intact arrangement.",
+        "representation": "Represent a station by its signed lift, roll, pitch and yaw column.",
+        "reverse": "Determine feasible thrust from the hottest motor and weakest pack rather than the average motor.",
+        "remove": "Drop mandatory alternating plan-view spin while retaining counter-rotation in nearest pairs.",
+        "transfer": "Use N−1 contingency dispatch with a first-stage thrust ceiling and second-stage induced-power minimum. It requires trustworthy torque and thermal maps."
+      },
+      "independent_outputs": [
+        "On a regular octagon a balanced sign permutation can lower the highest survivor load without lowering total power.",
+        "Check actual four-pack bus voltage during the worst retry or divert. At the same voltage, 83% of the original power split four ways exceeds normal per-pack power by 3.75%.",
+        "Allow two of each spin per tier and an opposite-handed, diametrically opposite rotor to unload. Replacement forks cannot be mass-free by assumption."
+      ],
+      "interaction": "For a 45° layout the ideal LP peak falls from 1.414 to 1.333, yet the power ratio at the peak-constrained allocation rises. Peak-current relief cannot stand in for a reduction in total work. The 61-inch alternative also trades reduced overlap against increased disc loading.",
+      "decision": "Use a balanced per-tier sign pattern as a trim test only. Require measured control authority, weight, hot torque and low-voltage margin before assigning any hardware credit.",
+      "cheap_falsifier": "Within one day, replay eight outages on logged or emulated hot torque curves and weigh the proposed support changes. Reject if a trim fails, margin is consumed or the four-pack bus hits its floor. No crewed experiment.",
+      "fragile": "Static yaw torque proportional to thrust, identical drives and steady inflow can conceal transient or asymmetric loads.",
+      "skills": [
+        "shared-constraints",
+        "move-37-adaptation",
+        "multi-perspective-reasoning"
+      ],
+      "review": "BLIND_VERIFIED",
+      "stage2_pareto_frontier": [],
+      "selected_id": null
+    },
+    {
+      "round": 5,
+      "name": "Find out which combination is worth testing",
+      "ids": [
+        "A09",
+        "A10",
+        "A11"
+      ],
+      "goal": "Meet every electrical and battery requirement together and specify observations that would reject an apparent success.",
+      "hidden": "Independent estimates of blade drag, induced power and frame force may be unattainable together. The best single heading may conceal a larger penalty elsewhere.",
+      "set_aside": [
+        "Adding percentages from separate studies",
+        "Trading a missed hover cap for lower energy",
+        "Deleting the forward-flight allowance or battery reserve"
+      ],
+      "alternatives": {
+        "ordinary": "Use the same upgraded blades with aligned hubs and an equally cleaned body. Also retain the best original-blade offset as a lower-disruption alternative.",
+        "upstream": "Test isolated rotor loss first and compare with an independently measured drive improvement. The earlier 8:1 drive changes the propulsion contract and cannot count as an aerodynamic gain."
+      },
+      "moves": {
+        "time": "Reject the blade or packaging assumption before committing to a frame.",
+        "representation": "Work backwards from the five electrical ceilings and convert the hover hypothesis to measured newtons, shaft watts and bus watts.",
+        "reverse": "Let the worst measured phase choose the next experiment. Retest the whole combination against that case.",
+        "remove": "Use a single reversible ground fixture with mock-up obstructions and a controllable rotor offset instead of building a new aircraft.",
+        "transfer": "Use a blocked 2 by 2 factorial comparison of body and layout. Hold mass, net thrust, moments, speeds and temperatures equal. Repeat for each blade rather than confounding blade with frame."
+      },
+      "independent_outputs": [
+        "Record an inverse wake budget and enforce the worst phase for every disturbance.",
+        "Integrate time-weighted bus demand and replay the emergency path on the weakest string.",
+        "Test the fork and central body together so a redirected wake cannot hide a packaging penalty."
+      ],
+      "interaction": "New blades on the aligned body meet the energy threshold but fail hover. The 20° trial clears nominal power and still flies 25 minutes in a contracted-wake calculation that fails hover. Centering a 22.5° pair improves the wind band but does not assure clearance or rotor performance.",
+      "decision": "No airframe selected. The next decision is a low-cost section, rotor and matched crossflow comparison. The candidate remains a hypothesis outside the original-blade contract.",
+      "cheap_falsifier": "In a day, use the available section tables or existing equal-thrust logs to reject combinations missing 346.8 N at about 3.21 kW shaft per isolated rotor. Then compare equal-cost aligned and offset conditions on a qualified rig. Require the powered array to stay under every bus cap, including 22.325 kW at 19 m/s.",
+      "fragile": "The 10% forward allowance, 1% download, yaw-dependent drag and 18 g spare nominal mass each limit the result. Clean stationary sections do not predict performance in a distorted rotating wake.",
+      "skills": [
+        "shared-constraints",
+        "move-37-adaptation",
+        "multi-perspective-reasoning"
+      ],
+      "review": "BLIND_VERIFIED",
+      "stage2_pareto_frontier": [],
+      "selected_id": null
+    }
+  ],
+  "review_mode": "BLIND_VERIFIED",
+  "frontier_label": "Independent blind feasibility classification. No verified aircraft.",
+  "blind_judge_receipt": {
+    "subagent_executed": true,
+    "provenance_stripped": true,
+    "anonymized_payloads": [
+      "A01 Fair and tuck lines behind pilot, assumed CdA .40 only. Bus hover 46.66 loiter 25.92 kW, duty 13.27 kWh.",
+      "A02 Same mass, nested supports, remove obstructing fixtures to get .40 and 1% download aligned. 43.88/24.43/26.69/51.64/31.37,12.50. Cooling, vents, egress not verified.",
+      "A03 .48, 2%, 45° stagger, area proxy 41.28/26.05/28.86/48.52/33.89,13.04. Optimistic hover union proxy gives 38.69 hover but 26.01 loiter.",
+      "A04 .48, 2%, align and give 5% fewer intact hover watts via thrust bias, no other credit. 42.36/25.18/29.02/52.47/34.14,12.73.",
+      "A05 Original rotors .40 and 1%, offset 17.5° at -15° lower, 41.80/24.20/26.20/49.13/30.76,12.29, 22-minute battery.",
+      "A06 Gap 1.51m. Best original-rotor minimum 12.87% ignoring mast drag, 9.74% charging it, 3.3kg over.",
+      "A07 Use balanced torque signs around tiers at 22.5°, nearest pairs opposite, + - + - - + - +, ideal static worst rotor peak reduces from 1.395x to 1.333x with 8 failure LP. No intact savings assigned. A control enabler only. Hot yaw moments unknown.",
+      "A08 61 inch MAD AM40 kits at full 5m diameter 22.5° offset centered, aggressive body. Two input maps give loiter 24.59/24.92kW. At even unity interactions 23.60/23.91kW. This is a separate propulsion comparator.",
+      "A09 New blades, profile coefficient .008, induced factor 1.10, CdA .40, 1% download, stagger 20°. Central model 38.39/22.14/24.08/45.02/28.21,11.25, 25m40s simulated. Contracting the wake gives 39.29 hover, 46.11 emergency, 25m25s. No measured coefficients.",
+      "A10 New blades .008 and 1.08, CdA .40, 1%, centered ±11.25° pair. Central 37.58/21.94/24.16/44.05/28.28,11.127. Worst per phase of yaw ±15°, skew 1.35–1.65 and two wake models 38.263/22.192/24.253/44.869/28.407,11.270. Skew 1.2–1.8 gives 22.47 loiter. No demonstrated blade map, complete mounting mass, dynamic controls, measured wake, fire and battery proof. Model supports electrical hypothesis only.",
+      "A11 New blades as A10 kept coaxial, same body, 39.83/22.06/24.38/46.76/28.59,11.299."
+    ],
+    "scope": "Eleven proposal summaries with common constraints and phase numbers. Independent read-only assessment. The later annular rotor, polar and yaw perturbation results are additional investigator checks outside that review."
+  },
+  "stage2_pareto_frontier": [],
+  "synthesis": {
+    "type": "EMPTY_FRONTIER",
+    "empty_frontier_reported": true
+  },
+  "final_recommendation": {
+    "selected_id": null,
+    "summary": "No qualified design. The experiment suggested by the report is a way to reject the assumptions. It is not a selection for fabrication or flight."
+  },
+  "notes": "Only the specified numerical models were run. The independent judge label concerns the separation of the assessments. It confers no hardware validation. Early estimates that counted the hold in hover or applied the approach uplift beyond landing were discarded and recomputed from the project loads.",
+  "candidates": [
+    {
+      "id": "A01",
+      "round": 1,
+      "proposal": "Fair and tuck lines behind pilot, assumed CdA .40 only. Bus hover 46.66 loiter 25.92 kW, duty 13.27 kWh.",
+      "stage1_verdict": "FAIL",
+      "niche": [
+        "local routing",
+        "hover"
+      ],
+      "violated_constraints": [
+        "46.66 kW hover, loiter and duty also miss."
+      ],
+      "numerical_records": [
+        "CdA_only"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Unchanged H propulsion basis"
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests"
+        ],
+        "power_proof": "At least one binding gate fails.",
+        "battery_proof": "No battery result can restore a missed power or mass cap."
+      }
+    },
+    {
+      "id": "A02",
+      "round": 1,
+      "proposal": "Same mass, nested supports, remove obstructing fixtures to get .40 and 1% download aligned. 43.88/24.43/26.69/51.64/31.37,12.50. Cooling, vents, egress not verified.",
+      "stage1_verdict": "FAIL",
+      "niche": [
+        "frame and packaging",
+        "hover"
+      ],
+      "violated_constraints": [
+        "43.88 kW hover. Motor-out hover, loiter and energy exceed caps."
+      ],
+      "numerical_records": [
+        "stretch_body"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Unchanged H propulsion basis"
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests"
+        ],
+        "power_proof": "At least one binding gate fails.",
+        "battery_proof": "No battery result can restore a missed power or mass cap."
+      }
+    },
+    {
+      "id": "A03",
+      "round": 2,
+      "proposal": ".48, 2%, 45° stagger, area proxy 41.28/26.05/28.86/48.52/33.89,13.04. Optimistic hover union proxy gives 38.69 hover but 26.01 loiter.",
+      "stage1_verdict": "FAIL",
+      "niche": [
+        "new arms and indexing",
+        "loiter"
+      ],
+      "violated_constraints": [
+        "Even the generous union model needs 26.01 kW at 19 m/s."
+      ],
+      "numerical_records": [
+        "ordinary_45",
+        "ordinary_45_union"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Unchanged H propulsion basis"
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests"
+        ],
+        "power_proof": "At least one binding gate fails.",
+        "battery_proof": "No battery result can restore a missed power or mass cap."
+      }
+    },
+    {
+      "id": "A04",
+      "round": 2,
+      "proposal": ".48, 2%, align and give 5% fewer intact hover watts via thrust bias, no other credit. 42.36/25.18/29.02/52.47/34.14,12.73.",
+      "stage1_verdict": "FAIL",
+      "niche": [
+        "controls and cleanup",
+        "motor-out hover"
+      ],
+      "violated_constraints": [
+        "52.47 kW motor-out hover. All six limits missed."
+      ],
+      "numerical_records": [
+        "ordinary_split"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Unchanged H propulsion basis"
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests"
+        ],
+        "power_proof": "At least one binding gate fails.",
+        "battery_proof": "No battery result can restore a missed power or mass cap."
+      }
+    },
+    {
+      "id": "A05",
+      "round": 3,
+      "proposal": "Original rotors .40 and 1%, offset 17.5° at -15° lower, 41.80/24.20/26.20/49.13/30.76,12.29, 22-minute battery.",
+      "stage1_verdict": "FAIL",
+      "niche": [
+        "original rotors repositioned",
+        "loiter"
+      ],
+      "violated_constraints": [
+        "24.20 kW loiter. Hover, emergency hover and energy fail. Battery plan ends at 22 minutes."
+      ],
+      "numerical_records": [
+        "stretch_offset"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Unchanged H propulsion basis",
+          "Recomputed all five demands and duty. Six battery cases evaluated."
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests"
+        ],
+        "power_proof": "At least one binding gate fails.",
+        "battery_proof": "No battery result can restore a missed power or mass cap."
+      }
+    },
+    {
+      "id": "A06",
+      "round": 3,
+      "proposal": "Gap 1.51m. Best original-rotor minimum 12.87% ignoring mast drag, 9.74% charging it, 3.3kg over.",
+      "stage1_verdict": "FAIL",
+      "niche": [
+        "taller mast",
+        "mass"
+      ],
+      "violated_constraints": [
+        "3.3 kg over and power reduction below 17% even before charging mast drag."
+      ],
+      "numerical_records": [
+        "height[gap_D=0.75]"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Unchanged H propulsion basis"
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests"
+        ],
+        "power_proof": "At least one binding gate fails.",
+        "battery_proof": "No battery result can restore a missed power or mass cap."
+      }
+    },
+    {
+      "id": "A07",
+      "round": 4,
+      "proposal": "Use balanced torque signs around tiers at 22.5°, nearest pairs opposite, + - + - - + - +, ideal static worst rotor peak reduces from 1.395x to 1.333x with 8 failure LP. No intact savings assigned. A control enabler only. Hot yaw moments unknown.",
+      "stage1_verdict": "FAIL",
+      "niche": [
+        "rotation and control allocation",
+        "failure trim"
+      ],
+      "violated_constraints": [
+        "No intact hover saving as a standalone measure. Static trim does not establish hot yaw authority."
+      ],
+      "numerical_records": [
+        "trim[22.5]"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Unchanged H propulsion basis"
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests"
+        ],
+        "power_proof": "At least one binding gate fails.",
+        "battery_proof": "No battery result can restore a missed power or mass cap."
+      }
+    },
+    {
+      "id": "A08",
+      "round": 4,
+      "proposal": "61 inch MAD AM40 kits at full 5m diameter 22.5° offset centered, aggressive body. Two input maps give loiter 24.59/24.92kW. At even unity interactions 23.60/23.91kW. This is a separate propulsion comparator.",
+      "stage1_verdict": "FAIL",
+      "niche": [
+        "replacement propulsion",
+        "loiter"
+      ],
+      "violated_constraints": [
+        "Loiter 23.60 kW or more in the supplied screens. Kit replacement changes the original propulsion."
+      ],
+      "numerical_records": [
+        "extended_355_centered",
+        "extended_400_centered"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Separate propulsion or blade sensitivity explicitly identified",
+          "Recomputed all five demands and duty. Six battery cases evaluated."
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests"
+        ],
+        "power_proof": "At least one binding gate fails.",
+        "battery_proof": "No battery result can restore a missed power or mass cap."
+      }
+    },
+    {
+      "id": "A09",
+      "round": 5,
+      "proposal": "New blades, profile coefficient .008, induced factor 1.10, CdA .40, 1% download, stagger 20°. Central model 38.39/22.14/24.08/45.02/28.21,11.25, 25m40s simulated. Contracting the wake gives 39.29 hover, 46.11 emergency, 25m25s. No measured coefficients.",
+      "stage1_verdict": "FAIL",
+      "niche": [
+        "replacement blades and indexing",
+        "hover"
+      ],
+      "violated_constraints": [
+        "Contracted-wake hover draws 39.29 kW and motor-out hover 46.11 kW."
+      ],
+      "numerical_records": [
+        "mild_blade",
+        "mild_contracted"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Separate propulsion or blade sensitivity explicitly identified",
+          "Recomputed all five demands and duty. Six battery cases evaluated."
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests"
+        ],
+        "power_proof": "At least one binding gate fails.",
+        "battery_proof": "No battery result can restore a missed power or mass cap."
+      }
+    },
+    {
+      "id": "A10",
+      "round": 5,
+      "proposal": "New blades .008 and 1.08, CdA .40, 1%, centered ±11.25° pair. Central 37.58/21.94/24.16/44.05/28.28,11.127. Worst per phase of yaw ±15°, skew 1.35–1.65 and two wake models 38.263/22.192/24.253/44.869/28.407,11.270. Skew 1.2–1.8 gives 22.47 loiter. No demonstrated blade map, complete mounting mass, dynamic controls, measured wake, fire and battery proof. Model supports electrical hypothesis only.",
+      "stage1_verdict": "NEEDS_GROUNDING",
+      "niche": [
+        "replacement blades and centered mounts",
+        "loiter"
+      ],
+      "unverified_claims": [
+        "Measured blades and wake, mass, clearance, dynamic trim, hot and worn contingencies and fire protection all need evidence. Wider skew fails loiter."
+      ],
+      "numerical_records": [
+        "centered",
+        "envelope_15_0.15",
+        "envelope_15_0.3"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Separate propulsion or blade sensitivity explicitly identified",
+          "Recomputed all five demands and duty. Six battery cases evaluated."
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests",
+          "Both rotor coefficients on the same complete hardware and all sustained airspeeds."
+        ],
+        "power_proof": "Conditional electrical screen only within stated range. Broader stress fails.",
+        "battery_proof": "0.625 s ending grids on centered and per-phase adverse powers. No physical or continuous-time proof."
+      }
+    },
+    {
+      "id": "A11",
+      "round": 5,
+      "proposal": "New blades as A10 kept coaxial, same body, 39.83/22.06/24.38/46.76/28.59,11.299.",
+      "stage1_verdict": "FAIL",
+      "niche": [
+        "replacement blades only on cleaned frame",
+        "hover"
+      ],
+      "violated_constraints": [
+        "Hover 39.83 kW and motor-out hover 46.76 kW exceed their caps."
+      ],
+      "numerical_records": [
+        "blade_aligned"
+      ],
+      "contract_checks": {
+        "VERIFIED": [
+          "Simulation at 280 kg, 95 kg pilot, prescribed pack mass, auxiliaries and parachute in H accounting",
+          "Fixed 5 m planform limit and eight stations in nominal geometry",
+          "Separate propulsion or blade sensitivity explicitly identified",
+          "Recomputed all five demands and duty. Six battery cases evaluated."
+        ],
+        "UNVERIFIED/ASSUMED": [
+          "Net installed mass including new joints and body changes",
+          "Loaded envelope and deflection",
+          "Vents, pilot access and chute deployment",
+          "Wake and hot yaw authority",
+          "Actual voltage, worn pack thermal response and fire tests"
+        ],
+        "power_proof": "At least one binding gate fails.",
+        "battery_proof": "No battery result can restore a missed power or mass cap."
+      }
+    }
+  ]
+}

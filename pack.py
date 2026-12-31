@@ -255,7 +255,19 @@ def _land(b, dt):
     for k in range(int(np.ceil(t_end.max() / dt)) + 1):  # one step more than the flight: the voltage a step reports is the one at its start, so this gives touchdown
         t = k * dt
         r["soc_min"] = np.where(~e & (t >= LANDING_S), RESERVE_LAST, reserve)
-        w, o = b.step(np.where(e & (t >= DETECT_S) & (t < t_div), r["p_divert"], r["p_hover"]) * r["land"], dt)
+        power = np.where(e & (t >= DETECT_S) & (t < t_div), r["p_divert"], r["p_hover"]) * r["land"]
+        if "approach" in r:
+            # An extra demand on the landing pulses only, including touchdown.
+            landing = np.where(e, t >= t_div, (t < LANDING_S) | (t >= LANDING_S + GOAROUND_S))
+            if t == LANDING_S:
+                # The first approach ends just before the go-around sheds its extra load.
+                first = np.flatnonzero(~e & (r["approach"] > 1) & (why == ""))
+                if len(first):
+                    w1, o1 = b.pick(first).step((power * r["approach"])[first], 0.)
+                    why[first] = w1
+                    log["vlow"][first] = np.fmin(log["vlow"][first], o1["V"])
+            power = np.where(landing, power * r["approach"], power)
+        w, o = b.step(power, dt)
         use = (why == "") & (t < t_end)
         down = (why == "") & (t >= t_end) & (t < t_end + dt)
         log["soc_land"] = np.where(e & use | (t < LANDING_S), o["soc"], log["soc_land"])
